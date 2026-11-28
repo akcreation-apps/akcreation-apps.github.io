@@ -321,8 +321,72 @@
       background-clip: text;
       animation: gradientShift 8s ease infinite;
       display: inline-block;
+      min-width: 1ch;
     }
+    .hero h1 .caret {
+      display: inline-block; width: 3px; height: .9em;
+      background: var(--accent); margin-left: 4px; vertical-align: -.08em;
+      animation: caretBlink 1s steps(2) infinite;
+    }
+    @keyframes caretBlink { 50% { opacity: 0; } }
     @keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    /* Letter-by-letter reveal for h1 line 1 */
+    .hero h1 .line1 .char {
+      display: inline-block; opacity: 0; transform: translateY(16px);
+      animation: charIn .6s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    @keyframes charIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero-sub typing cue underline */
+    .hero-sub {
+      position: relative;
+    }
+    .hero-sub::after {
+      content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      animation: subUnderline 3s ease-in-out 1.4s forwards;
+    }
+    @keyframes subUnderline {
+      to { width: 120px; }
+    }
+
+    /* Badge shimmer sweep */
+    .hero-badge {
+      overflow: hidden; position: relative;
+    }
+    .hero-badge::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(252,211,77,0.35) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: badgeSweep 4.5s ease-in-out infinite 1.5s;
+    }
+    @keyframes badgeSweep {
+      0% { transform: translateX(-100%); }
+      60%,100% { transform: translateX(100%); }
+    }
+
+    /* Trust pills staggered entry */
+    .trust-pill {
+      opacity: 0; transform: translateY(14px);
+      animation: pillIn .6s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    .trust-pill:nth-child(1) { animation-delay: 1.1s; }
+    .trust-pill:nth-child(2) { animation-delay: 1.25s; }
+    .trust-pill:nth-child(3) { animation-delay: 1.4s; }
+    @keyframes pillIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero logo float */
+    .hero-logo-wrap { animation: logoFloat 5s ease-in-out infinite; }
+    @keyframes logoFloat {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-5px); }
+    }
 
     .hero-sub {
       font-size: clamp(.95rem, 2.4vw, 1.08rem);
@@ -796,7 +860,7 @@
         <span class="dot"></span>
         AK Creation · Local Services
       </div>
-      <h1>Everything You Need,<br><span class="grad">Right Here</span></h1>
+      <h1><span class="line1" id="heroLine1">Everything You Need,</span><br><span class="grad" id="heroRotator">Right Here</span><span class="caret" aria-hidden="true"></span></h1>
       <p class="hero-sub">Book a ride, glam up for your big day, or launch your personalised digital presence — all local, all personal, all from one place in Banki, Odisha.</p>
 
       <div class="trust-row">
@@ -979,6 +1043,46 @@
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Hero: letter-by-letter reveal for line 1 */
+    (function splitLine1() {
+      const el = document.getElementById('heroLine1');
+      if (!el) return;
+      const text = el.textContent;
+      el.textContent = '';
+      let delay = 0;
+      for (const ch of text) {
+        const s = document.createElement('span');
+        s.className = 'char';
+        s.textContent = ch === ' ' ? ' ' : ch;
+        s.style.animationDelay = (reducedMotion ? 0 : delay) + 'ms';
+        el.appendChild(s);
+        delay += 28;
+      }
+    })();
+
+    /* Hero: rotating typewriter for the gradient word */
+    (function heroRotator() {
+      const el = document.getElementById('heroRotator');
+      if (!el || reducedMotion) return;
+      const words = ['Right Here', 'A Cab', 'Makeup', 'A Website', 'Right Here'];
+      let wi = 0, ci = words[0].length, deleting = false;
+      // Start deleting after initial full word render
+      setTimeout(tick, 2000);
+      function tick() {
+        const word = words[wi];
+        if (!deleting) {
+          ci++;
+          el.textContent = word.slice(0, ci);
+          if (ci >= word.length) { deleting = true; return setTimeout(tick, 1800); }
+        } else {
+          ci--;
+          el.textContent = word.slice(0, ci);
+          if (ci <= 0) { deleting = false; wi = (wi + 1) % words.length; return setTimeout(tick, 240); }
+        }
+        setTimeout(tick, deleting ? 42 : 80);
+      }
+    })();
 
     /* Scroll progress + nav scrolled state */
     const nav = document.getElementById('siteNav');
