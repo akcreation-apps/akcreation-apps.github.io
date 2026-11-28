@@ -64,10 +64,11 @@ img { max-width: 100%; display: block; }
 /* ===== Scroll progress bar ===== */
 .progress-bar {
   position: fixed; top: 0; left: 0;
-  height: 2px; width: 0%;
-  background: linear-gradient(90deg, var(--brass-1), var(--brass-3), var(--maroon));
+  height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--brass-1) 0%, #ffd97a 35%, var(--rose) 70%, var(--maroon) 100%);
   z-index: 300;
   transition: width .1s linear;
+  box-shadow: 0 0 12px rgba(201, 155, 60, 0.6), 0 0 24px rgba(200, 102, 122, 0.3);
 }
 
 /* ===== Petals canvas ===== */
@@ -350,27 +351,56 @@ body.nav-open { overflow: hidden; }
   justify-content: center;
   overflow: hidden;
 }
-.hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .hero-glow {
   position: absolute;
-  width: 600px; height: 600px;
+  width: 640px; height: 640px;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.55;
+  filter: blur(90px);
+  opacity: 0.6;
+  will-change: transform;
 }
 .hero-glow--l {
-  top: -200px; left: -200px;
-  background: radial-gradient(circle, rgba(232, 180, 90, 0.35), transparent 70%);
-  animation: glowDrift 18s ease-in-out infinite alternate;
+  top: -220px; left: -220px;
+  background: radial-gradient(circle, rgba(232, 180, 90, 0.5), transparent 70%);
+  animation: glowDriftL 16s ease-in-out infinite alternate;
 }
 .hero-glow--r {
-  bottom: -200px; right: -200px;
-  background: radial-gradient(circle, rgba(200, 102, 122, 0.3), transparent 70%);
-  animation: glowDrift 22s ease-in-out infinite alternate-reverse;
+  bottom: -240px; right: -220px;
+  background: radial-gradient(circle, rgba(200, 102, 122, 0.45), transparent 70%);
+  animation: glowDriftR 20s ease-in-out infinite alternate-reverse;
 }
-@keyframes glowDrift {
-  0%   { transform: translate(0, 0); }
-  100% { transform: translate(60px, 40px); }
+.hero-bg::before,
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.4;
+  will-change: transform;
+}
+.hero-bg::before {
+  top: 30%; left: 40%;
+  background: radial-gradient(circle, rgba(245, 220, 220, 0.6), transparent 65%);
+  animation: glowDriftC 24s ease-in-out infinite alternate;
+}
+.hero-bg::after {
+  top: 8%; right: 18%;
+  background: radial-gradient(circle, rgba(122, 30, 45, 0.25), transparent 70%);
+  animation: glowDriftR 26s ease-in-out infinite alternate;
+}
+@keyframes glowDriftL {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(80px, 60px) scale(1.08); }
+}
+@keyframes glowDriftR {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-60px, -40px) scale(1.1); }
+}
+@keyframes glowDriftC {
+  0%   { transform: translate(-50%, -50%) scale(1); }
+  100% { transform: translate(-40%, -60%) scale(1.15); }
 }
 
 .hero-inner {
@@ -1316,6 +1346,107 @@ body.nav-open { overflow: hidden; }
 }
 
 /* ============================================
+   3D Tilt + Spotlight on feature cards
+   ============================================ */
+.exp-card,
+.price-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.exp-card {
+  position: relative;
+  overflow: hidden;
+}
+.exp-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(233, 197, 114, 0.22),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.exp-card > * { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .exp-card.is-tilting::before { opacity: 1; }
+  .exp-card.is-tilting {
+    box-shadow: 0 30px 60px -22px rgba(74, 15, 26, 0.3);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .exp-card::before {
+    background: radial-gradient(
+      380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(233, 197, 114, 0.14),
+      transparent 55%
+    );
+  }
+}
+
+/* ============================================
+   Pulse rings on primary CTA (hero + contact)
+   ============================================ */
+.hero-ctas .btn-primary,
+.contact-card .btn-primary {
+  position: relative;
+  isolation: isolate;
+}
+.hero-ctas .btn-primary::before,
+.hero-ctas .btn-primary::after,
+.contact-card .btn-primary::before,
+.contact-card .btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 197, 114, 0.6);
+  animation: ctaPulse 2.6s ease-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-ctas .btn-primary::after,
+.contact-card .btn-primary::after {
+  animation-delay: 1.3s;
+}
+@keyframes ctaPulse {
+  0%   { transform: scale(1);    opacity: 0.75; }
+  70%  { transform: scale(1.35); opacity: 0;    }
+  100% { transform: scale(1.35); opacity: 0;    }
+}
+
+/* ============================================
+   Direction-aware reveal classes
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.reveal.reveal-left  { transform: translateX(-28px); }
+.reveal.reveal-right { transform: translateX(28px); }
+.reveal.reveal-scale { transform: scale(.94); }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================
+   Sparkle layer (above petals, below content)
+   ============================================ */
+.sparkles {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.7;
+}
+
+/* ============================================
    Reduced motion
    ============================================ */
 @media (prefers-reduced-motion: reduce) {
@@ -1323,6 +1454,12 @@ body.nav-open { overflow: hidden; }
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
-  .petals { display: none; }
+  .petals, .sparkles { display: none; }
   .hero-phone { animation: none; }
+  .hero-glow, .hero-bg::before, .hero-bg::after { animation: none !important; }
+  .hero-ctas .btn-primary::before,
+  .hero-ctas .btn-primary::after,
+  .contact-card .btn-primary::before,
+  .contact-card .btn-primary::after { display: none; }
+  .reveal { opacity: 1 !important; transform: none !important; }
 }

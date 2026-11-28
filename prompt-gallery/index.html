@@ -117,7 +117,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <!-- Firebase preconnect (used for auth + Firestore member prompts) -->
   <link rel="preconnect" href="https://www.gstatic.com">
@@ -142,6 +142,9 @@
   <link rel="stylesheet" href="style.css?v=20260612b">
 </head>
 <body>
+
+  <!-- Scroll progress bar (top of viewport) -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- User widget (top-right, fixed). Lives at the body root so it
        isn't trapped inside .hero's `isolation: isolate` stacking
@@ -200,13 +203,38 @@
 
   <!-- ===== HERO ===== -->
   <header class="hero">
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
+    <!-- Aurora animated gradient blobs -->
+    <div class="aurora" aria-hidden="true">
+      <span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span>
+    </div>
+    <!-- Tech grid overlay with radial mask -->
+    <div class="hero-grid" aria-hidden="true"></div>
+    <!-- Subtle noise grain -->
+    <div class="hero-noise" aria-hidden="true"></div>
 
     <div class="container hero-inner">
-      <span class="hero-badge"><i class="fas fa-wand-magic-sparkles"></i> AI Image Prompts</span>
-      <h1>AI Image Prompt Gallery</h1>
-      <p class="hero-sub">Copy, paste and transform your photos with curated prompts for ChatGPT (DALL·E), Gemini, and Midjourney. Portrait styles, cinematic posters, and more — free and members-only.</p>
+      <span class="hero-badge fi fi-zoom">
+        <span class="live-dot" aria-hidden="true"></span>
+        <i class="fas fa-wand-magic-sparkles"></i>
+        <span class="hero-badge-text">AI Image Prompts · Live Library</span>
+      </span>
+      <h1 class="fi">AI Image <span class="rotator-grad">Prompt Gallery</span></h1>
+      <p class="hero-sub fi">Copy, paste and transform your photos with curated prompts for ChatGPT (DALL·E), Gemini, and Midjourney. Portrait styles, cinematic posters, and more — free and members-only.</p>
+
+      <div class="hero-stats fi">
+        <div class="stat">
+          <div class="stat-num" data-count="50" data-suffix="+">0</div>
+          <div class="stat-label">Curated Prompts</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="4" data-suffix="">0</div>
+          <div class="stat-label">AI Models</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="100" data-suffix="%">0</div>
+          <div class="stat-label">Free to Copy</div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -543,5 +571,100 @@
   </script>
 
   <script type="module" src="script.js?v=20260612b"></script>
+
+  <!-- Hi-tech UI enhancers (scroll progress, reveals, tilt, counters) -->
+  <script>
+    (function(){
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll progress bar
+      const progress = document.getElementById('scrollProgress');
+      let ticking = false;
+      function onScroll(){
+        const h = document.documentElement;
+        const scrolled = h.scrollTop;
+        const max = h.scrollHeight - h.clientHeight;
+        if (progress) progress.style.width = (max > 0 ? (scrolled / max * 100) : 0) + '%';
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+      }, { passive:true });
+      onScroll();
+
+      // Scroll-in reveal
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('on'), i * 50);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.fi').forEach(el => io.observe(el));
+
+      // Observe newly rendered prompt cards for reveal + tilt
+      const gridEl = document.getElementById('grid');
+      if (gridEl) {
+        const mo = new MutationObserver(() => {
+          gridEl.querySelectorAll('.card-p:not(.fi-bound)').forEach((card, idx) => {
+            card.classList.add('fi','fi-bound');
+            if (idx % 2 === 0) card.classList.add('fi-left'); else card.classList.add('fi-right');
+            io.observe(card);
+            bindTilt(card);
+          });
+        });
+        mo.observe(gridEl, { childList: true });
+      }
+
+      // 3D tilt + cursor spotlight
+      function bindTilt(card){
+        if (reducedMotion || !window.matchMedia('(hover: hover)').matches) return;
+        if (card.dataset.tilt === '1') return;
+        card.dataset.tilt = '1';
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          const rx = ((y / r.height) - 0.5) * -5;
+          const ry = ((x / r.width) - 0.5) * 5;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          card.style.setProperty('--rx', rx + 'deg');
+          card.style.setProperty('--ry', ry + 'deg');
+          card.classList.add('tilting');
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.removeProperty('--rx');
+          card.style.removeProperty('--ry');
+          card.classList.remove('tilting');
+        });
+      }
+
+      // Stat counter animation
+      const nums = document.querySelectorAll('.stat-num[data-count]');
+      if (nums.length) {
+        const co = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.dataset.count, 10);
+            const suffix = el.dataset.suffix || '';
+            const dur = reducedMotion ? 0 : 1400;
+            const start = performance.now();
+            function step(now){
+              const p = Math.min(1, (now - start) / Math.max(1, dur));
+              const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+              el.textContent = v + suffix;
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+            co.unobserve(el);
+          });
+        }, { threshold: 0.4 });
+        nums.forEach(n => co.observe(n));
+      }
+    })();
+  </script>
 </body>
 </html>

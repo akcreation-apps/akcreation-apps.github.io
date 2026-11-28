@@ -37,11 +37,759 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;500;600&family=Caveat:wght@500;700&family=Space+Grotesk:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
+
+  <!-- ═══ HIGH-TECH UPGRADE LAYER (additive, non-destructive) ═══ -->
+  <style>
+    :root {
+      --at-purple:   #0B7A75;
+      --at-purple-2: #14A098;
+      --at-amber:    #E85D1A;
+      --at-amber-2:  #FF8140;
+      --at-pink:     #F59E0B;
+    }
+    .font-display { font-family:'Space Grotesk','Fraunces',serif; letter-spacing:-0.02em; }
+    .font-mono    { font-family:'JetBrains Mono', ui-monospace, monospace; }
+
+    /* ── Scroll progress bar ────────────────────────────────── */
+    .at-scroll-progress {
+      position:fixed; top:0; left:0; height:3px; width:0%;
+      background:linear-gradient(90deg, var(--at-purple), var(--at-purple-2), var(--at-amber));
+      z-index:9999; transition:width 0.1s linear;
+      box-shadow:0 0 12px rgba(11,122,117,0.55);
+    }
+
+    /* ── Hero aurora + tech grid overlay ────────────────────── */
+    .hero { isolation:isolate; position:relative; overflow:hidden; }
+    .at-aurora {
+      position:absolute; inset:-20%; z-index:0; pointer-events:none;
+      filter:blur(70px); opacity:0.55;
+    }
+    .at-aurora span {
+      position:absolute; display:block; border-radius:50%;
+      mix-blend-mode:screen;
+    }
+    .at-aurora .a1 { width:46%; height:46%; top:-6%; left:-8%;
+      background:radial-gradient(circle, #0B7A75 0%, transparent 65%);
+      animation:atAurora1 22s ease-in-out infinite; }
+    .at-aurora .a2 { width:40%; height:40%; top:18%; right:-10%;
+      background:radial-gradient(circle, #E85D1A 0%, transparent 65%);
+      animation:atAurora2 26s ease-in-out infinite; }
+    .at-aurora .a3 { width:52%; height:52%; bottom:-18%; left:12%;
+      background:radial-gradient(circle, #14A098 0%, transparent 65%);
+      animation:atAurora3 28s ease-in-out infinite; }
+    .at-aurora .a4 { width:34%; height:34%; top:42%; left:40%;
+      background:radial-gradient(circle, #FF8140 0%, transparent 65%);
+      animation:atAurora4 30s ease-in-out infinite; opacity:0.55; }
+    @keyframes atAurora1 { 0%,100% { transform:translate(0,0) scale(1);} 50% { transform:translate(20%,15%) scale(1.15);} }
+    @keyframes atAurora2 { 0%,100% { transform:translate(0,0) scale(1);} 50% { transform:translate(-18%,20%) scale(1.1);} }
+    @keyframes atAurora3 { 0%,100% { transform:translate(0,0) scale(1);} 50% { transform:translate(15%,-15%) scale(1.2);} }
+    @keyframes atAurora4 { 0%,100% { transform:translate(0,0) scale(1);} 50% { transform:translate(-20%,-18%) scale(1.3);} }
+
+    .at-hero-grid {
+      position:absolute; inset:0; z-index:1; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(27,20,16,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27,20,16,0.06) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);
+      -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);
+    }
+    @media (prefers-color-scheme: dark) {
+      .at-hero-grid {
+        background-image:
+          linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px);
+      }
+      .at-aurora { opacity:0.75; }
+    }
+    .hero-inner, .hero-copy, .hero-stats { position:relative; z-index:3; }
+
+    /* ── Hero micro-label (JetBrains Mono) ──────────────────── */
+    .hero-kicker {
+      font-family:'JetBrains Mono', ui-monospace, monospace !important;
+      text-transform:uppercase; letter-spacing:2px; font-size:0.72rem;
+      color:var(--at-purple);
+    }
+    @media (prefers-color-scheme: dark) { .hero-kicker { color:#5FDDD4; } }
+    .hero-kicker::before {
+      content:''; display:inline-block; width:6px; height:6px; border-radius:50%;
+      background:#22c55e; margin-right:8px; vertical-align:middle;
+      box-shadow:0 0 0 0 rgba(34,197,94,0.7);
+      animation:atLivePulse 2s infinite;
+    }
+    @keyframes atLivePulse {
+      0%   { box-shadow:0 0 0 0 rgba(34,197,94,0.7); }
+      70%  { box-shadow:0 0 0 10px rgba(34,197,94,0); }
+      100% { box-shadow:0 0 0 0 rgba(34,197,94,0); }
+    }
+    .hero-title { font-family:'Space Grotesk','Fraunces',serif !important; letter-spacing:-0.025em; }
+    .section-title { font-family:'Space Grotesk','Fraunces',serif !important; letter-spacing:-0.025em; }
+    .eyebrow {
+      font-family:'JetBrains Mono', ui-monospace, monospace !important;
+      text-transform:uppercase; letter-spacing:1.8px; font-size:0.7rem !important;
+    }
+    .hero-stat .num {
+      font-family:'Space Grotesk', ui-sans-serif, sans-serif !important;
+      background:linear-gradient(135deg, var(--at-amber), var(--at-amber-2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .hero-stat .lbl {
+      font-family:'JetBrains Mono', ui-monospace, monospace !important;
+      text-transform:uppercase; letter-spacing:1.4px; font-size:0.62rem !important;
+    }
+
+    /* ── Glassmorphism nav on scroll ────────────────────────── */
+    .site-nav {
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      transition:background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .site-nav.at-scrolled {
+      background:rgba(255,248,238,0.82);
+      box-shadow:0 8px 28px rgba(27,20,16,0.08);
+      border-bottom:1px solid rgba(232,93,26,0.15);
+    }
+    @media (prefers-color-scheme: dark) {
+      .site-nav.at-scrolled {
+        background:rgba(16,10,8,0.85);
+        box-shadow:0 8px 28px rgba(0,0,0,0.5);
+        border-bottom:1px solid rgba(232,93,26,0.22);
+      }
+    }
+
+    /* ── 3D tilt + cursor spotlight on cards ────────────────── */
+    .at-tilt {
+      transform-style:preserve-3d;
+      transition:transform 0.45s cubic-bezier(.22,1,.36,1), box-shadow 0.4s;
+      position:relative; overflow:hidden;
+    }
+    .at-tilt::after {
+      content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+      opacity:0; transition:opacity 0.3s;
+      background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),
+                 rgba(232,93,26,0.10), transparent 45%);
+    }
+    .at-tilt:hover::after { opacity:1; }
+    @media (prefers-color-scheme: dark) {
+      .at-tilt::after {
+        background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),
+                   rgba(255,129,64,0.14), transparent 45%);
+      }
+    }
+
+    /* ── WhatsApp float: dual pulse rings ───────────────────── */
+    .wa-fab { position:fixed; isolation:isolate; }
+    .wa-fab::before, .wa-fab::after {
+      content:''; position:absolute; inset:0; border-radius:50%;
+      border:2px solid #25d366; pointer-events:none; z-index:-1;
+    }
+    .wa-fab::before { animation:atWaRing 2.4s ease-out infinite; }
+    .wa-fab::after  { animation:atWaRing 2.4s ease-out infinite 1.2s; }
+    @keyframes atWaRing { 0% { transform:scale(1); opacity:0.75; } 100% { transform:scale(1.9); opacity:0; } }
+
+    /* ── Book CTA ripple ─────────────────────────────────────── */
+    .cta-book { position:relative; }
+    .cta-book::after {
+      content:''; position:absolute; inset:-4px; border-radius:inherit;
+      border:2px solid #25d366; opacity:0.7; pointer-events:none;
+      animation:atRipple 2.4s ease-out infinite;
+    }
+    @keyframes atRipple { 0% { transform:scale(1); opacity:0.7; } 100% { transform:scale(1.08); opacity:0; } }
+
+    /* ── Direction-aware reveal ─────────────────────────────── */
+    .at-rv { opacity:0; transform:translateY(28px); transition:opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1); }
+    .at-rv.on { opacity:1; transform:translateY(0); }
+    .at-rv.left  { transform:translateX(-30px); }
+    .at-rv.left.on  { transform:translateX(0); }
+    .at-rv.right { transform:translateX(30px); }
+    .at-rv.right.on { transform:translateX(0); }
+    .at-rv.zoom  { transform:scale(0.94); }
+    .at-rv.zoom.on  { transform:scale(1); }
+
+    /* ── Reduced motion ─────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .at-aurora span, .hero-kicker::before, .wa-fab::before, .wa-fab::after,
+      .cta-book::after { animation:none !important; }
+      .at-rv { opacity:1; transform:none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CONVERSION LAYER — announcement, trust, routes, ticker, sticky
+       ═══════════════════════════════════════════════════════════ */
+
+    /* Top announcement / offer bar */
+    .at-annc {
+      position:relative; z-index:10000;
+      background:linear-gradient(90deg, #E85D1A 0%, #FF8140 50%, #F59E0B 100%);
+      background-size:200% 100%; animation:atAnncShift 10s ease infinite;
+      color:#fff; text-align:center; padding:9px 44px 9px 16px;
+      font-size:0.82rem; font-weight:600; letter-spacing:0.01em;
+      box-shadow:0 2px 14px rgba(232,93,26,0.35);
+    }
+    .at-annc a { color:#fff; text-decoration:underline; font-weight:700; }
+    .at-annc .at-annc-close {
+      position:absolute; top:50%; right:10px; transform:translateY(-50%);
+      background:rgba(255,255,255,0.18); border:0; color:#fff;
+      width:26px; height:26px; border-radius:50%; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.75rem; transition:background 0.2s;
+    }
+    .at-annc .at-annc-close:hover { background:rgba(255,255,255,0.3); }
+    .at-annc .at-annc-tag {
+      display:inline-block; background:rgba(0,0,0,0.22); color:#FFF8EE;
+      font-family:'JetBrains Mono', monospace; font-size:0.68rem;
+      padding:1px 7px; border-radius:6px; margin:0 4px; letter-spacing:1px;
+    }
+    @keyframes atAnncShift { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+
+    /* Trust badges marquee */
+    .at-trust-strip {
+      background:#FFF2DE; border-block:1px solid rgba(232,93,26,0.18);
+      overflow:hidden; padding:11px 0; position:relative;
+    }
+    @media (prefers-color-scheme: dark) {
+      .at-trust-strip { background:#1A110A; border-color:rgba(255,129,64,0.18); }
+    }
+    .at-trust-track {
+      display:flex; gap:38px; width:max-content;
+      animation:atTrustScroll 30s linear infinite;
+    }
+    .at-trust-strip:hover .at-trust-track { animation-play-state:paused; }
+    .at-trust-item {
+      display:inline-flex; align-items:center; gap:7px;
+      font-family:'JetBrains Mono', monospace; font-size:0.74rem;
+      font-weight:600; color:#6B3410; text-transform:uppercase; letter-spacing:1.2px;
+      white-space:nowrap;
+    }
+    @media (prefers-color-scheme: dark) { .at-trust-item { color:#F4C07A; } }
+    .at-trust-item i { color:#0B7A75; font-size:0.78rem; }
+    @media (prefers-color-scheme: dark) { .at-trust-item i { color:#5FDDD4; } }
+    @keyframes atTrustScroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+    /* Quick-book route pills */
+    .at-quick-wrap {
+      max-width:1180px; margin:28px auto 0; padding:0 20px;
+      position:relative; z-index:3;
+    }
+    .at-quick-head {
+      display:flex; align-items:center; gap:10px; margin-bottom:12px;
+      font-family:'JetBrains Mono', monospace; font-size:0.72rem;
+      color:#0B7A75; text-transform:uppercase; letter-spacing:1.6px; font-weight:700;
+    }
+    @media (prefers-color-scheme: dark) { .at-quick-head { color:#5FDDD4; } }
+    .at-quick-head::before {
+      content:''; width:8px; height:8px; border-radius:50%; background:#E85D1A;
+      box-shadow:0 0 0 0 rgba(232,93,26,0.6); animation:atLivePulse 2s infinite;
+    }
+    .at-quick-grid {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+      gap:12px;
+    }
+    .at-quick-card {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      background:rgba(255,255,255,0.75); backdrop-filter:blur(10px);
+      border:1.5px solid rgba(232,93,26,0.2); border-radius:14px;
+      padding:14px 16px; text-align:left; cursor:pointer;
+      font-family:inherit; color:inherit;
+      transition:transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s, border-color 0.25s;
+    }
+    @media (prefers-color-scheme: dark) {
+      .at-quick-card { background:rgba(26,17,10,0.65); border-color:rgba(255,129,64,0.25); }
+    }
+    .at-quick-card:hover {
+      transform:translateY(-4px); border-color:#E85D1A;
+      box-shadow:0 12px 32px rgba(232,93,26,0.18);
+    }
+    .at-quick-route { font-weight:700; font-size:0.95rem; color:#1B1410; display:flex; align-items:center; gap:7px; }
+    @media (prefers-color-scheme: dark) { .at-quick-route { color:#FFF8EE; } }
+    .at-quick-route .arrow { color:#E85D1A; font-size:0.8rem; }
+    .at-quick-sub { font-size:0.72rem; color:#6B3410; margin-top:3px; font-family:'JetBrains Mono', monospace; letter-spacing:0.5px; }
+    @media (prefers-color-scheme: dark) { .at-quick-sub { color:#C9A678; } }
+    .at-quick-price {
+      font-family:'Space Grotesk', sans-serif; font-weight:800; font-size:1.05rem;
+      background:linear-gradient(135deg, #E85D1A, #F59E0B);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      white-space:nowrap;
+    }
+    .at-quick-price small { font-size:0.68rem; font-weight:500; opacity:0.85; -webkit-text-fill-color:#E85D1A; }
+
+    /* Live activity ticker */
+    .at-ticker {
+      max-width:1180px; margin:32px auto 0; padding:0 20px;
+    }
+    .at-ticker-inner {
+      display:flex; align-items:center; gap:14px;
+      background:linear-gradient(135deg, rgba(11,122,117,0.08), rgba(20,160,152,0.06));
+      border:1px solid rgba(11,122,117,0.18);
+      border-radius:14px; padding:12px 16px;
+      font-size:0.85rem; overflow:hidden;
+    }
+    @media (prefers-color-scheme: dark) {
+      .at-ticker-inner {
+        background:linear-gradient(135deg, rgba(20,160,152,0.08), rgba(11,122,117,0.04));
+        border-color:rgba(95,221,212,0.2);
+      }
+    }
+    .at-ticker-tag {
+      flex-shrink:0; display:inline-flex; align-items:center; gap:6px;
+      font-family:'JetBrains Mono', monospace; font-size:0.65rem;
+      font-weight:700; color:#0B7A75; text-transform:uppercase; letter-spacing:1.4px;
+      background:rgba(11,122,117,0.1); padding:4px 10px; border-radius:20px;
+    }
+    @media (prefers-color-scheme: dark) { .at-ticker-tag { color:#5FDDD4; background:rgba(95,221,212,0.1); } }
+    .at-ticker-tag::before {
+      content:''; width:6px; height:6px; border-radius:50%; background:#22c55e;
+      animation:atLivePulse 2s infinite;
+    }
+    .at-ticker-rot { flex:1; min-width:0; position:relative; height:1.4em; }
+    .at-ticker-rot > span {
+      position:absolute; inset:0; display:flex; align-items:center; gap:7px;
+      color:#4A3B2E; font-weight:500;
+      opacity:0; transform:translateY(8px);
+      transition:opacity 0.4s, transform 0.4s;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    @media (prefers-color-scheme: dark) { .at-ticker-rot > span { color:#E6D4BE; } }
+    .at-ticker-rot > span.on { opacity:1; transform:translateY(0); }
+    .at-ticker-rot .ago {
+      font-family:'JetBrains Mono', monospace; font-size:0.72rem;
+      color:#8B6F4E; margin-left:auto; flex-shrink:0;
+    }
+
+    /* Enhanced WhatsApp FAB with text tooltip */
+    .wa-fab::before { border-color:#25d366 !important; }
+    .wa-fab-label {
+      position:fixed; bottom:calc(var(--wa-fab-bottom, 24px) + 8px); right:88px;
+      background:#1B1410; color:#fff; padding:8px 14px; border-radius:22px;
+      font-size:0.78rem; font-weight:600; white-space:nowrap;
+      box-shadow:0 8px 24px rgba(0,0,0,0.25);
+      z-index:999; pointer-events:none;
+      animation:atWaLabel 6s ease-in-out infinite;
+    }
+    .wa-fab-label::after {
+      content:''; position:absolute; top:50%; right:-6px; transform:translateY(-50%);
+      border:6px solid transparent; border-left-color:#1B1410;
+    }
+    @keyframes atWaLabel {
+      0%, 20%, 100%  { opacity:0; transform:translateX(10px); }
+      5%, 15% { opacity:1; transform:translateX(0); }
+    }
+    @media (max-width:640px) { .wa-fab-label { display:none; } }
+
+    /* Sticky mobile CTA bar */
+    .at-sticky {
+      position:fixed; bottom:0; left:0; right:0; z-index:995;
+      display:none; grid-template-columns:1fr 1fr; gap:0;
+      background:#fff; border-top:1px solid rgba(27,20,16,0.12);
+      box-shadow:0 -4px 20px rgba(0,0,0,0.08);
+      padding:env(safe-area-inset-bottom) 0 0 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      .at-sticky { background:#1A110A; border-top-color:rgba(255,129,64,0.2); }
+    }
+    .at-sticky > a, .at-sticky > button {
+      display:flex; align-items:center; justify-content:center; gap:7px;
+      padding:8px 10px; font-size:0.86rem; font-weight:700; line-height:1.1;
+      border:0; cursor:pointer; text-decoration:none;
+    }
+    .at-sticky .at-s-call {
+      background:#1B1410; color:#FFF8EE;
+    }
+    @media (prefers-color-scheme: dark) { .at-sticky .at-s-call { background:#2A1B10; color:#FFE8CC; } }
+    .at-sticky .at-s-wa {
+      background:#25d366; color:#fff; position:relative; overflow:hidden;
+    }
+    .at-sticky .at-s-wa::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      transform:translateX(-100%); animation:atStickyShine 3.5s ease-in-out infinite;
+    }
+    @keyframes atStickyShine { 0%,55% { transform:translateX(-100%); } 70%,100% { transform:translateX(100%); } }
+    .at-sticky i { font-size:0.95rem; }
+    .at-sticky .at-s-sub {
+      display:block; font-size:0.58rem; font-weight:500; opacity:0.75; margin-top:0;
+      letter-spacing:0.4px;
+    }
+    @media (max-width:768px) {
+      .at-sticky { display:grid; }
+      body { padding-bottom:50px; }
+      .wa-fab, .wa-fab-label { display:none !important; }
+    }
+
+    /* Mini FAQ */
+    .at-faq {
+      max-width:900px; margin:0 auto; padding:72px 20px;
+    }
+    .at-faq-head { text-align:center; margin-bottom:28px; }
+    .at-faq-head .eyebrow { display:inline-block; margin-bottom:8px; }
+    .at-faq-head h2 {
+      font-family:'Space Grotesk','Fraunces',serif;
+      font-size:clamp(1.6rem, 4vw, 2.1rem); font-weight:800;
+      letter-spacing:-0.025em; color:#1B1410; margin:0;
+    }
+    @media (prefers-color-scheme: dark) { .at-faq-head h2 { color:#FFF8EE; } }
+    .at-faq-head h2 em { color:#E85D1A; font-style:normal; }
+    .at-faq-item {
+      background:rgba(255,255,255,0.7); border:1.5px solid rgba(232,93,26,0.15);
+      border-radius:14px; margin-bottom:10px; overflow:hidden;
+      transition:border-color 0.25s, box-shadow 0.25s;
+    }
+    @media (prefers-color-scheme: dark) {
+      .at-faq-item { background:rgba(26,17,10,0.55); border-color:rgba(255,129,64,0.2); }
+    }
+    .at-faq-item[open] { border-color:#E85D1A; box-shadow:0 10px 28px rgba(232,93,26,0.12); }
+    .at-faq-item summary {
+      padding:16px 18px; cursor:pointer; list-style:none;
+      font-weight:700; font-size:0.95rem; color:#1B1410;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    @media (prefers-color-scheme: dark) { .at-faq-item summary { color:#FFF8EE; } }
+    .at-faq-item summary::-webkit-details-marker { display:none; }
+    .at-faq-item summary::after {
+      content:'\002B'; font-weight:300; font-size:1.3rem; color:#E85D1A;
+      transition:transform 0.25s;
+    }
+    .at-faq-item[open] summary::after { content:'\2212'; transform:rotate(180deg); }
+    .at-faq-item p {
+      padding:0 18px 16px; margin:0; color:#4A3B2E; font-size:0.88rem; line-height:1.65;
+    }
+    @media (prefers-color-scheme: dark) { .at-faq-item p { color:#C9A678; } }
+
+    /* Ensure announcement bar pushes nav down */
+    body.at-has-annc .site-nav { top:var(--at-annc-h, 40px); }
+    body.at-has-annc main { padding-top:0; }
+
+    /* ═══════════════════════════════════════════════════════════
+       PHONE MOCKUP — realistic iPhone frame + animated chat
+       ═══════════════════════════════════════════════════════════ */
+    .at-phone-wrap {
+      display:flex; justify-content:center; padding:20px 0 10px;
+      perspective:1200px;
+    }
+    .at-phone {
+      position:relative; width:300px; height:620px; flex-shrink:0;
+      background:linear-gradient(145deg, #1a1a1c 0%, #0a0a0c 100%);
+      border-radius:46px; padding:12px;
+      box-shadow:
+        0 30px 70px rgba(0,0,0,0.45),
+        0 10px 30px rgba(232,93,26,0.15),
+        inset 0 0 0 2px rgba(255,255,255,0.08);
+      transform:rotateY(var(--ph-ry,-6deg)) rotateX(var(--ph-rx,4deg)) translateY(var(--ph-ty,0));
+      transition:transform 0.5s cubic-bezier(.22,1,.36,1);
+      animation:atPhoneFloat 6s ease-in-out infinite;
+    }
+    .at-phone:hover { --ph-ry:0deg; --ph-rx:0deg; transform:rotateY(0) rotateX(0) scale(1.03); animation-play-state:paused; }
+    @keyframes atPhoneFloat {
+      0%,100% { --ph-ty:0px; transform:rotateY(var(--ph-ry,-6deg)) rotateX(var(--ph-rx,4deg)) translateY(0); }
+      50%     { --ph-ty:-10px; transform:rotateY(var(--ph-ry,-6deg)) rotateX(var(--ph-rx,4deg)) translateY(-10px); }
+    }
+
+    /* Screen reflection sweep */
+    .at-phone .at-screen::after {
+      content:''; position:absolute; top:-60%; left:-60%;
+      width:60%; height:220%; z-index:6; pointer-events:none;
+      background:linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.1) 48%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.1) 52%, transparent 60%);
+      transform:rotate(18deg);
+      animation:atScreenShine 7s ease-in-out infinite;
+    }
+    @keyframes atScreenShine {
+      0%, 60% { left:-60%; opacity:0; }
+      70%     { opacity:1; }
+      100%    { left:120%; opacity:0; }
+    }
+
+    /* Camera lens glint */
+    .at-phone::after {
+      content:''; position:absolute; top:19px; left:50%; transform:translateX(16px);
+      width:8px; height:8px; border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, #1a4a4a 0%, #0a1515 70%);
+      z-index:6; box-shadow:inset 0 0 2px rgba(255,255,255,0.3);
+      animation:atLensGlint 5s ease-in-out infinite;
+    }
+    @keyframes atLensGlint {
+      0%, 85%, 100% { box-shadow:inset 0 0 2px rgba(255,255,255,0.3); }
+      90%           { box-shadow:inset 0 0 2px rgba(255,255,255,0.3), 0 0 8px rgba(100,200,255,0.5); }
+    }
+    .at-phone::before {
+      content:''; position:absolute; top:12px; left:50%; transform:translateX(-50%);
+      width:110px; height:28px; background:#000;
+      border-radius:0 0 18px 18px; z-index:5;
+    }
+    /* Side buttons */
+    .at-phone-btns { position:absolute; inset:0; pointer-events:none; z-index:1; }
+    .at-phone-btns::before, .at-phone-btns::after {
+      content:''; position:absolute; background:#0a0a0c;
+      border-radius:2px;
+    }
+    .at-phone-btns::before { left:-2px; top:120px; width:3px; height:30px; }
+    .at-phone-btns::after  { right:-2px; top:140px; width:3px; height:60px; }
+
+    .at-screen {
+      width:100%; height:100%; background:#0b141a;
+      border-radius:34px; overflow:hidden;
+      display:flex; flex-direction:column; position:relative;
+    }
+    /* WhatsApp chat wallpaper */
+    .at-screen::before {
+      content:''; position:absolute; inset:0; opacity:0.07; pointer-events:none;
+      background-image:
+        radial-gradient(circle at 20% 30%, #25d366 0, transparent 2px),
+        radial-gradient(circle at 70% 50%, #25d366 0, transparent 1.5px),
+        radial-gradient(circle at 40% 80%, #25d366 0, transparent 2px),
+        radial-gradient(circle at 85% 20%, #25d366 0, transparent 1px);
+      background-size:60px 60px;
+    }
+
+    /* iOS status bar */
+    .at-status {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 24px 4px; color:#fff; font-family:-apple-system,'SF Pro Display',sans-serif;
+      font-size:0.78rem; font-weight:600; position:relative; z-index:3;
+    }
+    .at-status-right { display:flex; align-items:center; gap:6px; }
+    .at-status svg { width:14px; height:14px; fill:#fff; }
+    .at-status .batt {
+      display:inline-block; width:22px; height:11px; border:1.2px solid #fff;
+      border-radius:3px; position:relative; padding:1px;
+    }
+    .at-status .batt::after {
+      content:''; position:absolute; right:-3px; top:3px; width:2px; height:4px;
+      background:#fff; border-radius:0 1px 1px 0;
+    }
+    .at-status .batt-fill {
+      display:block; width:85%; height:100%; background:#fff; border-radius:1px;
+    }
+
+    /* WhatsApp header */
+    .at-chat-head {
+      display:flex; align-items:center; gap:10px; padding:10px 14px;
+      background:#1f2c33; position:relative; z-index:2;
+      box-shadow:0 1px 0 rgba(0,0,0,0.3);
+    }
+    .at-chat-back {
+      color:#a4b2bc; font-size:1.1rem; cursor:default;
+    }
+    .at-chat-av {
+      width:38px; height:38px; border-radius:50%;
+      background:linear-gradient(135deg, #E85D1A, #F59E0B);
+      display:flex; align-items:center; justify-content:center;
+      color:#fff; font-weight:700; font-size:1rem;
+      box-shadow:0 2px 6px rgba(0,0,0,0.3);
+    }
+    .at-chat-info { flex:1; min-width:0; }
+    .at-chat-name {
+      color:#e9edef; font-size:0.9rem; font-weight:600; letter-spacing:0.01em;
+    }
+    .at-chat-sub {
+      color:#8696a0; font-size:0.68rem; font-weight:400; margin-top:1px;
+      display:flex; align-items:center; gap:4px; min-height:0.9em;
+    }
+    .at-chat-actions {
+      display:flex; align-items:center; gap:14px;
+      color:#a4b2bc; font-size:0.95rem;
+    }
+
+    /* Chat body */
+    .at-chat-body {
+      flex:1; overflow:hidden; padding:14px 10px 10px;
+      position:relative; z-index:1;
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .at-msg {
+      max-width:78%; padding:7px 10px 20px;
+      font-size:0.77rem; line-height:1.4; color:#e9edef;
+      border-radius:8px; position:relative;
+      opacity:0; transform:translateY(16px) scale(0.85);
+      transition:opacity 0.3s ease, transform 0.5s cubic-bezier(.34,1.56,.64,1);
+      word-wrap:break-word; box-shadow:0 1px 1px rgba(0,0,0,0.15);
+    }
+    .at-msg.out.show { animation:atMsgOut 0.5s cubic-bezier(.34,1.56,.64,1); }
+    .at-msg.in.show  { animation:atMsgIn  0.5s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes atMsgOut {
+      0%   { opacity:0; transform:translate(20px,8px) scale(0.85); }
+      60%  { transform:translate(-3px,0) scale(1.02); }
+      100% { opacity:1; transform:translate(0,0) scale(1); }
+    }
+    @keyframes atMsgIn {
+      0%   { opacity:0; transform:translate(-20px,8px) scale(0.85); }
+      60%  { transform:translate(3px,0) scale(1.02); }
+      100% { opacity:1; transform:translate(0,0) scale(1); }
+    }
+    .at-msg.in  {
+      background:#202c33; align-self:flex-start;
+      border-top-left-radius:2px;
+    }
+    .at-msg.out {
+      background:#005c4b; align-self:flex-end;
+      border-top-right-radius:2px;
+    }
+    .at-msg.out::before, .at-msg.in::before {
+      content:''; position:absolute; top:0; width:8px; height:13px;
+    }
+    .at-msg.in::before  { left:-6px;  background:#202c33; clip-path:polygon(100% 0, 0 0, 100% 100%); }
+    .at-msg.out::before { right:-6px; background:#005c4b; clip-path:polygon(0 0, 100% 0, 0 100%); }
+    .at-msg.show { opacity:1; transform:translateY(0) scale(1); }
+    .at-msg b { color:#e9edef; font-weight:600; }
+    .at-msg .emoji { font-size:0.95em; }
+    .at-msg .meta {
+      position:absolute; right:8px; bottom:4px;
+      font-size:0.58rem; color:rgba(255,255,255,0.55);
+      display:flex; align-items:center; gap:3px;
+    }
+    .at-msg.in .meta { color:#8696a0; }
+    .at-msg .ticks { color:#53bdeb; font-size:0.72rem; letter-spacing:-1px; }
+
+    /* Typing indicator */
+    .at-typing {
+      align-self:flex-start; background:#202c33; padding:10px 12px;
+      border-radius:8px; border-top-left-radius:2px;
+      display:none; align-items:center; gap:4px;
+      box-shadow:0 1px 1px rgba(0,0,0,0.15);
+    }
+    .at-typing.show { display:inline-flex; }
+    .at-typing span {
+      width:6px; height:6px; border-radius:50%; background:#8696a0;
+      animation:atTypeDot 1.2s ease-in-out infinite;
+    }
+    .at-typing span:nth-child(2) { animation-delay:0.15s; }
+    .at-typing span:nth-child(3) { animation-delay:0.3s; }
+    @keyframes atTypeDot {
+      0%,60%,100% { transform:translateY(0); opacity:0.5; }
+      30%         { transform:translateY(-4px); opacity:1; }
+    }
+
+    /* Input bar (decorative, bottom of phone) */
+    .at-input-bar {
+      padding:8px 10px; display:flex; align-items:center; gap:8px;
+      background:#1f2c33; border-top:1px solid rgba(255,255,255,0.04);
+      position:relative; z-index:2;
+    }
+    .at-input {
+      flex:1; background:#2a3942; color:#8696a0;
+      border-radius:22px; padding:8px 14px; font-size:0.72rem;
+      display:flex; align-items:center; gap:6px;
+    }
+    .at-input-send {
+      width:36px; height:36px; border-radius:50%; background:#00a884;
+      color:#fff; display:flex; align-items:center; justify-content:center;
+      font-size:0.85rem; flex-shrink:0;
+      box-shadow:0 2px 6px rgba(0,168,132,0.4);
+    }
+
+    /* Home indicator */
+    .at-home-ind {
+      position:absolute; bottom:6px; left:50%; transform:translateX(-50%);
+      width:120px; height:4px; background:rgba(255,255,255,0.35);
+      border-radius:2px; z-index:4;
+    }
+
+    /* Glow behind phone */
+    .at-phone-wrap { position:relative; }
+    .at-phone-wrap::before {
+      content:''; position:absolute; top:50%; left:50%;
+      width:360px; height:420px; transform:translate(-50%,-50%);
+      background:radial-gradient(ellipse, rgba(232,93,26,0.22) 0%, transparent 60%);
+      filter:blur(50px); z-index:-1; pointer-events:none;
+      animation:atPhoneGlow 5s ease-in-out infinite;
+    }
+    @keyframes atPhoneGlow {
+      0%,100% { opacity:0.6; transform:translate(-50%,-50%) scale(1); }
+      50%     { opacity:0.9; transform:translate(-50%,-50%) scale(1.08); }
+    }
+
+    /* Avatar online-status pulse */
+    .at-chat-av { position:relative; }
+    .at-chat-av::after {
+      content:''; position:absolute; bottom:-1px; right:-1px;
+      width:10px; height:10px; border-radius:50%; background:#22c55e;
+      border:2px solid #1f2c33;
+      box-shadow:0 0 0 0 rgba(34,197,94,0.7);
+      animation:atAvatarPulse 2.2s ease-out infinite;
+    }
+    @keyframes atAvatarPulse {
+      0%   { box-shadow:0 0 0 0 rgba(34,197,94,0.75); }
+      70%  { box-shadow:0 0 0 7px rgba(34,197,94,0); }
+      100% { box-shadow:0 0 0 0 rgba(34,197,94,0); }
+    }
+
+    /* Signal bar flicker */
+    .at-status svg:first-of-type path { animation:atSignal 2.4s ease-in-out infinite; transform-origin:center bottom; }
+    @keyframes atSignal {
+      0%,100% { opacity:1; }
+      50%     { opacity:0.55; }
+    }
+
+    /* Input bar mic "recording" subtle breathe */
+    .at-input-send {
+      animation:atSendBreathe 2.6s ease-in-out infinite;
+    }
+    @keyframes atSendBreathe {
+      0%,100% { box-shadow:0 2px 6px rgba(0,168,132,0.4); transform:scale(1); }
+      50%     { box-shadow:0 4px 14px rgba(0,168,132,0.7); transform:scale(1.06); }
+    }
+
+    /* Decorative tap-ripple on outgoing tick */
+    .at-msg.out.show .ticks {
+      display:inline-block;
+      animation:atTickPop 0.6s ease 0.1s both;
+    }
+    @keyframes atTickPop {
+      0%   { transform:scale(0.4); opacity:0; }
+      60%  { transform:scale(1.2); }
+      100% { transform:scale(1); opacity:1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .at-phone, .at-phone-wrap::before, .at-screen::after, .at-phone::after,
+      .at-chat-av::after, .at-status svg:first-of-type path,
+      .at-input-send { animation:none !important; }
+      .at-msg { opacity:1; transform:none; animation:none !important; }
+    }
+    @media (max-width:420px) {
+      .at-phone { width:270px; height:560px; padding:10px; border-radius:40px; }
+      .at-phone::before { width:100px; height:24px; }
+      .at-phone-wrap::before { width:280px; height:340px; }
+    }
+
+    /* ═══ Hero phone — side-by-side layout ═══ */
+    .at-hero-phone-col {
+      display:flex; justify-content:center; align-items:center;
+      position:relative; z-index:3; padding:0;
+    }
+    .at-hero-phone-col .at-phone-wrap { padding:0; }
+    .at-hero-phone-col .at-phone { width:260px; height:540px; padding:9px; border-radius:40px; }
+    .at-hero-phone-col .at-phone::before { width:96px; height:24px; }
+    .at-hero-phone-col .at-phone-wrap::before { width:300px; height:360px; }
+
+    /* Phone stacks after text content on all screens */
+    .hero .at-hero-phone-col { margin-top:12px; width:100%; }
+
+    @media (max-width: 719px) {
+      .hero .at-hero-phone-col { margin-top:4px; }
+      .at-hero-phone-col .at-phone { width:220px; height:460px; padding:7px; border-radius:34px; transform:none; animation:none; }
+      .at-hero-phone-col .at-phone::before { width:80px; height:20px; }
+      .at-hero-phone-col .at-phone-wrap::before { width:240px; height:300px; }
+      .at-hero-phone-col .at-chat-head { padding:7px 10px; }
+      .at-hero-phone-col .at-chat-av { width:28px; height:28px; font-size:0.82rem; }
+      .at-hero-phone-col .at-chat-name { font-size:0.76rem; }
+      .at-hero-phone-col .at-chat-sub { font-size:0.6rem; }
+      .at-hero-phone-col .at-chat-actions { gap:10px; font-size:0.8rem; }
+      .at-hero-phone-col .at-status { padding:9px 16px 3px; font-size:0.66rem; }
+      .at-hero-phone-col .at-msg { font-size:0.66rem; padding:6px 8px 16px; }
+      .at-hero-phone-col .at-input-bar { padding:5px 8px; }
+      .at-hero-phone-col .at-input { font-size:0.6rem; padding:5px 10px; }
+      .at-hero-phone-col .at-input-send { width:28px; height:28px; font-size:0.7rem; }
+    }
+    @media (max-width: 380px) {
+      .at-hero-phone-col .at-phone { width:195px; height:410px; }
+      .at-hero-phone-col .at-phone-wrap::before { width:210px; height:260px; }
+    }
+  </style>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="36497ef4-1185-47b9-bcfb-24598a1a29d3"></script>
   <script src="app.js" defer></script>
@@ -101,6 +849,8 @@
 <body>
   <a href="#booking-form" class="sr-skip">Skip to booking form</a>
 
+  <div class="at-scroll-progress" id="atScrollProgress" aria-hidden="true"></div>
+
   <!-- ═══ NAV ═══ -->
   <header class="site-nav" role="banner">
     <a href="#" class="brand" aria-label="Anvisha Travels — home">
@@ -132,6 +882,10 @@
 
     <!-- ═══ HERO ═══ -->
     <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="at-aurora" aria-hidden="true">
+        <span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span>
+      </div>
+      <div class="at-hero-grid" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="hero-kicker rise d1">Banki · Cuttack · Since Forever</p>
@@ -169,8 +923,115 @@
             <span class="lbl">Verified</span>
           </div>
         </div>
+
+        <!-- Quick-book popular routes -->
+        <div class="at-quick-wrap at-rv" aria-label="Popular routes">
+          <p class="at-quick-head">Popular routes · tap to book</p>
+          <div class="at-quick-grid">
+            <button type="button" class="at-quick-card" data-quick="Cuttack Buxi Bazar">
+              <div>
+                <div class="at-quick-route">Banki <span class="arrow"><i class="fas fa-arrow-right-long"></i></span> Cuttack</div>
+                <div class="at-quick-sub">Sedan · Comfortable</div>
+              </div>
+              <div class="at-quick-price"><i class="fas fa-arrow-right"></i></div>
+            </button>
+            <button type="button" class="at-quick-card" data-quick="Biju Patnaik Airport, Bhubaneswar">
+              <div>
+                <div class="at-quick-route">Banki <span class="arrow"><i class="fas fa-arrow-right-long"></i></span> BBSR Airport</div>
+                <div class="at-quick-sub">Sedan · Luggage-ready</div>
+              </div>
+              <div class="at-quick-price"><i class="fas fa-arrow-right"></i></div>
+            </button>
+            <button type="button" class="at-quick-card" data-quick="Puri Jagannath Temple">
+              <div>
+                <div class="at-quick-route">Banki <span class="arrow"><i class="fas fa-arrow-right-long"></i></span> Puri</div>
+                <div class="at-quick-sub">Round trip · Sedan</div>
+              </div>
+              <div class="at-quick-price"><i class="fas fa-arrow-right"></i></div>
+            </button>
+            <button type="button" class="at-quick-card" data-quick="Cuttack Railway Station">
+              <div>
+                <div class="at-quick-route">Banki <span class="arrow"><i class="fas fa-arrow-right-long"></i></span> CTC Railway</div>
+                <div class="at-quick-sub">Sedan · PNR-timed</div>
+              </div>
+              <div class="at-quick-price"><i class="fas fa-arrow-right"></i></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live activity ticker -->
+        <div class="at-ticker at-rv" aria-label="Recent bookings">
+          <div class="at-ticker-inner">
+            <span class="at-ticker-tag">Live</span>
+            <div class="at-ticker-rot" id="atTicker"></div>
+          </div>
+        </div>
+
+        <!-- Animated phone mockup — after text content -->
+        <div class="at-hero-phone-col" aria-hidden="true">
+          <div class="at-phone-wrap">
+            <div class="at-phone">
+              <div class="at-phone-btns"></div>
+              <div class="at-screen">
+                <div class="at-status">
+                  <span class="at-status-time">9:41</span>
+                  <div class="at-status-right">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h3v-3H2v3zm5 0h3v-7H7v7zm5 0h3v-11h-3v11zm5 0h3V5h-3v15z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7.3 3 3.1 5 .1 8.2l2.1 2.1C4.7 7.6 8.2 6 12 6s7.3 1.6 9.8 4.3l2.1-2.1C20.9 5 16.7 3 12 3zm0 6c-2.8 0-5.3 1-7.3 2.9l2.1 2.1C8.2 12.7 10 12 12 12s3.8.7 5.2 2l2.1-2.1C17.3 10 14.8 9 12 9zm0 6c-1 0-1.9.3-2.6 1l2.6 2.6 2.6-2.6c-.7-.7-1.6-1-2.6-1z"/></svg>
+                    <span class="batt"><span class="batt-fill"></span></span>
+                  </div>
+                </div>
+                <div class="at-chat-head">
+                  <span class="at-chat-back">‹</span>
+                  <div class="at-chat-av">A</div>
+                  <div class="at-chat-info">
+                    <div class="at-chat-name">Anvisha Travels</div>
+                    <div class="at-chat-sub" id="atChatStatus">online</div>
+                  </div>
+                  <div class="at-chat-actions">
+                    <i class="fas fa-video" aria-hidden="true"></i>
+                    <i class="fas fa-phone" aria-hidden="true"></i>
+                    <i class="fas fa-ellipsis-vertical" aria-hidden="true"></i>
+                  </div>
+                </div>
+                <div class="at-chat-body" id="atChatBody"></div>
+                <div class="at-input-bar">
+                  <i class="far fa-face-smile" style="color:#8696a0;"></i>
+                  <div class="at-input"><i class="fas fa-paperclip" style="color:#8696a0;"></i> Message</div>
+                  <div class="at-input-send"><i class="fas fa-microphone"></i></div>
+                </div>
+                <div class="at-home-ind"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
+
+    <!-- ═══ TRUST BADGES MARQUEE ═══ -->
+    <div class="at-trust-strip" aria-label="Why ride with us">
+      <div class="at-trust-track" id="atTrustTrack">
+        <!-- Set 1 -->
+        <span class="at-trust-item"><i class="fas fa-shield-halved"></i> Verified Local Drivers</span>
+        <span class="at-trust-item"><i class="fas fa-tag"></i> Fixed Transparent Fares</span>
+        <span class="at-trust-item"><i class="fas fa-handshake-angle"></i> Dependable Pickup</span>
+        <span class="at-trust-item"><i class="fas fa-car-side"></i> Clean · Sanitised Cars</span>
+        <span class="at-trust-item"><i class="fas fa-phone-volume"></i> Driver Calls Before Arrival</span>
+        <span class="at-trust-item"><i class="fas fa-rupee-sign"></i> No Surge · No Hidden Charges</span>
+        <span class="at-trust-item"><i class="fas fa-location-dot"></i> Banki · Cuttack · BBSR · Puri</span>
+        <span class="at-trust-item"><i class="fas fa-handshake"></i> Trusted by 500+ Riders</span>
+        <!-- Set 2 (dup for infinite scroll) -->
+        <span class="at-trust-item"><i class="fas fa-shield-halved"></i> Verified Local Drivers</span>
+        <span class="at-trust-item"><i class="fas fa-tag"></i> Fixed Transparent Fares</span>
+        <span class="at-trust-item"><i class="fas fa-handshake-angle"></i> Dependable Pickup</span>
+        <span class="at-trust-item"><i class="fas fa-car-side"></i> Clean · Sanitised Cars</span>
+        <span class="at-trust-item"><i class="fas fa-phone-volume"></i> Driver Calls Before Arrival</span>
+        <span class="at-trust-item"><i class="fas fa-rupee-sign"></i> No Surge · No Hidden Charges</span>
+        <span class="at-trust-item"><i class="fas fa-location-dot"></i> Banki · Cuttack · BBSR · Puri</span>
+        <span class="at-trust-item"><i class="fas fa-handshake"></i> Trusted by 500+ Riders</span>
+      </div>
+    </div>
 
     <div class="route-sep" aria-hidden="true">
       <svg viewBox="0 0 1200 22" preserveAspectRatio="none"><line x1="0" y1="11" x2="1200" y2="11"/></svg>
@@ -179,7 +1040,7 @@
     <!-- ═══ BOOKING FORM ═══ -->
     <section class="booking" id="booking-form" aria-labelledby="book-heading">
       <div class="container">
-        <div class="book-card">
+        <div class="book-card at-rv zoom">
           <div class="book-head">
             <div class="book-head-icon"><i class="fas fa-route" aria-hidden="true"></i></div>
             <div>
@@ -343,27 +1204,27 @@
         </div>
 
         <div class="route-cards">
-          <button type="button" class="route-card" data-route="1" data-dest="">
+          <button type="button" class="route-card at-tilt at-rv" data-route="1" data-dest="">
             <div class="rc-head">
               <span class="rc-num">01</span>
               <span class="rc-icon" aria-hidden="true">🏘️</span>
             </div>
             <h3>The Neighbourhood Loop</h3>
-            <p>Quick hops around Banki, Athagarh &amp; greater Cuttack district. Under 10 minutes to your door.</p>
+            <p>Quick hops around Banki, Athagarh &amp; greater Cuttack district. A familiar car to your door.</p>
             <span class="rc-cta">Local rides <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
           </button>
 
-          <button type="button" class="route-card" data-route="2" data-dest="Puri Jagannath Temple">
+          <button type="button" class="route-card at-tilt at-rv" data-route="2" data-dest="Puri Jagannath Temple">
             <div class="rc-head">
               <span class="rc-num">02</span>
               <span class="rc-icon" aria-hidden="true">🌊</span>
             </div>
             <h3>The Coastline Run</h3>
-            <p>Puri temple in the morning, Konark by lunch, Chandrabhaga by sunset. We know every shortcut.</p>
+            <p>Puri temple, Konark sun temple, Chandrabhaga beach — we know every shortcut on the coastline.</p>
             <span class="rc-cta">Outstation <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
           </button>
 
-          <button type="button" class="route-card" data-route="3" data-dest="Biju Patnaik Airport, Bhubaneswar">
+          <button type="button" class="route-card at-tilt at-rv" data-route="3" data-dest="Biju Patnaik Airport, Bhubaneswar">
             <div class="rc-head">
               <span class="rc-num">03</span>
               <span class="rc-icon" aria-hidden="true">✈️</span>
@@ -373,7 +1234,7 @@
             <span class="rc-cta">Airport &amp; rail <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
           </button>
 
-          <button type="button" class="route-card" data-route="4" data-dest="">
+          <button type="button" class="route-card at-tilt at-rv" data-route="4" data-dest="">
             <div class="rc-head">
               <span class="rc-num">04</span>
               <span class="rc-icon" aria-hidden="true">💐</span>
@@ -400,7 +1261,7 @@
         </header>
 
         <div class="fleet-grid">
-          <button type="button" class="fleet-car" data-pax="3">
+          <button type="button" class="fleet-car at-tilt at-rv" data-pax="3">
             <svg class="fleet-svg" viewBox="0 0 220 110" aria-hidden="true">
               <path d="M 20 60 L 40 30 Q 46 22 60 22 L 160 22 Q 174 22 180 30 L 200 60 L 200 82 Q 200 88 194 88 L 190 88 Q 190 100 176 100 Q 162 100 162 88 L 58 88 Q 58 100 44 100 Q 30 100 30 88 L 26 88 Q 20 88 20 82 Z" fill="#E85D1A"/>
               <path d="M 48 60 L 60 34 Q 64 30 72 30 L 148 30 Q 156 30 160 34 L 172 60 Z" fill="#C9410F"/>
@@ -415,7 +1276,7 @@
             <span class="use">Best for 1–4 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
           </button>
 
-          <button type="button" class="fleet-car popular" data-pax="4">
+          <button type="button" class="fleet-car popular at-tilt at-rv" data-pax="4">
             <span class="fleet-badge" aria-label="Most popular vehicle"><i class="fas fa-star" aria-hidden="true"></i> Most Popular</span>
             <svg class="fleet-svg" viewBox="0 0 220 110" aria-hidden="true">
               <path d="M 10 66 L 30 34 Q 34 28 44 28 L 90 28 L 96 20 Q 100 16 110 16 L 130 16 Q 140 16 144 20 L 150 28 L 180 28 Q 190 28 194 34 L 210 66 L 210 82 Q 210 88 204 88 L 200 88 Q 200 100 186 100 Q 172 100 172 88 L 48 88 Q 48 100 34 100 Q 20 100 20 88 L 16 88 Q 10 88 10 82 Z" fill="#0B7A75"/>
@@ -430,7 +1291,7 @@
             <span class="use">Best for 3–5 <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
           </button>
 
-          <button type="button" class="fleet-car" data-pax="6">
+          <button type="button" class="fleet-car at-tilt at-rv" data-pax="6">
             <svg class="fleet-svg" viewBox="0 0 220 110" aria-hidden="true">
               <path d="M 10 70 L 22 26 Q 26 18 40 18 L 180 18 Q 194 18 198 26 L 210 70 L 210 84 Q 210 90 204 90 L 200 90 Q 200 100 186 100 Q 172 100 172 90 L 48 90 Q 48 100 34 100 Q 20 100 20 90 L 16 90 Q 10 90 10 84 Z" fill="#B45309"/>
               <path d="M 40 66 L 50 32 L 105 32 L 105 66 Z" fill="#fff" opacity="0.8"/>
@@ -492,25 +1353,25 @@
         </header>
 
         <div class="postcard-grid">
-          <article class="postcard">
+          <article class="postcard at-tilt at-rv">
             <span class="stamp">Anvisha</span>
             <div class="pc-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
             <h3>Your driver is a neighbour, not a stranger.</h3>
             <p>Every chauffeur is background-checked, locally rooted, and known by name in Banki.</p>
             <div class="signature">— Anvisha team</div>
           </article>
-          <article class="postcard">
+          <article class="postcard at-tilt at-rv">
             <span class="stamp">Anvisha</span>
             <div class="pc-icon"><i class="fas fa-tag" aria-hidden="true"></i></div>
             <h3>The fare you&rsquo;re quoted is the fare you pay.</h3>
             <p>No surge. No hidden waiting charges. What we say on WhatsApp is what you pay at the drop.</p>
             <div class="signature">— Anvisha team</div>
           </article>
-          <article class="postcard">
+          <article class="postcard at-tilt at-rv">
             <span class="stamp">Anvisha</span>
-            <div class="pc-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
-            <h3>Punctual, and always in touch.</h3>
-            <p>Pickups scheduled to the minute. Your driver calls before arrival — you always know exactly when the car will be at your door.</p>
+            <div class="pc-icon"><i class="fas fa-phone-volume" aria-hidden="true"></i></div>
+            <h3>Dependable, and always in touch.</h3>
+            <p>Your driver calls before arrival and stays reachable through the ride — you always know who&rsquo;s coming and where the car is.</p>
             <div class="signature">— Anvisha team</div>
           </article>
         </div>
@@ -530,7 +1391,7 @@
         </header>
 
         <div class="postcard-grid">
-          <article class="postcard review">
+          <article class="postcard review at-tilt at-rv">
             <div class="rv-head">
               <div class="rv-avatar" aria-hidden="true">S</div>
               <div>
@@ -538,10 +1399,10 @@
                 <div class="rv-city">Cuttack</div>
               </div>
             </div>
-            <p>&ldquo;Booked a 4 AM airport drop. Driver called at 3:45 to say he was outside. That never happens with the apps.&rdquo;</p>
+            <p>&ldquo;Booked an airport drop. Driver called me well before he arrived to say he was outside. That never happens with the apps.&rdquo;</p>
             <div class="stars" aria-label="5 out of 5">★★★★★</div>
           </article>
-          <article class="postcard review">
+          <article class="postcard review at-tilt at-rv">
             <div class="rv-head">
               <div class="rv-avatar" aria-hidden="true">P</div>
               <div>
@@ -552,7 +1413,7 @@
             <p>&ldquo;Uses them for my daughter&rsquo;s college run. Same driver most weeks now — she knows him by name.&rdquo;</p>
             <div class="stars" aria-label="5 out of 5">★★★★★</div>
           </article>
-          <article class="postcard review">
+          <article class="postcard review at-tilt at-rv">
             <div class="rv-head">
               <div class="rv-avatar" aria-hidden="true">A</div>
               <div>
@@ -576,7 +1437,7 @@
       <div class="container">
         <header class="section-title-block">
           <p class="eyebrow">A ride in three stops</p>
-          <h2 class="section-title" id="how-heading">Booked before <em>the kettle boils</em></h2>
+          <h2 class="section-title" id="how-heading">A ride, booked over <em>a chat</em></h2>
         </header>
 
         <div class="how-wrap">
@@ -611,14 +1472,14 @@
               <div class="step-num">1</div>
               <div class="step-body">
                 <h4>Tell us where</h4>
-                <p>Name, phone, when, how many. Under a minute.</p>
+                <p>Name, phone, when, how many. A short message is all we need.</p>
               </div>
             </li>
             <li class="step">
               <div class="step-num">2</div>
               <div class="step-body">
                 <h4>We ping back</h4>
-                <p>Driver name, car number &amp; ETA on WhatsApp — usually in 5 minutes.</p>
+                <p>Driver name, car number &amp; ETA sent straight to your WhatsApp.</p>
               </div>
             </li>
             <li class="step">
@@ -637,48 +1498,41 @@
       <svg viewBox="0 0 1200 22" preserveAspectRatio="none"><line x1="0" y1="11" x2="1200" y2="11"/></svg>
     </div>
 
-    <!-- ═══ WHATSAPP PREVIEW MOCK ═══ -->
-    <section class="preview" id="preview" aria-labelledby="preview-heading">
-      <div class="container">
-        <header class="section-title-block">
-          <p class="eyebrow">How the WhatsApp handoff looks</p>
-          <h2 class="section-title" id="preview-heading">You send it. We <em>reply</em>.</h2>
-          <p class="section-lead">No app to install, no OTPs, no menus. Just a thread with a real human.</p>
-        </header>
-
-        <div class="phone-mock" aria-hidden="true">
-          <div class="phone-screen">
-            <div class="phone-header">
-              <div class="p-avatar">A</div>
-              <div class="p-info">
-                <div class="p-name">Anvisha Travels</div>
-                <div class="p-status">online</div>
-              </div>
-            </div>
-            <div class="p-bubble out">
-              🚗 <b>Anvisha Travels - Ride Request</b><br>
-              👤 Sushmita R. · 📞 98765 43210<br>
-              📅 Tue, 12 Feb · 🕕 6:30 AM<br>
-              👥 2 passengers · 🎯 BBSR Airport
-              <span class="ts">6:12 AM<span class="ticks">✓✓</span></span>
-            </div>
-            <div class="p-bubble in">
-              Confirmed! Rakesh · <b>OD-05-CE-7842</b><br>
-              Arriving 6:20 AM 🚗
-              <span class="ts">6:14 AM</span>
-            </div>
-            <div class="p-bubble out">
-              🙏 Thanks!
-              <span class="ts">6:15 AM<span class="ticks">✓✓</span></span>
-            </div>
-            <div class="p-bubble in">
-              Safe travels ✨
-              <span class="ts">6:15 AM</span>
-            </div>
-          </div>
-        </div>
+    <!-- ═══ FAQ ═══ -->
+    <section class="at-faq" id="faq" aria-labelledby="faq-heading">
+      <div class="at-faq-head">
+        <p class="eyebrow">Common questions</p>
+        <h2 id="faq-heading">Everything you want to <em>know</em></h2>
       </div>
+      <details class="at-faq-item at-rv" open>
+        <summary>How do I book a cab with Anvisha Travels?</summary>
+        <p>Send us your name, pickup, drop-off and passenger count on WhatsApp — or just tap one of the popular routes above. We reply with driver name, car number and confirmation on the same chat. No app to install, no OTPs.</p>
+      </details>
+      <details class="at-faq-item at-rv">
+        <summary>Are your drivers verified and local?</summary>
+        <p>Every chauffeur is background-checked and locally rooted in Banki. Many of them are neighbours our regular riders already know by name. Your driver always calls before arrival so you know exactly who is picking you up.</p>
+      </details>
+      <details class="at-faq-item at-rv">
+        <summary>Can I book a cab for outstation / Puri / Konark?</summary>
+        <p>Absolutely. We run regular outstation trips to Puri, Konark, Chandrabhaga, Chilika, Dhabaleshwar and across Cuttack district. Round-trip, one-way and multi-day packages are all available — just message us with your plan.</p>
+      </details>
+      <details class="at-faq-item at-rv">
+        <summary>Do you have cabs for airport and railway station?</summary>
+        <p>Yes. Biju Patnaik Airport (Bhubaneswar) drops and pickups are one of our most popular services — timed to your PNR with driver tracking the flight status. Cuttack Railway Station drops are a daily routine for us.</p>
+      </details>
+      <details class="at-faq-item at-rv">
+        <summary>Can I book for a wedding or group event?</summary>
+        <p>Yes — the Baraat Convoy is our specialty. Multiple cars, matching decoration, polished interiors, uniformed drivers. Message us well in advance with the date and we'll lock your fleet.</p>
+      </details>
+      <details class="at-faq-item at-rv">
+        <summary>How do I pay? Online or cash?</summary>
+        <p>Both. Pay cash to the driver at the drop, or send UPI / Google Pay / PhonePe / Paytm — whatever is convenient. No advance payment needed for regular bookings.</p>
+      </details>
     </section>
+
+    <div class="route-sep" aria-hidden="true">
+      <svg viewBox="0 0 1200 22" preserveAspectRatio="none"><line x1="0" y1="11" x2="1200" y2="11"/></svg>
+    </div>
 
     <!-- ═══ CTA STRIP ═══ -->
     <section class="cta-strip" aria-labelledby="cta-strip-heading">
@@ -703,9 +1557,22 @@
 
   </main>
 
+  <div class="wa-fab-label" aria-hidden="true">Tap to book 👇</div>
   <a href="https://wa.me/919658141900?text=%F0%9F%9A%97%20*Anvisha%20Travels%20-%20Booking%20Enquiry*%0A%0AHi!%20I%20would%20like%20to%20book%20a%20cab.%20Could%20you%20please%20share%3A%0A%E2%80%A2%20Available%20cars%0A%E2%80%A2%20Fare%20estimate%0A%E2%80%A2%20Booking%20process%0A%0AThank%20you!" class="wa-fab" aria-label="Chat with Anvisha Travels on WhatsApp — sends a booking enquiry message" target="_blank" rel="noopener noreferrer">
     <i class="fab fa-whatsapp" aria-hidden="true"></i>
   </a>
+
+  <!-- Sticky mobile CTA bar -->
+  <div class="at-sticky" aria-label="Quick contact">
+    <a class="at-s-call" href="tel:+919658141900">
+      <i class="fas fa-phone" aria-hidden="true"></i>
+      <span>Call Now<span class="at-s-sub">+91 96581 41900</span></span>
+    </a>
+    <button type="button" class="at-s-wa" id="atStickyWa">
+      <i class="fab fa-whatsapp" aria-hidden="true"></i>
+      <span>WhatsApp<span class="at-s-sub">Chat with a real human</span></span>
+    </button>
+  </div>
 
   <footer role="contentinfo">
     <div class="foot-contact">
@@ -716,6 +1583,212 @@
     <p class="foot-tagline">ଆପଣଙ୍କ ଯାତ୍ରା, ଆମର ଦାୟିତ୍ୱ</p>
     <p class="foot-copy">&copy; <span id="footer-year"></span> <a href="https://akcreation-apps.com/services.html" rel="noopener noreferrer" title="AK Creation — Web &amp; App Development, Odisha">AK Creation</a>. All rights reserved. &nbsp;|&nbsp; Made in Odisha ❤️</p>
   </footer>
+
+  <!-- ═══ HIGH-TECH UPGRADE SCRIPT (progress, scroll-nav, tilt, counters, reveal) ═══ -->
+  <script>
+    (function(){
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll progress bar
+      const bar = document.getElementById('atScrollProgress');
+      const nav = document.querySelector('.site-nav');
+      let ticking = false;
+      function onScroll(){
+        const h = document.documentElement;
+        const scrolled = h.scrollTop || document.body.scrollTop;
+        const max = h.scrollHeight - h.clientHeight;
+        if (bar) bar.style.width = (max > 0 ? (scrolled / max * 100) : 0) + '%';
+        if (nav) nav.classList.toggle('at-scrolled', scrolled > 40);
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+      }, { passive:true });
+      onScroll();
+
+      // 3D tilt + cursor spotlight
+      if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.at-tilt').forEach(card => {
+          const base = card.style.transform || '';
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const x = e.clientX - r.left;
+            const y = e.clientY - r.top;
+            const rx = ((y / r.height) - 0.5) * -6;
+            const ry = ((x / r.width) - 0.5) * 6;
+            card.style.transform = `translateY(-6px) perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+            card.style.setProperty('--mx', x + 'px');
+            card.style.setProperty('--my', y + 'px');
+          });
+          card.addEventListener('mouseleave', () => { card.style.transform = base; });
+        });
+      }
+
+      // Reveal on scroll
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => entry.target.classList.add('on'), i * 60);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.at-rv').forEach(el => io.observe(el));
+      } else {
+        document.querySelectorAll('.at-rv').forEach(el => el.classList.add('on'));
+      }
+
+      // ── Live activity ticker — rotates realistic messages every 3.2s
+      const tickerEl = document.getElementById('atTicker');
+      if (tickerEl) {
+        const feed = [
+          { icon:'📍', txt:'Rakesh dropped a rider at Cuttack Buxi Bazar',   ago:'' },
+          { icon:'✈️', txt:'Santosh en-route to BBSR Airport',                ago:'' },
+          { icon:'🏘️', txt:'Local Banki ride confirmed for Priya M.',         ago:'' },
+          { icon:'🌊', txt:'Puri round-trip locked in for Mishra family',     ago:'' },
+          { icon:'🚉', txt:'Cuttack Railway drop in progress',                ago:'' },
+          { icon:'💐', txt:'Baraat convoy of 4 cars reserved for a wedding', ago:'' },
+          { icon:'🧳', txt:'Outstation trip to Konark confirmed',             ago:'' },
+          { icon:'🛣️', txt:'Daily commute ride for Ajay S. completed',        ago:'' },
+        ];
+        let ti = 0;
+        const slotA = document.createElement('span');
+        const slotB = document.createElement('span');
+        tickerEl.appendChild(slotA); tickerEl.appendChild(slotB);
+        let active = slotA, inactive = slotB;
+        function paint(slot, item) {
+          slot.innerHTML = `<span style="font-size:1.05em;">${item.icon}</span><span>${item.txt}</span><span class="ago">${item.ago}</span>`;
+        }
+        paint(active, feed[0]); active.classList.add('on');
+        function rotate() {
+          ti = (ti + 1) % feed.length;
+          paint(inactive, feed[ti]);
+          inactive.classList.add('on');
+          active.classList.remove('on');
+          [active, inactive] = [inactive, active];
+        }
+        if (!reducedMotion) setInterval(rotate, 3200);
+      }
+
+      // ── Quick-book pills pre-fill destination + scroll to form
+      document.querySelectorAll('.at-quick-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dest = btn.dataset.quick || '';
+          const destField = document.getElementById('destination');
+          if (destField) {
+            destField.value = dest;
+            destField.dispatchEvent(new Event('input', { bubbles:true }));
+          }
+          const form = document.getElementById('booking-form');
+          if (form) form.scrollIntoView({ behavior:'smooth', block:'start' });
+          try { if (window.umami) window.umami.track('quick_book_click', { route: dest }); } catch(_) {}
+        });
+      });
+
+      // ── Sticky mobile WhatsApp opens the same preset message (wa.me + location.href)
+      const stickyWa = document.getElementById('atStickyWa');
+      if (stickyWa) {
+        stickyWa.addEventListener('click', () => {
+          const msg = '🚗 *Anvisha Travels - Booking Enquiry*\n\nHi! I would like to book a cab. Could you please share:\n• Available cars\n• Fare estimate\n• Booking process\n\nThank you!';
+          window.location.href = 'https://wa.me/919658141900?text=' + encodeURIComponent(msg);
+        });
+      }
+
+      // ── Animated WhatsApp chat sequence in phone mockup
+      const chatBody = document.getElementById('atChatBody');
+      const chatStatus = document.getElementById('atChatStatus');
+      if (chatBody) {
+        const script = [
+          { who:'out', html:'🚗 <b>Anvisha Travels — Ride Request</b><br>👤 Sushmita R.<br>📍 Banki → BBSR Airport<br>👥 2 passengers', typing:0, delay:900 },
+          { who:'in',  html:'Namaste! Checking available cars for you. One moment 🙏', typing:1400, delay:800 },
+          { who:'in',  html:'Confirmed ✅<br>Driver: <b>Rakesh</b><br>Car: <b>OD‑05‑CE‑7842</b> (Dzire)', typing:1600, delay:900 },
+          { who:'out', html:'🙏 Thank you!', typing:0, delay:700 },
+          { who:'in',  html:'Our driver will call you before arriving. Safe travels ✨', typing:1200, delay:900 },
+        ];
+
+        function addTicks() {
+          return '<span class="meta"><span class="ticks">✓✓</span></span>';
+        }
+        function addMetaIn() {
+          return '<span class="meta"></span>';
+        }
+
+        async function playMsg(msg) {
+          if (msg.who === 'in' && msg.typing && !reducedMotion) {
+            chatStatus.textContent = 'typing…';
+            const t = document.createElement('div');
+            t.className = 'at-typing show';
+            t.innerHTML = '<span></span><span></span><span></span>';
+            chatBody.appendChild(t);
+            await new Promise(r => setTimeout(r, msg.typing));
+            t.remove();
+            chatStatus.textContent = 'online';
+          }
+          const b = document.createElement('div');
+          b.className = 'at-msg ' + msg.who;
+          b.innerHTML = msg.html + (msg.who === 'out' ? addTicks() : addMetaIn());
+          chatBody.appendChild(b);
+          requestAnimationFrame(() => b.classList.add('show'));
+          await new Promise(r => setTimeout(r, msg.delay));
+        }
+
+        async function playSequence() {
+          chatBody.innerHTML = '';
+          chatStatus.textContent = 'online';
+          for (const msg of script) {
+            await playMsg(msg);
+          }
+          if (!reducedMotion) {
+            await new Promise(r => setTimeout(r, 4000));
+            // Fade out before loop
+            chatBody.querySelectorAll('.at-msg').forEach((el, i) => {
+              setTimeout(() => el.style.opacity = '0', i * 80);
+            });
+            await new Promise(r => setTimeout(r, 1200));
+            playSequence();
+          }
+        }
+
+        // Kick off only when the phone scrolls into view (cheap, saves CPU)
+        if ('IntersectionObserver' in window) {
+          const po = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) { playSequence(); po.unobserve(entry.target); }
+            });
+          }, { threshold: 0.3 });
+          po.observe(chatBody);
+        } else {
+          playSequence();
+        }
+      }
+
+      // Hero-stat counter animation (non-destructive — respects pre-formatted labels)
+      const stats = document.querySelectorAll('.hero-stat .num[data-target]');
+      if (stats.length && 'IntersectionObserver' in window) {
+        const co = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseFloat(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            const dur = reducedMotion ? 0 : 1300;
+            const start = performance.now();
+            function step(now){
+              const p = Math.min(1, (now - start) / Math.max(1, dur));
+              const v = target * (1 - Math.pow(1 - p, 3));
+              el.textContent = (decimals ? v.toFixed(decimals) : Math.round(v)) + suffix;
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+            co.unobserve(el);
+          });
+        }, { threshold: 0.4 });
+        stats.forEach(n => co.observe(n));
+      }
+    })();
+  </script>
 
   <!-- CryptoJS — used by shared firebase-config setup -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>

@@ -1,167 +1,374 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anil Kumar Sahoo | Backend Developer</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="https://akcreation-apps.com/anil-kr/profile.jpg">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script defer src="script.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07031a">
+  <title>Anil Kumar Sahoo | Senior Backend Engineer — Python, AWS, GenAI</title>
+  <meta name="description" content="Anil Kumar Sahoo — Senior Backend Engineer with 6+ years building scalable cloud-native systems in Python, AWS, and AI/LLM pipelines.">
+  <link rel="canonical" href="https://akcreation-apps.com/anil-kr/">
+  <link rel="icon" type="image/png" href="https://akcreation-apps.com/anil-kr/profile.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
 
-<header>
-    <div class="container header-container">
-        <div class="profile">
-            <img src="profile.jpg" alt="Anil Kumar Sahoo">
-        </div>
-        <div class="header-text">
-            <h1 class="fade-in">Anil Kumar Sahoo</h1>
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
 
-            <div class="hero-badges">
-                <span>⚡ Backend Specialist</span>
-                <span>☁ AWS Serverless</span>
-                <span>🤖 AI / LLM Pipelines</span>
-            </div>
-            <p class="tagline">Senior Backend Engineer  |  Python, AWS, GenAI, LLM Pipelines   |  6+ Years</p>
-        </div>
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <a class="nav-brand" href="#home">
+    <div class="nav-logo"><i class="fas fa-terminal"></i></div>
+    <div class="nav-name">Anil <span>K. Sahoo</span></div>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-cta" onclick="wa()"><i class="fab fa-whatsapp"></i> Let's Talk</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- Mobile Nav Drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#skills" onclick="closeNav()">Skills</a>
+  <a href="#experience" onclick="closeNav()">Experience</a>
+  <a href="#projects" onclick="closeNav()">Projects</a>
+  <a href="#contact" onclick="closeNav()">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="aurora" aria-hidden="true">
+    <span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span>
+  </div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-noise" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-avatar-wrap">
+      <div class="avatar-ring"></div>
+      <img class="hero-avatar" src="profile.jpg" alt="Anil Kumar Sahoo">
+      <span class="avatar-status" aria-hidden="true"></span>
     </div>
 
-    <div class="container contact-container">
-        <div class="contact-left">
-            <p>📍 <strong>Location:</strong> Bhubaneswar, Odisha</p>
-            <p>🎂 <strong>DOB:</strong> 1st August 1997</p>
-            <p>🎓 <strong>Qualification:</strong> Bachelor's in Electrical & Electronics</p>
-            <p>🏫 <strong>College:</strong> Gandhi Engineering College, Bhubaneswar (2015-2019)</p>
-        </div>
-        <div class="contact-right">
-            <p>📞 <strong>Phone: </strong>+91 7749984274</a></p>
-            <p>📧 <strong>Email:</strong> <a href="mailto:anil01081997@gmail.com">anil01081997@gmail.com</a></p>
-            <p>🔗 <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/anil-kumar-s-711320147" target="_blank">linkedin.com/in/anil-kumar-s-711320147</a></p>
-            <p>🐙 <strong>GitHub:</strong> <a href="https://github.com/anil-kr-sahoo" target="_blank">github.com/anil-kr-sahoo</a></p>
-        </div>
+    <div class="hero-badge"><span class="live-dot"></span> Open to Senior Backend / Platform roles</div>
+
+    <h1>
+      Hi, I'm <span class="hero-name">Anil Kumar Sahoo</span><br>
+      I build <span class="rotator" id="rotator">scalable backends</span><span class="caret" aria-hidden="true"></span>
+    </h1>
+
+    <p class="hero-sub">
+      Senior Backend Engineer with <strong>6+ years</strong> shipping Python, AWS and AI/LLM pipelines. I design serverless architectures, high-performance REST APIs, and LLM-driven workflows that make real systems smarter.
+    </p>
+
+    <div class="hero-tags">
+      <span class="chip"><i class="fas fa-bolt"></i> Backend Specialist</span>
+      <span class="chip"><i class="fas fa-cloud"></i> AWS Serverless</span>
+      <span class="chip"><i class="fas fa-robot"></i> AI / LLM Pipelines</span>
     </div>
-</header>
 
-    <section class="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <p>Backend Engineer with experience of building scalable cloud-native systems using Python, Django, and AWS.
-                Skilled in high-performance REST APIs, serverless architectures, and AI-driven data pipelines.</p>
+    <div class="hero-btns">
+      <button class="btn-wa" onclick="wa()"><i class="fab fa-whatsapp"></i> WhatsApp Me</button>
+      <a class="btn-ghost" href="mailto:anil01081997@gmail.com"><i class="fas fa-envelope"></i> Email Me</a>
+    </div>
+
+    <div class="hero-socials" aria-label="Social links">
+      <a class="soc" href="https://linkedin.com/in/anil-kumar-s-711320147" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a class="soc" href="https://github.com/anil-kr-sahoo" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a class="soc" href="tel:+917749984274" aria-label="Call"><i class="fas fa-phone"></i></a>
+      <a class="soc" href="mailto:anil01081997@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" data-count="6" data-suffix="+">0+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num" data-count="50" data-suffix="+">0+</div><div class="stat-label">APIs Shipped</div></div>
+      <div class="stat"><div class="stat-num" data-count="85" data-suffix="%">0%</div><div class="stat-label">Test Coverage</div></div>
+      <div class="stat"><div class="stat-num" data-count="3" data-suffix="">0</div><div class="stat-label">Companies</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><div class="mouse"></div><div>SCROLL</div></div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="alt-bg">
+  <div class="container">
+    <div class="sec-head">
+      <div class="badge-lbl">About Me</div>
+      <h2 class="sec-title">Backend-first. Cloud-native. AI-curious.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-copy fi">
+        <p>
+          I'm a Backend Engineer with hands-on experience building scalable cloud-native systems using
+          <strong>Python, Django, FastAPI</strong> and the <strong>AWS</strong> stack. I specialise in
+          high-performance REST APIs, serverless architectures and AI-driven data pipelines — turning messy
+          real-world requirements into clean, observable services.
+        </p>
+        <p>
+          Lately I'm deep in <strong>LLM pipelines</strong> — AWS Bedrock agents, Whisper transcription,
+          Temporal workflow orchestration, and Human-in-the-Loop designs that make AI actually safe to deploy.
+        </p>
+        <div class="about-meta">
+          <div><i class="fas fa-location-dot"></i> Bhubaneswar, Odisha</div>
+          <div><i class="fas fa-cake-candles"></i> 1st August 1997</div>
+          <div><i class="fas fa-graduation-cap"></i> B.Tech, Electrical &amp; Electronics</div>
+          <div><i class="fas fa-building-columns"></i> Gandhi Engineering College (2015–2019)</div>
         </div>
-    </section>
-
-    <section class="skills">
-        <div class="container">
-            <h2>Technical Skills</h2>
-            <ul class="grid">
-                <li>Python, Django, Flask, FastAPI, Jinja</li>
-                <li>AWS(Advance), GCP(Beginner)</li>
-                <li>AWS Bedrock, Whisper, Temporal, MCP, LangChain</li>
-                <li>JWT, OAuth2, API rate limiting</li>
-                <li>PostgreSQL, MongoDB, SQLite</li>
-                <li>Pytest, Nose, Selenium</li>
-                <li>CI/CD, Bitbucket Pipelines, Redis, GitHub Actions</li>
-            </ul>
+      </div>
+      <div class="about-side fi fi-right">
+        <div class="side-card">
+          <div class="side-title"><i class="fas fa-code"></i> Currently</div>
+          <p>Full Stack Backend Developer @ <strong>AECC Global India</strong></p>
         </div>
-    </section>
-
-    <section class="soft-skills">
-        <div class="container">
-            <h2>Soft Skills</h2>
-            <ul class="grid">
-                <li>Problem-Solving & Analytical Thinking</li>
-                <li>Team Collaboration & Communication</li>
-                <li>Agile & Scrum Methodologies</li>
-                <li>Leadership & Mentorship</li>
-                <li>Time Management & Adaptability</li>
-            </ul>
+        <div class="side-card">
+          <div class="side-title"><i class="fas fa-flask"></i> Building</div>
+          <p>AI Meeting Intelligence — Whisper + Bedrock + Temporal</p>
         </div>
-    </section>
-
-    <section class="experience">
-        <div class="container">
-            <h2>Work Experience</h2>
-
-            <div class="job fade-in">
-                <h3>Full Stack Backend Developer - AECC Global India</h3>
-                <p><em>Aug 2022 - Present</em></p>
-                <ul>
-                    <li>Built an AI-powered meeting intelligence system using Whisper and AWS Bedrock agents (Claude, Nova, Haiku) to transcribe, translate, and analyze counselling call recordings.</li>
-                    <li>Implemented LLM-driven entity identification to match meeting transcripts with CRM student records, enabling automated insight extraction.</li>
-                    <li>Designed Temporal-based AI workflow orchestration with Human-in-the-Loop fallback, enabling counsellor validation via email and workflow continuation using signals.</li>
-                    <li>Designed and deployed 50+ scalable REST APIs using Django REST Framework, reducing average API latency by 20%.</li>
-                    <li>Automated AWS infrastructure provisioning using Terraform and built serverless applications using Lambda, S3, and API Gateway, improving deployment reliability and data accessibility.</li>
-                </ul>
-            </div>
-
-            <div class="job fade-in">
-                <h3>Software Developer - Juvoxa</h3>
-                <p><em>Aug 2021 – Aug 2022</em></p>
-                <ul>
-                    <li>Developed and optimized secure RESTful APIs using Flask, improving scalability and performance.</li>
-                    <li>Integrated analytics into Retool, improving stakeholder access to business insights.</li>
-                    <li>Automated testing with Pytest, integrated Codecov, and increased test coverage by 85%.</li>
-                    <li>Reduced API response time by 40% using Redis caching and DB optimizations.</li>
-                    <li>Implemented real-time monitoring with Better Uptime; published an internal/external blog on the setup.</li>
-                    <li>Supported CI/CD pipelines and collaborated closely with cross-functional teams.</li>
-                </ul>
-            </div>
-
-            <div class="job fade-in">
-                <h3>Software Developer - Kredily</h3>
-                <p><em>Aug 2019 – Aug 2021</em></p>
-                <ul>
-                    <li>Maintained and optimized RESTful APIs using Django and Python, ensuring performance and security.</li>
-                    <li>Integrated Nose tests into Bitbucket Pipelines, streamlining CI/CD workflows.</li>
-                    <li>Upgraded legacy codebase to newer Python and Django versions, improving maintainability and security.</li>
-                    <li>Used Scrapy for web scraping and automated data collection tasks.</li>
-                </ul>
-            </div>
+        <div class="side-card">
+          <div class="side-title"><i class="fas fa-handshake"></i> Open To</div>
+          <p>Senior Backend, Platform &amp; AI Engineering roles</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section class="projects">
-        <div class="container">
-            <h2>Key Project (Most Recent)</h2>
-
-            <div class="project fade-in">
-                <h3>AI Meeting Intelligence System</h3>
-                <strong>Tech: Whisper, AWS Bedrock, Temporal, Python</strong>
-                <p>Built an AI pipeline to transcribe, translate, and analyze meeting recordings.</p>
-                <p>Used LLM agents to identify participants and generate CRM-ready insights.</p>
-                <p>Implemented Human-in-the-Loop workflows using Temporal signals.</p>
-            </div>
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-head">
+      <div class="badge-lbl">Tech Arsenal</div>
+      <h2 class="sec-title">Technical Skills</h2>
+      <p class="sec-sub">Languages, frameworks and cloud tools I work with daily.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card tilt fi" style="--c:#4f46e5;">
+        <div class="skill-icon"><i class="fab fa-python"></i></div>
+        <h4>Languages &amp; Frameworks</h4>
+        <div class="skill-tags">
+          <span>Python</span><span>Django</span><span>Flask</span><span>FastAPI</span><span>Jinja</span>
         </div>
-    </section>
-
-    <section class="projects">
-        <div class="container">
-            <h2>Projects</h2>
-
-            <div class="project fade-in">
-                <h3><a href="https://akcreation-apps.com/TCD" target="_blank">Self-Ordering Kiosk</a></h3>
-                <strong>Tech Stack: HTML, JavaScript, Firebase, WhatsApp API.</strong>
-                <p>Built a digital kiosk for customer self-ordering via QR-based menu access.</p>
-                <p>Integrated WhatsApp API for real-time order notifications.</p>
-                <p>Developed an admin panel with dashboards for menu, order, and access control.</p>
-                <p>Enabled automated invoice generation for smoother customer transactions.</p>
-            </div>
-
-            <div class="project fade-in">
-                <h3><a href="https://akcreation-apps.com/ak-stocks" target="_blank">Stock Alert System</a></h3>
-                <strong>Tech Stack: HTML, JavaScript, WhatsApp API.</strong>
-                <p>Developed an automated stock monitoring system tracking 50+ real-time stocks.</p>
-                <p>Used Selenium to scrape live data and trigger WhatsApp alerts for buy/sell events.</p>
-                <p>Improved trading response time and alert accuracy by 99%.</p>
-            </div>
+      </div>
+      <div class="skill-card tilt fi" style="--c:#f59e0b;">
+        <div class="skill-icon"><i class="fab fa-aws"></i></div>
+        <h4>Cloud &amp; Serverless</h4>
+        <div class="skill-tags">
+          <span>AWS (Advanced)</span><span>Lambda</span><span>API Gateway</span><span>S3</span><span>Terraform</span><span>GCP (Beginner)</span>
         </div>
-    </section>
+      </div>
+      <div class="skill-card tilt fi" style="--c:#a855f7;">
+        <div class="skill-icon"><i class="fas fa-robot"></i></div>
+        <h4>AI / LLM Stack</h4>
+        <div class="skill-tags">
+          <span>AWS Bedrock</span><span>Whisper</span><span>Temporal</span><span>MCP</span><span>LangChain</span>
+        </div>
+      </div>
+      <div class="skill-card tilt fi" style="--c:#06b6d4;">
+        <div class="skill-icon"><i class="fas fa-shield-halved"></i></div>
+        <h4>Auth &amp; Security</h4>
+        <div class="skill-tags">
+          <span>JWT</span><span>OAuth2</span><span>API Rate Limiting</span>
+        </div>
+      </div>
+      <div class="skill-card tilt fi" style="--c:#22c55e;">
+        <div class="skill-icon"><i class="fas fa-database"></i></div>
+        <h4>Databases</h4>
+        <div class="skill-tags">
+          <span>PostgreSQL</span><span>MongoDB</span><span>SQLite</span><span>Redis</span>
+        </div>
+      </div>
+      <div class="skill-card tilt fi" style="--c:#ec4899;">
+        <div class="skill-icon"><i class="fas fa-vial"></i></div>
+        <h4>Testing &amp; CI/CD</h4>
+        <div class="skill-tags">
+          <span>Pytest</span><span>Nose</span><span>Selenium</span><span>Bitbucket Pipelines</span><span>GitHub Actions</span>
+        </div>
+      </div>
+    </div>
 
-    <footer>
-        <p>© 2025 Anil Kumar Sahoo | Senior Backend Developer</p>
-    </footer>
+    <div class="soft-wrap">
+      <h3 class="soft-head"><i class="fas fa-users"></i> Soft Skills</h3>
+      <div class="soft-chips">
+        <span>Problem-Solving &amp; Analytical Thinking</span>
+        <span>Team Collaboration</span>
+        <span>Agile &amp; Scrum</span>
+        <span>Leadership &amp; Mentorship</span>
+        <span>Time Management</span>
+        <span>Adaptability</span>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience" class="alt-bg">
+  <div class="container">
+    <div class="sec-head">
+      <div class="badge-lbl">Career Timeline</div>
+      <h2 class="sec-title">Work Experience</h2>
+      <p class="sec-sub">6+ years shipping production systems across three high-growth companies.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item fi">
+        <div class="tl-dot"><i class="fas fa-briefcase"></i></div>
+        <div class="tl-card tilt">
+          <div class="tl-head">
+            <h3>Full Stack Backend Developer</h3>
+            <span class="tl-company">AECC Global India</span>
+          </div>
+          <span class="tl-when"><i class="fas fa-calendar"></i> Aug 2022 – Present</span>
+          <ul>
+            <li>Built an <strong>AI-powered meeting intelligence system</strong> using Whisper and AWS Bedrock agents (Claude, Nova, Haiku) to transcribe, translate, and analyze counselling call recordings.</li>
+            <li>Implemented <strong>LLM-driven entity identification</strong> to match meeting transcripts with CRM student records, enabling automated insight extraction.</li>
+            <li>Designed <strong>Temporal-based AI workflow orchestration</strong> with Human-in-the-Loop fallback, enabling counsellor validation via email and workflow continuation using signals.</li>
+            <li>Designed and deployed <strong>50+ scalable REST APIs</strong> using Django REST Framework, reducing average API latency by 20%.</li>
+            <li>Automated AWS infrastructure provisioning using <strong>Terraform</strong> and built serverless applications using Lambda, S3, and API Gateway.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"><i class="fas fa-code"></i></div>
+        <div class="tl-card tilt">
+          <div class="tl-head">
+            <h3>Software Developer</h3>
+            <span class="tl-company">Juvoxa</span>
+          </div>
+          <span class="tl-when"><i class="fas fa-calendar"></i> Aug 2021 – Aug 2022</span>
+          <ul>
+            <li>Developed and optimized secure RESTful APIs using Flask, improving scalability and performance.</li>
+            <li>Integrated analytics into Retool, improving stakeholder access to business insights.</li>
+            <li>Automated testing with Pytest, integrated Codecov, and increased test coverage by <strong>85%</strong>.</li>
+            <li>Reduced API response time by <strong>40%</strong> using Redis caching and DB optimizations.</li>
+            <li>Implemented real-time monitoring with Better Uptime; published an internal/external blog on the setup.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item fi">
+        <div class="tl-dot"><i class="fas fa-seedling"></i></div>
+        <div class="tl-card tilt">
+          <div class="tl-head">
+            <h3>Software Developer</h3>
+            <span class="tl-company">Kredily</span>
+          </div>
+          <span class="tl-when"><i class="fas fa-calendar"></i> Aug 2019 – Aug 2021</span>
+          <ul>
+            <li>Maintained and optimized RESTful APIs using Django and Python, ensuring performance and security.</li>
+            <li>Integrated Nose tests into Bitbucket Pipelines, streamlining CI/CD workflows.</li>
+            <li>Upgraded legacy codebase to newer Python and Django versions, improving maintainability and security.</li>
+            <li>Used Scrapy for web scraping and automated data collection tasks.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-head">
+      <div class="badge-lbl">Selected Work</div>
+      <h2 class="sec-title">Key Projects</h2>
+      <p class="sec-sub">A mix of production AI systems and side projects built on weekends.</p>
+    </div>
+
+    <div class="proj-featured fi">
+      <div class="proj-glow" aria-hidden="true"></div>
+      <div class="proj-featured-body">
+        <div class="proj-pill"><i class="fas fa-star"></i> Flagship</div>
+        <h3>AI Meeting Intelligence System</h3>
+        <p class="proj-tech"><i class="fas fa-microchip"></i> Whisper · AWS Bedrock · Temporal · Python</p>
+        <ul class="proj-list">
+          <li>Built an AI pipeline to transcribe, translate, and analyze meeting recordings.</li>
+          <li>Used LLM agents to identify participants and generate CRM-ready insights.</li>
+          <li>Implemented Human-in-the-Loop workflows using Temporal signals.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="proj-grid">
+      <a class="proj-card tilt fi" href="https://akcreation-apps.com/TCD" target="_blank" rel="noopener" style="--c:#7b1fa2;">
+        <div class="proj-thumb"><i class="fas fa-utensils"></i></div>
+        <div class="proj-body">
+          <div class="proj-pill-sm">Self-Ordering Kiosk</div>
+          <h4>The Cafe Darbar</h4>
+          <p class="proj-tech-sm">HTML · JavaScript · Firebase · WhatsApp API</p>
+          <ul>
+            <li>Digital kiosk for customer self-ordering via QR-based menu access.</li>
+            <li>WhatsApp API integration for real-time order notifications.</li>
+            <li>Admin panel with dashboards for menu, order and access control.</li>
+            <li>Automated invoice generation for smoother customer transactions.</li>
+          </ul>
+          <span class="proj-cta">View Live <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+
+      <a class="proj-card tilt fi" href="https://akcreation-apps.com/ak-stocks" target="_blank" rel="noopener" style="--c:#f59e0b;">
+        <div class="proj-thumb"><i class="fas fa-chart-line"></i></div>
+        <div class="proj-body">
+          <div class="proj-pill-sm">Stock Alert System</div>
+          <h4>AK Stocks</h4>
+          <p class="proj-tech-sm">HTML · JavaScript · WhatsApp API · Selenium</p>
+          <ul>
+            <li>Automated stock monitoring system tracking 50+ real-time stocks.</li>
+            <li>Selenium-based live scraping with WhatsApp buy/sell alerts.</li>
+            <li>Improved trading response time and alert accuracy by 99%.</li>
+          </ul>
+          <span class="proj-cta">View Live <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT CTA ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="cta-banner fi fi-zoom">
+      <div class="badge-lbl">Let's Build Something</div>
+      <h2>Have a backend challenge? <span>Let's talk.</span></h2>
+      <p>Open to Senior Backend, Platform and AI Engineering roles — full-time, contract or consulting.</p>
+      <div class="cta-btns">
+        <button class="btn-wa-lg" onclick="wa()"><i class="fab fa-whatsapp"></i> WhatsApp Me</button>
+        <a class="btn-call" href="mailto:anil01081997@gmail.com"><i class="fas fa-envelope"></i> Email Me</a>
+        <a class="btn-call" href="tel:+917749984274"><i class="fas fa-phone"></i> Call</a>
+      </div>
+      <div class="cta-socials">
+        <a href="https://linkedin.com/in/anil-kumar-s-711320147" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> linkedin.com/in/anil-kumar-s-711320147</a>
+        <a href="https://github.com/anil-kr-sahoo" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/anil-kr-sahoo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>&copy; <span id="footer-year"></span> Anil Kumar Sahoo · Senior Backend Engineer &nbsp;|&nbsp; <a href="https://akcreation-apps.com/services.html">AK Creation</a>. All rights reserved. &nbsp;|&nbsp; Made in Odisha ❤️</p>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/917749984274?text=Hi%20Anil!%20I%20came%20across%20your%20portfolio." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp" style="position:relative;z-index:1;"></i>
+</a>
+
+<script>
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>

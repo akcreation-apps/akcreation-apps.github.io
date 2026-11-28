@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" href="https://akcreation-apps.com/ak-stocks/logo.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary:    #08111f;
@@ -63,7 +63,7 @@
         }
         .header-brand { display: flex; align-items: center; gap: 12px; }
         .header-logo { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-light); }
-        .header-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em; }
+        .header-title { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em; }
         .header-subtitle { font-size: 0.72rem; color: var(--text-muted); font-weight: 400; margin-top: 1px; }
         .live-badge {
             display: flex; align-items: center; gap: 6px;
@@ -71,8 +71,33 @@
             color: var(--green); font-size: 0.68rem; font-weight: 600;
             padding: 4px 10px; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase;
         }
-        .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: blink 1.8s ease-in-out infinite; }
+        .live-dot {
+            width: 6px; height: 6px; border-radius: 50%; background: var(--green);
+            animation: livePulse 2s ease-in-out infinite;
+            box-shadow: 0 0 0 0 rgba(16,185,129,0.55);
+        }
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+        @keyframes livePulse {
+            0%   { opacity: 1; box-shadow: 0 0 0 0 rgba(16,185,129,0.55); }
+            70%  { opacity: .55; box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+            100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+        }
+
+        /* ── Scroll progress bar ── */
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+            z-index: 1000; transition: width .1s linear;
+            box-shadow: 0 0 8px rgba(245,158,11,0.4);
+        }
+
+        /* ── Counter pop animation ── */
+        @keyframes valuePop {
+            0%   { opacity: .4; transform: scale(.96); }
+            60%  { opacity: 1;  transform: scale(1.025); }
+            100% { opacity: 1;  transform: scale(1); }
+        }
+        .card-value.pop { animation: valuePop 360ms cubic-bezier(.34,1.56,.64,1); transform-origin: left center; }
 
         /* ── Layout ── */
         .main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
@@ -167,7 +192,10 @@
             content: ''; position: absolute; top: 0; left: 0; right: 0;
             height: 2px; border-radius: var(--radius) var(--radius) 0 0;
         }
-        .summary-card:hover { border-color: var(--border-light); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+        .summary-card:hover {
+            border-color: var(--border-light);
+            box-shadow: var(--shadow-sm), 0 0 0 1px rgba(245,158,11,0.3);
+        }
         .c-invested::after  { background: var(--accent); }
         .c-current::after   { background: var(--blue); }
         .c-pnl::after       { background: var(--green); }
@@ -177,7 +205,7 @@
         .c-current .card-icon-wrap   { background: var(--blue-dim); }
         .c-pnl .card-icon-wrap       { background: var(--green-dim); }
         .c-dividends .card-icon-wrap { background: var(--purple-dim); }
-        .card-label { font-size: 0.68rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 5px; }
+        .card-label { font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 0.66rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 5px; }
         .card-value { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; line-height: 1.2; min-height: 1.6rem; }
 
         /* ── Insights Strip ── */
@@ -191,7 +219,7 @@
         .stat-item:first-child { padding-left: 0; }
         .stat-item:last-child  { padding-right: 0; }
         .stat-divider { width: 1px; height: 44px; background: var(--border); flex-shrink: 0; }
-        .stat-label { font-size: 0.65rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 4px; }
+        .stat-label { font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 0.63rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
         .stat-value { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.01em; margin-bottom: 5px; }
         .stat-note  { font-size: 0.65rem; color: var(--text-muted); }
         .mini-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin-top: 2px; }
@@ -290,6 +318,17 @@
             input[type="date"] { width: 100%; font-size: 0.9rem; }
         }
 
+        /* ── Reduced motion kill switch ── */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+            .scroll-progress { transition: none !important; }
+        }
+
         @media (max-width: 380px) {
             .card-value { font-size: 0.9rem; }
             .chart-wrap { height: 210px; }
@@ -299,6 +338,8 @@
     </style>
 </head>
 <body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="header">
     <div class="header-brand">
@@ -505,6 +546,32 @@
 </main>
 
 <script>
+    /* ── Scroll progress bar ── */
+    (function() {
+        const bar = document.getElementById('scrollProgress');
+        if (!bar) return;
+        function update() {
+            const h = document.documentElement;
+            const scrolled = h.scrollTop || document.body.scrollTop;
+            const max = (h.scrollHeight - h.clientHeight) || 1;
+            bar.style.width = Math.min(100, (scrolled / max) * 100) + '%';
+        }
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    })();
+
+    /* ── Set value with brief pop animation ── */
+    function setCardValue(id, text, color) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        if (color) el.style.color = color;
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        el.classList.add('pop');
+    }
+
     /* ── Color palette ── */
     const C = {
         accent: '#f59e0b', green: '#10b981', red: '#ef4444',
@@ -622,10 +689,9 @@
         const plColor   = pl >= 0 ? C.green : C.red;
         const pctLine   = finalPct >= 0 ? C.blue : '#f87171';
 
-        document.getElementById('totalInvested').textContent   = `₹ ${totalInv.toLocaleString()}`;
-        document.getElementById('currentBalance').textContent  = `₹ ${totalBal.toLocaleString()}`;
-        document.getElementById('totalProfitLoss').textContent = `₹ ${pl.toLocaleString()}  (${finalPct.toFixed(2)}%)`;
-        document.getElementById('totalProfitLoss').style.color = plColor;
+        setCardValue('totalInvested',   `₹ ${totalInv.toLocaleString()}`);
+        setCardValue('currentBalance',  `₹ ${totalBal.toLocaleString()}`);
+        setCardValue('totalProfitLoss', `₹ ${pl.toLocaleString()}  (${finalPct.toFixed(2)}%)`, plColor);
 
         const sc = { grid:{color:C.grid}, ticks:{color:C.muted,font:{size:11}} };
 
@@ -704,7 +770,7 @@
         });
 
         const total = totals.reduce((a,b) => a+b, 0);
-        document.getElementById('totalDividends').textContent = `₹ ${total.toLocaleString()}`;
+        setCardValue('totalDividends', `₹ ${total.toLocaleString()}`);
 
         const sc = { grid:{color:C.grid}, ticks:{color:C.muted,font:{size:11}} };
         dividendsChartInst = new Chart(document.getElementById('dividendsChart').getContext('2d'), {

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" href="/favicon.ico">
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#0d0620">
   <link rel="canonical" href="https://akcreation-apps.com/">
   <title>AK Creation – Website Design for Local Businesses in Odisha</title>
   <meta name="description" content="AK Creation builds fast, mobile-friendly websites for restaurants, transport services, shops and more in Odisha. WhatsApp booking, 24hr delivery. Starting affordable.">
@@ -49,10 +49,7 @@
       "postalCode": "754008",
       "addressCountry": "IN"
     },
-    "areaServed": {
-      "@type": "State",
-      "name": "Odisha"
-    },
+    "areaServed": { "@type": "State", "name": "Odisha" },
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+91-77499-84274",
@@ -60,40 +57,57 @@
       "areaServed": "IN",
       "availableLanguage": ["en", "Hindi", "Odia"]
     },
-    "founder": {
-      "@type": "Person",
-      "name": "Anil Kumar Sahoo"
-    }
+    "founder": { "@type": "Person", "name": "Anil Kumar Sahoo" }
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     :root {
       --primary: #1e1b4b;
       --accent:  #f59e0b;
+      --accent-2:#fbbf24;
       --purple:  #7c3aed;
+      --purple-2:#a855f7;
       --green:   #25d366;
       --light:   #faf8ff;
       --text:    #1e293b;
       --muted:   #64748b;
       --white:   #ffffff;
       --shadow:  0 4px 24px rgba(124,58,237,0.07);
+      --shadow-lg: 0 20px 60px rgba(124,58,237,0.18);
       --nav-h:   64px;
+      --ease-out-quint: cubic-bezier(.22,1,.36,1);
     }
     *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { font-family:'Poppins',Arial,sans-serif; color:var(--text); background:var(--white); }
+    body { font-family:'Poppins',Arial,sans-serif; color:var(--text); background:var(--white); overflow-x:hidden; }
     a { text-decoration:none; color:inherit; }
+    .display-font { font-family:'Space Grotesk','Poppins',sans-serif; letter-spacing:-0.02em; }
+
+    /* ===== SCROLL PROGRESS BAR ===== */
+    .scroll-progress {
+      position:fixed; top:0; left:0; height:3px; width:0%;
+      background:linear-gradient(90deg, var(--purple), var(--purple-2), var(--accent));
+      z-index:1001; transition:width 0.1s linear;
+      box-shadow:0 0 12px rgba(167,139,250,0.6);
+    }
 
     /* ===== NAVBAR ===== */
     .navbar {
       position:fixed; top:0; left:0; right:0; height:var(--nav-h);
-      background:rgba(14,10,40,0.97); backdrop-filter:blur(12px);
+      background:rgba(14,10,40,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
       display:flex; align-items:center; justify-content:space-between;
-      padding:0 28px; z-index:1000; box-shadow:0 2px 24px rgba(0,0,0,0.4);
+      padding:0 28px; z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+      transition:background 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .navbar.scrolled {
+      background:rgba(10,7,30,0.9);
+      box-shadow:0 8px 32px rgba(0,0,0,0.5);
+      border-bottom-color:rgba(167,139,250,0.15);
     }
     .nav-brand { display:flex; align-items:center; gap:10px; color:var(--white); }
     .nav-logo {
@@ -101,297 +115,682 @@
       background:linear-gradient(135deg,#f59e0b,#d97706);
       border-radius:10px; display:flex; align-items:center;
       justify-content:center; font-size:1.1rem; flex-shrink:0;
+      box-shadow:0 4px 18px rgba(245,158,11,0.35);
+      position:relative; overflow:hidden;
     }
-    .nav-name { font-size:1.05rem; font-weight:700; }
+    .nav-logo::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+      transform:translateX(-100%); transition:transform 0.6s;
+    }
+    .nav-brand:hover .nav-logo::after { transform:translateX(100%); }
+    .nav-name { font-size:1.05rem; font-weight:700; font-family:'Space Grotesk',sans-serif; }
     .nav-name span { color:var(--accent); }
     .nav-links { display:flex; align-items:center; gap:28px; }
-    .nav-links a { color:rgba(255,255,255,0.7); font-size:0.85rem; font-weight:500; transition:color 0.2s; }
-    .nav-links a:hover { color:var(--accent); }
+    .nav-links a {
+      color:rgba(255,255,255,0.75); font-size:0.85rem; font-weight:500;
+      position:relative; padding:4px 2px; transition:color 0.2s;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-2px; left:0; right:0; height:2px;
+      background:linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform:scaleX(0); transform-origin:left; transition:transform 0.3s var(--ease-out-quint);
+      border-radius:2px;
+    }
+    .nav-links a:hover { color:var(--white); }
+    .nav-links a:hover::after { transform:scaleX(1); }
     .nav-right { display:flex; align-items:center; gap:10px; }
     .nav-cta {
-      background:var(--green); color:var(--white); padding:8px 18px;
+      background:var(--green); color:var(--white); padding:9px 18px;
       border-radius:24px; font-size:0.82rem; font-weight:700;
       display:flex; align-items:center; gap:6px; border:none; cursor:pointer;
-      transition:background 0.2s, transform 0.15s; white-space:nowrap;
+      transition:background 0.2s, transform 0.2s, box-shadow 0.3s;
+      white-space:nowrap; box-shadow:0 4px 14px rgba(37,211,102,0.3);
     }
-    .nav-cta:hover { background:#1da855; transform:scale(1.04); }
+    .nav-cta:hover { background:#1da855; transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,211,102,0.45); }
     .hamburger { display:none; background:none; border:none; color:var(--white); font-size:1.35rem; cursor:pointer; padding:4px; }
 
     /* Mobile Nav Drawer */
     .nav-drawer {
       display:none; flex-direction:column; position:fixed;
       top:var(--nav-h); left:0; right:0;
-      background:#0e0a28; padding:20px 28px; gap:18px;
+      background:rgba(14,10,40,0.97); backdrop-filter:blur(14px);
+      padding:20px 28px; gap:4px;
       box-shadow:0 8px 32px rgba(0,0,0,0.5); z-index:999;
     }
-    .nav-drawer.open { display:flex; }
-    .nav-drawer a { color:rgba(255,255,255,0.85); font-size:0.95rem; font-weight:500; padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .nav-drawer.open { display:flex; animation:drawerIn 0.3s var(--ease-out-quint); }
+    @keyframes drawerIn { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+    .nav-drawer a {
+      color:rgba(255,255,255,0.85); font-size:0.95rem; font-weight:500;
+      padding:14px 4px; border-bottom:1px solid rgba(255,255,255,0.08);
+    }
 
     /* ===== HERO ===== */
     .hero {
-      background:linear-gradient(135deg, #0d0620 0%, #1e1040 35%, #2d1b69 70%, #4c1d95 100%);
+      background:#07031a;
       padding:calc(var(--nav-h) + 60px) 24px 80px;
       text-align:center; position:relative; overflow:hidden;
       min-height:92vh; display:flex; align-items:center; justify-content:center;
+      isolation:isolate;
     }
-    .hero::before { content:''; position:absolute; top:-100px; right:-80px; width:460px; height:460px; background:rgba(245,158,11,0.09); border-radius:50%; }
-    .hero::after  { content:''; position:absolute; bottom:-80px; left:-80px; width:360px; height:360px; background:rgba(124,58,237,0.15); border-radius:50%; }
-    .hero-orb {
-      position:absolute; top:25%; left:12%; width:220px; height:220px;
-      background:radial-gradient(circle, rgba(167,139,250,0.18) 0%, transparent 70%);
-      border-radius:50%; pointer-events:none;
+    /* Aurora animated gradient blobs */
+    .aurora {
+      position:absolute; inset:-20%; z-index:0; pointer-events:none;
+      filter:blur(70px); opacity:0.75;
     }
-    .hero-content { position:relative; z-index:2; max-width:780px; margin:0 auto; }
+    .aurora span {
+      position:absolute; display:block; border-radius:50%;
+      mix-blend-mode:screen;
+    }
+    .aurora .a1 { width:46%; height:46%; top:-6%; left:-8%;
+      background:radial-gradient(circle, #7c3aed 0%, transparent 65%);
+      animation:aurora1 22s ease-in-out infinite; }
+    .aurora .a2 { width:40%; height:40%; top:18%; right:-10%;
+      background:radial-gradient(circle, #f59e0b 0%, transparent 65%);
+      animation:aurora2 26s ease-in-out infinite; }
+    .aurora .a3 { width:52%; height:52%; bottom:-15%; left:15%;
+      background:radial-gradient(circle, #a855f7 0%, transparent 65%);
+      animation:aurora3 28s ease-in-out infinite; }
+    .aurora .a4 { width:36%; height:36%; top:40%; left:35%;
+      background:radial-gradient(circle, #ec4899 0%, transparent 65%);
+      animation:aurora4 30s ease-in-out infinite; opacity:0.6; }
+    @keyframes aurora1 { 0%,100% { transform:translate(0,0) scale(1); } 50% { transform:translate(20%,15%) scale(1.15); } }
+    @keyframes aurora2 { 0%,100% { transform:translate(0,0) scale(1); } 50% { transform:translate(-18%,20%) scale(1.1); } }
+    @keyframes aurora3 { 0%,100% { transform:translate(0,0) scale(1); } 50% { transform:translate(15%,-15%) scale(1.2); } }
+    @keyframes aurora4 { 0%,100% { transform:translate(0,0) scale(1); } 50% { transform:translate(-20%,-18%) scale(1.3); } }
+
+    /* Tech grid overlay */
+    .hero-grid {
+      position:absolute; inset:0; z-index:1; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size:48px 48px;
+      mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);
+      -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);
+    }
+    /* Noise grain overlay */
+    .hero-noise {
+      position:absolute; inset:0; z-index:1; pointer-events:none; opacity:0.35;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      mix-blend-mode:overlay;
+    }
+
+    .hero-content { position:relative; z-index:3; max-width:820px; margin:0 auto; }
     .hero-badge {
       display:inline-flex; align-items:center; gap:8px;
-      background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.35);
-      color:#fcd34d; border-radius:20px; padding:6px 16px;
+      background:rgba(245,158,11,0.12);
+      border:1px solid rgba(245,158,11,0.3);
+      color:#fcd34d; border-radius:22px; padding:7px 18px;
       font-size:0.78rem; font-weight:500; margin-bottom:24px;
+      backdrop-filter:blur(8px);
+      animation:badgeFloat 4s ease-in-out infinite;
     }
-    .hero h1 { font-size:3.1rem; font-weight:800; color:var(--white); line-height:1.2; margin-bottom:20px; }
-    .hero h1 span {
-      background:linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b);
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    .hero-badge .live-dot {
+      width:7px; height:7px; border-radius:50%; background:#22c55e;
+      box-shadow:0 0 0 0 rgba(34,197,94,0.7);
+      animation:livePulse 2s infinite;
     }
-    .hero-sub { font-size:1.05rem; color:#c4b5fd; line-height:1.8; margin:0 auto 36px; max-width:580px; }
+    @keyframes livePulse {
+      0%   { box-shadow:0 0 0 0 rgba(34,197,94,0.7); }
+      70%  { box-shadow:0 0 0 10px rgba(34,197,94,0); }
+      100% { box-shadow:0 0 0 0 rgba(34,197,94,0); }
+    }
+    @keyframes badgeFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+
+    .hero h1 {
+      font-family:'Space Grotesk', 'Poppins', sans-serif;
+      font-size:3.4rem; font-weight:800; color:var(--white);
+      line-height:1.12; letter-spacing:-0.025em; margin-bottom:22px;
+    }
+    .hero h1 .rotator {
+      background:linear-gradient(90deg,#f59e0b,#fbbf24,#f472b6,#a855f7,#f59e0b);
+      background-size:300% 100%;
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text; color:transparent;
+      animation:gradientShift 8s ease infinite;
+      display:inline-block; min-width:1ch;
+    }
+    .hero h1 .caret {
+      display:inline-block; width:3px; height:0.95em; vertical-align:-0.1em;
+      background:var(--accent); margin-left:3px;
+      animation:caretBlink 1s steps(2) infinite;
+    }
+    @keyframes caretBlink { 50% { opacity:0; } }
+    @keyframes gradientShift { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+
+    .hero-sub { font-size:1.08rem; color:#c4b5fd; line-height:1.75; margin:0 auto 38px; max-width:600px; }
     .hero-btns { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:56px; }
     .btn-wa {
-      background:var(--green); color:var(--white); padding:15px 30px;
+      background:var(--green); color:var(--white); padding:15px 32px;
       border-radius:32px; font-size:1rem; font-weight:700;
       display:inline-flex; align-items:center; gap:8px;
-      box-shadow:0 4px 20px rgba(37,211,102,0.35); border:none; cursor:pointer;
-      transition:background 0.2s, transform 0.2s;
+      box-shadow:0 8px 28px rgba(37,211,102,0.4); border:none; cursor:pointer;
+      transition:transform 0.25s var(--ease-out-quint), box-shadow 0.3s;
+      position:relative; overflow:hidden; isolation:isolate;
     }
-    .btn-wa:hover { background:#1da855; transform:translateY(-2px); }
+    .btn-wa::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      transform:translateX(-100%); transition:transform 0.7s;
+    }
+    .btn-wa:hover { background:#1da855; transform:translateY(-3px); box-shadow:0 14px 36px rgba(37,211,102,0.55); }
+    .btn-wa:hover::before { transform:translateX(100%); }
     .btn-ghost {
-      background:transparent; color:var(--white); padding:15px 30px;
+      background:rgba(255,255,255,0.04); color:var(--white); padding:15px 32px;
       border-radius:32px; font-size:1rem; font-weight:600;
       display:inline-flex; align-items:center; gap:8px;
-      border:2px solid rgba(245,158,11,0.5); cursor:pointer;
-      transition:border-color 0.2s, background 0.2s, color 0.2s;
+      border:1px solid rgba(245,158,11,0.4); cursor:pointer;
+      backdrop-filter:blur(8px);
+      transition:all 0.25s var(--ease-out-quint);
     }
-    .btn-ghost:hover { border-color:var(--accent); background:rgba(245,158,11,0.1); color:#fcd34d; }
+    .btn-ghost:hover { border-color:var(--accent); background:rgba(245,158,11,0.12); color:#fcd34d; transform:translateY(-3px); }
+
     .hero-stats {
       display:flex; flex-wrap:wrap; justify-content:center; gap:40px;
-      border-top:1px solid rgba(255,255,255,0.1); padding-top:36px;
+      border-top:1px solid rgba(255,255,255,0.08); padding-top:36px;
     }
     .stat { text-align:center; }
-    .stat-num { font-size:2rem; font-weight:800; color:var(--accent); }
-    .stat-label { font-size:0.68rem; color:#a78bfa; text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+    .stat-num {
+      font-family:'Space Grotesk', sans-serif;
+      font-size:2.1rem; font-weight:800; color:var(--accent);
+      letter-spacing:-0.02em;
+      background:linear-gradient(135deg, #fbbf24, #f59e0b);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .stat-label {
+      font-family:'JetBrains Mono', monospace;
+      font-size:0.65rem; color:#a78bfa; text-transform:uppercase; letter-spacing:1.5px; margin-top:4px;
+    }
+
+    /* Hero scroll cue */
+    .scroll-cue {
+      position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+      z-index:3; color:rgba(255,255,255,0.4); font-size:0.7rem;
+      display:flex; flex-direction:column; align-items:center; gap:6px;
+      font-family:'JetBrains Mono', monospace; letter-spacing:1px;
+    }
+    .scroll-cue .mouse {
+      width:22px; height:36px; border:1.5px solid rgba(255,255,255,0.35);
+      border-radius:12px; position:relative;
+    }
+    .scroll-cue .mouse::after {
+      content:''; position:absolute; top:6px; left:50%; width:3px; height:6px;
+      background:var(--accent); border-radius:2px; transform:translateX(-50%);
+      animation:scrollCue 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollCue { 0%,100% { opacity:0; transform:translate(-50%,0); } 50% { opacity:1; transform:translate(-50%,10px); } }
 
     /* ===== LAYOUT ===== */
-    section { padding:80px 24px; }
-    .container { max-width:1100px; margin:0 auto; }
-    .sec-head { text-align:center; margin-bottom:48px; }
+    section { padding:96px 24px; position:relative; }
+    .container { max-width:1140px; margin:0 auto; position:relative; z-index:1; }
+    .sec-head { text-align:center; margin-bottom:56px; }
     .badge-lbl {
-      display:inline-block; font-size:0.72rem; font-weight:700;
-      text-transform:uppercase; letter-spacing:1.5px;
-      color:var(--white); background:linear-gradient(90deg,var(--purple),#9333ea);
-      padding:4px 14px; border-radius:20px; margin-bottom:14px;
+      display:inline-flex; align-items:center; gap:6px;
+      font-family:'JetBrains Mono', monospace;
+      font-size:0.7rem; font-weight:700;
+      text-transform:uppercase; letter-spacing:1.8px;
+      color:var(--purple); background:rgba(124,58,237,0.1);
+      border:1px solid rgba(124,58,237,0.22);
+      padding:6px 14px; border-radius:20px; margin-bottom:16px;
     }
-    .sec-title { font-size:2rem; font-weight:800; color:var(--primary); line-height:1.3; margin-bottom:12px; }
-    .sec-sub { font-size:0.95rem; color:var(--muted); max-width:520px; margin:0 auto; line-height:1.75; }
-    .alt-bg { background:var(--light); }
+    .badge-lbl::before {
+      content:''; width:6px; height:6px; border-radius:50%; background:var(--purple);
+      box-shadow:0 0 8px var(--purple);
+    }
+    .sec-title {
+      font-family:'Space Grotesk', sans-serif;
+      font-size:2.4rem; font-weight:800; color:var(--primary);
+      line-height:1.15; letter-spacing:-0.025em; margin-bottom:14px;
+    }
+    .sec-sub { font-size:1rem; color:var(--muted); max-width:560px; margin:0 auto; line-height:1.75; }
+    .alt-bg { background:var(--light); position:relative; }
+    .alt-bg::before {
+      content:''; position:absolute; inset:0; opacity:0.4; pointer-events:none;
+      background-image:radial-gradient(rgba(124,58,237,0.08) 1px, transparent 1px);
+      background-size:28px 28px;
+    }
 
     /* ===== SERVICE CARDS ===== */
-    .svc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:24px; }
+    .svc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:26px; }
     .svc-card {
-      background:var(--white); border-radius:20px; padding:32px 28px;
+      background:var(--white); border-radius:22px; padding:34px 28px;
       box-shadow:var(--shadow); border:1.5px solid #ede9fe; position:relative;
-      overflow:hidden; transition:transform 0.3s, box-shadow 0.3s;
+      overflow:hidden;
+      transition:transform 0.45s var(--ease-out-quint), box-shadow 0.4s;
+      transform-style:preserve-3d;
     }
-    .svc-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:var(--c,var(--purple)); }
-    .svc-card:hover { transform:translateY(-8px); box-shadow:0 16px 48px rgba(124,58,237,0.15); }
+    .svc-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:4px;
+      background:linear-gradient(90deg, var(--c,var(--purple)), transparent);
+      transform-origin:left; transform:scaleX(0.4); transition:transform 0.4s;
+    }
+    .svc-card::after {
+      content:''; position:absolute; inset:0; border-radius:22px; pointer-events:none;
+      opacity:0; transition:opacity 0.3s;
+      background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),
+                 rgba(124,58,237,0.08), transparent 45%);
+    }
+    .svc-card:hover { transform:translateY(-10px); box-shadow:var(--shadow-lg); }
+    .svc-card:hover::before { transform:scaleX(1); }
+    .svc-card:hover::after { opacity:1; }
     .svc-icon {
-      width:58px; height:58px; border-radius:16px;
+      width:62px; height:62px; border-radius:16px;
       display:flex; align-items:center; justify-content:center;
-      font-size:1.5rem; margin-bottom:18px;
+      font-size:1.55rem; margin-bottom:20px;
       background:var(--ib, #ede9fe); color:var(--c, var(--purple));
+      transition:transform 0.4s var(--ease-out-quint);
+      position:relative;
     }
-    .svc-card h3 { font-size:1.08rem; font-weight:700; color:var(--primary); margin-bottom:10px; }
-    .svc-card p { font-size:0.85rem; color:var(--muted); line-height:1.75; margin-bottom:18px; }
+    .svc-icon::after {
+      content:''; position:absolute; inset:-4px; border-radius:20px;
+      background:conic-gradient(from 0deg, var(--c, var(--purple)), transparent 40%, transparent 60%, var(--c, var(--purple)));
+      opacity:0; z-index:-1; animation:spin 4s linear infinite;
+    }
+    .svc-card:hover .svc-icon { transform:scale(1.08) rotate(-4deg); }
+    .svc-card:hover .svc-icon::after { opacity:0.5; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .svc-card h3 { font-family:'Space Grotesk', sans-serif; font-size:1.15rem; font-weight:700; color:var(--primary); margin-bottom:10px; letter-spacing:-0.01em; }
+    .svc-card p { font-size:0.88rem; color:var(--muted); line-height:1.75; margin-bottom:18px; }
     .svc-tags { display:flex; flex-wrap:wrap; gap:6px; }
     .tag {
       font-size:0.68rem; font-weight:600;
-      padding:3px 10px; border-radius:10px;
+      padding:4px 11px; border-radius:11px;
       background:var(--tb,#ede9fe); color:var(--c,var(--purple));
       pointer-events:none; cursor:default; user-select:none;
     }
+    .svc-card--link { display:block; text-decoration:none; color:inherit; cursor:pointer; }
+    .svc-card--link:hover { text-decoration:none; }
+    .svc-cta {
+      display:inline-flex; align-items:center; gap:6px; margin-top:16px;
+      font-size:0.82rem; font-weight:700; color:var(--c, var(--primary));
+      transition:gap 0.25s;
+    }
+    .svc-cta i { font-size:0.75rem; transition:transform 0.25s; }
+    .svc-card--link:hover .svc-cta { gap:10px; }
+    .svc-card--link:hover .svc-cta i { transform:translateX(3px); }
 
     /* ===== PROCESS ===== */
-    .process-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:32px; }
+    .process-wrap { position:relative; }
+    .process-line {
+      position:absolute; top:26px; left:10%; right:10%; height:2px;
+      background:linear-gradient(90deg, transparent, rgba(124,58,237,0.3), rgba(245,158,11,0.3), rgba(124,58,237,0.3), transparent);
+      z-index:0;
+    }
+    .process-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:36px; position:relative; z-index:1; }
     .process-card { text-align:center; }
     .process-num {
-      width:52px; height:52px; border-radius:50%;
+      width:54px; height:54px; border-radius:50%;
       background:linear-gradient(135deg, var(--purple), #9333ea);
-      color:var(--white); font-size:1.2rem; font-weight:800;
+      color:var(--white); font-size:1.25rem; font-weight:800;
+      font-family:'Space Grotesk', sans-serif;
       display:flex; align-items:center; justify-content:center;
-      margin:0 auto 14px; box-shadow:0 4px 20px rgba(124,58,237,0.35);
+      margin:0 auto 18px; box-shadow:0 8px 28px rgba(124,58,237,0.4);
+      position:relative; transition:transform 0.3s;
     }
-    .process-icon { font-size:2.2rem; margin-bottom:10px; }
-    .process-card h4 { font-size:0.97rem; font-weight:700; color:var(--primary); margin-bottom:8px; }
-    .process-card p { font-size:0.82rem; color:var(--muted); line-height:1.7; }
+    .process-num::before {
+      content:''; position:absolute; inset:-6px; border-radius:50%;
+      background:linear-gradient(135deg, var(--purple), var(--accent));
+      z-index:-1; opacity:0; filter:blur(8px); transition:opacity 0.3s;
+    }
+    .process-card:hover .process-num { transform:scale(1.1); }
+    .process-card:hover .process-num::before { opacity:0.7; }
+    .process-icon { font-size:2.4rem; margin-bottom:12px; display:inline-block; transition:transform 0.4s var(--ease-out-quint); }
+    .process-card:hover .process-icon { transform:translateY(-4px) scale(1.1); }
+    .process-card h4 { font-family:'Space Grotesk', sans-serif; font-size:1.05rem; font-weight:700; color:var(--primary); margin-bottom:10px; }
+    .process-card p { font-size:0.85rem; color:var(--muted); line-height:1.7; }
 
     /* ===== PORTFOLIO ===== */
-    .port-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:24px; }
+    .port-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(310px,1fr)); gap:26px; }
     .port-card {
-      background:var(--white); border-radius:20px; overflow:hidden;
+      background:var(--white); border-radius:22px; overflow:hidden;
       box-shadow:var(--shadow); border:1.5px solid #ede9fe;
-      transition:transform 0.3s, box-shadow 0.3s;
+      transition:transform 0.4s var(--ease-out-quint), box-shadow 0.4s;
+      position:relative;
     }
-    .port-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(124,58,237,0.15); }
+    .port-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); }
     .port-thumb {
-      height:170px; display:flex; align-items:center; justify-content:center; font-size:5.5rem;
+      height:180px; display:flex; align-items:center; justify-content:center; font-size:5.5rem;
+      position:relative; overflow:hidden;
     }
-    .port-body { padding:22px 22px 20px; }
+    .port-thumb::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(0,0,0,0.05) 0%, transparent 50%, rgba(0,0,0,0.15) 100%);
+    }
+    .port-thumb > * { position:relative; z-index:1; transition:transform 0.6s var(--ease-out-quint); filter:drop-shadow(0 6px 18px rgba(0,0,0,0.25)); }
+    .port-card:hover .port-thumb > * { transform:scale(1.12) rotate(-3deg); }
+    .port-live-dot {
+      position:absolute; top:14px; right:14px; z-index:2;
+      display:flex; align-items:center; gap:6px;
+      background:rgba(0,0,0,0.35); backdrop-filter:blur(8px);
+      padding:4px 10px; border-radius:12px;
+      font-family:'JetBrains Mono', monospace; font-size:0.64rem;
+      color:#fff; font-weight:700; letter-spacing:1px;
+    }
+    .port-live-dot::before {
+      content:''; width:6px; height:6px; border-radius:50%; background:#22c55e;
+      box-shadow:0 0 0 0 rgba(34,197,94,0.7); animation:livePulse 2s infinite;
+    }
+
+    /* ===== PORTFOLIO ART (SVG illustrations) ===== */
+    .port-art {
+      position:absolute; inset:0; width:100%; height:100%; z-index:1;
+      filter:drop-shadow(0 8px 20px rgba(0,0,0,0.28));
+      transition:transform 0.55s var(--ease-out-quint);
+    }
+    .port-card:hover .port-art { transform:scale(1.06); }
+    .port-thumb > * { filter:none !important; }
+    .port-thumb { transform-style:preserve-3d; }
+
+    /* Shared floating sparkle */
+    .port-spark {
+      transform-origin:center; animation:portSparkle 3s ease-in-out infinite;
+    }
+    @keyframes portSparkle {
+      0%,100% { opacity:0.3; transform:scale(0.85); }
+      50%     { opacity:1;   transform:scale(1.1);  }
+    }
+
+    /* 1. Wedding — interlocking rings + mandala + petals */
+    .port-art--wedding .mandala { animation:portSpin 24s linear infinite; transform-origin:160px 90px; }
+    .port-art--wedding .r1 { animation:portRingBob 3.5s ease-in-out infinite; transform-origin:140px 90px; }
+    .port-art--wedding .r2 { animation:portRingBob 3.5s ease-in-out infinite reverse; transform-origin:180px 90px; }
+    @keyframes portSpin { to { transform:rotate(360deg); } }
+    @keyframes portRingBob {
+      0%,100% { transform:translateY(0)   rotate(0); }
+      50%     { transform:translateY(-4px) rotate(8deg); }
+    }
+    .port-art--wedding .petal {
+      transform-origin:center; animation:portPetal 6s ease-in-out infinite;
+    }
+    .port-art--wedding .p1 { animation-delay:0s; }
+    .port-art--wedding .p2 { animation-delay:1.5s; }
+    .port-art--wedding .p3 { animation-delay:3s; }
+    .port-art--wedding .p4 { animation-delay:4.5s; }
+    @keyframes portPetal {
+      0%,100% { transform:translateY(0) rotate(0); opacity:0.6; }
+      50%     { transform:translateY(-10px) rotate(25deg); opacity:1; }
+    }
+
+    /* 2. Restaurant — plate with steam */
+    .port-art--food .steam {
+      stroke:#fff; stroke-width:2.3; fill:none; opacity:0;
+      stroke-linecap:round; stroke-dasharray:30; stroke-dashoffset:30;
+      animation:portSteam 2.8s ease-in-out infinite;
+    }
+    .port-art--food .s2 { animation-delay:0.6s; }
+    .port-art--food .s3 { animation-delay:1.2s; }
+    @keyframes portSteam {
+      0%   { opacity:0; stroke-dashoffset:30; transform:translateY(0); }
+      40%  { opacity:0.9; stroke-dashoffset:0; }
+      100% { opacity:0; transform:translateY(-16px); }
+    }
+    .port-art--food .plate { animation:portWobble 5s ease-in-out infinite; transform-origin:160px 120px; }
+    @keyframes portWobble {
+      0%,100% { transform:rotate(0); }
+      50%     { transform:rotate(-2deg); }
+    }
+
+    /* 3. Student — graduation cap + stars */
+    .port-art--edu .cap { animation:portCapTilt 4s ease-in-out infinite; transform-origin:160px 90px; }
+    @keyframes portCapTilt {
+      0%,100% { transform:rotate(-4deg) translateY(0); }
+      50%     { transform:rotate(4deg) translateY(-4px); }
+    }
+    .port-art--edu .tassel {
+      transform-origin:195px 80px; animation:portTassel 2.5s ease-in-out infinite;
+    }
+    @keyframes portTassel {
+      0%,100% { transform:rotate(-8deg); }
+      50%     { transform:rotate(8deg); }
+    }
+
+    /* 4. Travels — van driving with motion lines */
+    .port-art--travel .van { animation:portVanBounce 1.4s ease-in-out infinite; transform-origin:center; }
+    @keyframes portVanBounce {
+      0%,100% { transform:translateY(0); }
+      50%     { transform:translateY(-2.5px); }
+    }
+    .port-art--travel .wheel { transform-origin:center; animation:portWheel 0.8s linear infinite; }
+    @keyframes portWheel { to { transform:rotate(360deg); } }
+    .port-art--travel .motion {
+      stroke:#fff; stroke-width:2.5; stroke-linecap:round;
+      animation:portMotion 0.9s ease-in infinite;
+    }
+    .port-art--travel .m2 { animation-delay:0.3s; }
+    .port-art--travel .m3 { animation-delay:0.6s; }
+    @keyframes portMotion {
+      0%   { opacity:0; transform:translateX(0); }
+      40%  { opacity:0.9; }
+      100% { opacity:0; transform:translateX(-30px); }
+    }
+    .port-art--travel .road {
+      stroke:#fff; stroke-width:2; stroke-dasharray:14 10; opacity:0.7;
+      animation:portRoad 1s linear infinite;
+    }
+    @keyframes portRoad { to { stroke-dashoffset:-24; } }
+
+    /* 5. Makeup — lipstick + brush + stars */
+    .port-art--beauty .lipstick { animation:portLippy 4.5s ease-in-out infinite; transform-origin:140px 110px; }
+    @keyframes portLippy {
+      0%,100% { transform:rotate(-10deg) translateY(0); }
+      50%     { transform:rotate(-14deg) translateY(-3px); }
+    }
+    .port-art--beauty .brush { animation:portBrush 4.5s ease-in-out infinite; transform-origin:190px 90px; }
+    @keyframes portBrush {
+      0%,100% { transform:rotate(18deg) translateY(0); }
+      50%     { transform:rotate(22deg) translateY(-3px); }
+    }
+
+    /* 6. AI Gallery — floating thumbnails + wand sparkle */
+    .port-art--ai .thumb {
+      transform-origin:center; animation:portAiPop 2.5s ease-in-out infinite;
+    }
+    .port-art--ai .t1 { animation-delay:0s; }
+    .port-art--ai .t2 { animation-delay:0.4s; }
+    .port-art--ai .t3 { animation-delay:0.8s; }
+    .port-art--ai .t4 { animation-delay:1.2s; }
+    @keyframes portAiPop {
+      0%,100% { transform:translateY(0) scale(1); opacity:0.85; }
+      50%     { transform:translateY(-4px) scale(1.05); opacity:1; }
+    }
+    .port-art--ai .wand { animation:portWand 3s ease-in-out infinite; transform-origin:235px 125px; }
+    @keyframes portWand {
+      0%,100% { transform:rotate(-8deg); }
+      50%     { transform:rotate(12deg); }
+    }
+
+    .port-body { padding:22px 22px 22px; }
     .port-pill {
-      display:inline-block; font-size:0.68rem; font-weight:700;
-      text-transform:uppercase; letter-spacing:0.8px;
-      padding:3px 12px; border-radius:10px; margin-bottom:10px;
+      display:inline-block; font-family:'JetBrains Mono', monospace;
+      font-size:0.65rem; font-weight:700;
+      text-transform:uppercase; letter-spacing:1px;
+      padding:4px 12px; border-radius:10px; margin-bottom:12px;
     }
-    .port-body h3 { font-size:1.05rem; font-weight:700; color:var(--primary); margin-bottom:6px; }
-    .port-body p { font-size:0.82rem; color:var(--muted); line-height:1.7; margin-bottom:14px; }
-    .port-link { display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:700; color:var(--primary); transition:gap 0.2s, color 0.2s; }
-    .port-link i { font-size:0.75rem; }
+    .port-body h3 { font-family:'Space Grotesk', sans-serif; font-size:1.1rem; font-weight:700; color:var(--primary); margin-bottom:8px; letter-spacing:-0.01em; }
+    .port-body p { font-size:0.85rem; color:var(--muted); line-height:1.7; margin-bottom:14px; }
+    .port-link { display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:700; color:var(--primary); transition:gap 0.25s, color 0.25s; }
+    .port-link i { font-size:0.75rem; transition:transform 0.25s; }
     .port-link:hover { gap:10px; color:var(--purple); }
-    /* ===== SERVICE CARD AS LINK ===== */
-    .svc-card--link {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-    }
-    .svc-card--link:hover { text-decoration: none; }
-    .svc-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--primary);
-      transition: gap 0.2s;
-    }
-    .svc-cta i { font-size: 0.75rem; }
-    .svc-card--link:hover .svc-cta { gap: 10px; color: #7a1e2d; }
+    .port-link:hover i { transform:translateX(3px); }
 
     /* ===== WHY US ===== */
-    .why-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:20px; }
+    .why-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:22px; }
     .why-card {
-      background:var(--white); border-radius:16px; padding:28px 22px; text-align:center;
-      border:1.5px solid #ede9fe; transition:transform 0.3s, box-shadow 0.3s;
+      background:var(--white); border-radius:18px; padding:30px 24px; text-align:center;
+      border:1.5px solid #ede9fe;
+      transition:transform 0.35s var(--ease-out-quint), box-shadow 0.35s;
+      position:relative; overflow:hidden;
     }
-    .why-card:hover { transform:translateY(-4px); box-shadow:0 8px 28px rgba(124,58,237,0.12); }
-    .why-icon { font-size:2.2rem; margin-bottom:12px; }
-    .why-card h4 { font-size:0.95rem; font-weight:700; color:var(--primary); margin-bottom:8px; }
-    .why-card p { font-size:0.8rem; color:var(--muted); line-height:1.65; }
+    .why-card::before {
+      content:''; position:absolute; inset:0; opacity:0;
+      background:linear-gradient(135deg, rgba(124,58,237,0.04), rgba(245,158,11,0.04));
+      transition:opacity 0.3s;
+    }
+    .why-card:hover { transform:translateY(-6px); box-shadow:0 14px 36px rgba(124,58,237,0.14); }
+    .why-card:hover::before { opacity:1; }
+    .why-icon { font-size:2.4rem; margin-bottom:14px; display:inline-block; transition:transform 0.45s var(--ease-out-quint); }
+    .why-card:hover .why-icon { transform:translateY(-4px) scale(1.15) rotate(-6deg); }
+    .why-card h4 { font-family:'Space Grotesk', sans-serif; font-size:1rem; font-weight:700; color:var(--primary); margin-bottom:8px; position:relative; }
+    .why-card p { font-size:0.82rem; color:var(--muted); line-height:1.7; position:relative; }
 
     /* ===== TESTIMONIAL ===== */
-    .testi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:20px; }
+    .testi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:22px; }
     .testi-card {
-      background:var(--white); border-radius:16px; padding:26px 24px;
+      background:var(--white); border-radius:18px; padding:28px 26px;
       box-shadow:var(--shadow); border:1.5px solid #ede9fe; position:relative;
+      transition:transform 0.3s, box-shadow 0.3s;
     }
+    .testi-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
     .testi-card::before {
-      content:'\201C'; position:absolute; top:14px; left:18px;
-      font-size:4rem; color:#ede9fe; line-height:1; font-family:Georgia,serif;
+      content:'\201C'; position:absolute; top:12px; left:18px;
+      font-size:4.2rem; color:#ede9fe; line-height:1; font-family:Georgia,serif;
     }
-    .testi-stars { color:#f59e0b; font-size:0.9rem; margin-bottom:12px; position:relative; z-index:1; }
-    .testi-text { font-size:0.85rem; color:#4a5568; line-height:1.75; margin-bottom:16px; }
+    .testi-stars { color:#f59e0b; font-size:0.95rem; margin-bottom:14px; position:relative; z-index:1; letter-spacing:2px; }
+    .testi-text { font-size:0.9rem; color:#4a5568; line-height:1.75; margin-bottom:18px; position:relative; z-index:1; }
     .testi-author { display:flex; align-items:center; gap:12px; }
     .testi-av {
-      width:42px; height:42px; border-radius:50%; font-size:1rem;
+      width:44px; height:44px; border-radius:50%; font-size:1rem;
       font-weight:700; color:var(--white); display:flex; align-items:center; justify-content:center;
       background:linear-gradient(135deg, var(--purple), #9333ea); flex-shrink:0;
+      font-family:'Space Grotesk', sans-serif;
     }
-    .testi-name { font-size:0.87rem; font-weight:700; color:var(--primary); }
-    .testi-biz { font-size:0.73rem; color:var(--muted); }
+    .testi-name { font-family:'Space Grotesk', sans-serif; font-size:0.9rem; font-weight:700; color:var(--primary); }
+    .testi-biz { font-size:0.74rem; color:var(--muted); }
 
     /* ===== CTA BANNER ===== */
     .cta-banner {
-      background:linear-gradient(135deg, #1a0533 0%, #2d1b69 50%, #4c1d95 100%);
-      border-radius:24px; padding:64px 40px; text-align:center; color:var(--white);
+      background:linear-gradient(135deg, #1a0533 0%, #2d1b69 40%, #4c1d95 70%, #7c3aed 100%);
+      background-size:200% 200%;
+      border-radius:28px; padding:68px 44px; text-align:center; color:var(--white);
       position:relative; overflow:hidden;
+      animation:ctaGradient 14s ease infinite;
+      box-shadow:0 24px 60px rgba(124,58,237,0.25);
     }
-    .cta-banner::before { content:''; position:absolute; top:-60px; right:-60px; width:280px; height:280px; background:rgba(245,158,11,0.1); border-radius:50%; }
-    .cta-banner::after  { content:''; position:absolute; bottom:-60px; left:-40px; width:220px; height:220px; background:rgba(167,139,250,0.12); border-radius:50%; }
-    .cta-banner .badge-lbl { background:rgba(245,158,11,0.2); color:#fcd34d; }
-    .cta-banner h2 { font-size:2rem; font-weight:800; margin-bottom:12px; position:relative; z-index:1; }
+    @keyframes ctaGradient { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+    .cta-banner::before { content:''; position:absolute; top:-80px; right:-80px; width:320px; height:320px; background:radial-gradient(circle, rgba(245,158,11,0.18), transparent 70%); border-radius:50%; animation:ctaFloat1 10s ease-in-out infinite; }
+    .cta-banner::after  { content:''; position:absolute; bottom:-80px; left:-60px; width:260px; height:260px; background:radial-gradient(circle, rgba(167,139,250,0.22), transparent 70%); border-radius:50%; animation:ctaFloat2 12s ease-in-out infinite; }
+    @keyframes ctaFloat1 { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-30px,20px); } }
+    @keyframes ctaFloat2 { 0%,100% { transform:translate(0,0); } 50% { transform:translate(30px,-20px); } }
+    .cta-banner .badge-lbl { background:rgba(245,158,11,0.2); color:#fcd34d; border-color:rgba(245,158,11,0.35); }
+    .cta-banner .badge-lbl::before { background:#fcd34d; box-shadow:0 0 8px #fcd34d; }
+    .cta-banner h2 { font-family:'Space Grotesk', sans-serif; font-size:2.3rem; font-weight:800; margin-bottom:14px; position:relative; z-index:1; letter-spacing:-0.025em; }
     .cta-banner h2 span { color:var(--accent); }
-    .cta-banner p { color:#c4b5fd; font-size:1rem; margin-bottom:32px; position:relative; z-index:1; }
+    .cta-banner p { color:#d4c7f9; font-size:1.05rem; margin-bottom:34px; position:relative; z-index:1; }
     .cta-btns { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; position:relative; z-index:1; }
     .btn-wa-lg {
-      background:var(--green); color:var(--white); padding:16px 32px;
-      border-radius:32px; font-size:1rem; font-weight:700;
+      background:var(--green); color:var(--white); padding:17px 34px;
+      border-radius:32px; font-size:1.02rem; font-weight:700;
       display:inline-flex; align-items:center; gap:10px;
-      box-shadow:0 4px 20px rgba(37,211,102,0.4); border:none; cursor:pointer;
-      transition:background 0.2s, transform 0.2s;
+      box-shadow:0 10px 30px rgba(37,211,102,0.5); border:none; cursor:pointer;
+      transition:transform 0.25s var(--ease-out-quint), box-shadow 0.3s;
+      position:relative;
     }
-    .btn-wa-lg:hover { background:#1da855; transform:translateY(-2px); }
+    .btn-wa-lg::before {
+      content:''; position:absolute; inset:-4px; border-radius:36px;
+      border:2px solid var(--green); opacity:0.7;
+      animation:ripple 2.4s ease-out infinite;
+    }
+    @keyframes ripple { 0% { transform:scale(1); opacity:0.7; } 100% { transform:scale(1.35); opacity:0; } }
+    .btn-wa-lg:hover { background:#1da855; transform:translateY(-3px); box-shadow:0 16px 44px rgba(37,211,102,0.65); }
     .btn-call {
-      background:rgba(245,158,11,0.15); color:var(--white); padding:16px 32px;
-      border-radius:32px; font-size:1rem; font-weight:600;
+      background:rgba(245,158,11,0.15); color:var(--white); padding:17px 34px;
+      border-radius:32px; font-size:1.02rem; font-weight:600;
       display:inline-flex; align-items:center; gap:10px;
-      border:2px solid rgba(245,158,11,0.4); cursor:pointer;
-      transition:background 0.2s, border-color 0.2s;
+      border:1.5px solid rgba(245,158,11,0.4); cursor:pointer;
+      backdrop-filter:blur(8px);
+      transition:all 0.25s var(--ease-out-quint);
     }
-    .btn-call:hover { background:rgba(245,158,11,0.28); border-color:var(--accent); }
+    .btn-call:hover { background:rgba(245,158,11,0.28); border-color:var(--accent); transform:translateY(-3px); }
 
     /* ===== FOOTER ===== */
-    footer { background:#0d0620; color:#6d6a8a; text-align:center; padding:32px 24px; font-size:0.82rem; line-height:2; }
+    footer { background:#07031a; color:#6d6a8a; text-align:center; padding:40px 24px; font-size:0.84rem; line-height:2; position:relative; overflow:hidden; }
+    footer::before {
+      content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+      width:200px; height:1px; background:linear-gradient(90deg, transparent, var(--purple), transparent);
+    }
     footer a { color:#a78bfa; transition:color 0.2s; }
     footer a:hover { color:var(--white); }
-    .footer-links { margin-bottom:8px; }
+    .footer-links { margin-bottom:10px; }
     .footer-links a { margin:0 12px; }
 
     /* ===== FLOATING WA ===== */
     .wa-float {
-      position:fixed; bottom:24px; right:20px;
+      position:fixed; bottom:26px; right:22px;
       background:var(--green); color:var(--white);
-      width:56px; height:56px; border-radius:50%;
+      width:60px; height:60px; border-radius:50%;
       display:flex; align-items:center; justify-content:center;
-      font-size:1.5rem; z-index:998;
-      box-shadow:0 4px 20px rgba(37,211,102,0.5);
-      transition:transform 0.2s;
+      font-size:1.6rem; z-index:998;
+      box-shadow:0 10px 32px rgba(37,211,102,0.5);
+      transition:transform 0.25s var(--ease-out-quint);
     }
+    .wa-float::before, .wa-float::after {
+      content:''; position:absolute; inset:0; border-radius:50%;
+      border:2px solid var(--green); pointer-events:none;
+    }
+    .wa-float::before { animation:waRing 2.4s ease-out infinite; }
+    .wa-float::after  { animation:waRing 2.4s ease-out infinite 1.2s; }
+    @keyframes waRing { 0% { transform:scale(1); opacity:0.75; } 100% { transform:scale(1.9); opacity:0; } }
     .wa-float:hover { transform:scale(1.1); }
 
     /* ===== FADE-IN ===== */
-    .fi { opacity:0; transform:translateY(22px); transition:opacity 0.55s ease, transform 0.55s ease; }
+    .fi { opacity:0; transform:translateY(28px); transition:opacity 0.7s var(--ease-out-quint), transform 0.7s var(--ease-out-quint); }
     .fi.on { opacity:1; transform:translateY(0); }
+    .fi-left { transform:translateX(-30px); }
+    .fi-left.on { transform:translateX(0); }
+    .fi-right { transform:translateX(30px); }
+    .fi-right.on { transform:translateX(0); }
+    .fi-zoom { transform:scale(0.92); }
+    .fi-zoom.on { transform:scale(1); }
 
     /* ===== RESPONSIVE ===== */
     @media(max-width:768px) {
       .nav-links { display:none; }
       .hamburger { display:block; }
-      .hero h1 { font-size:2.1rem; }
-      .sec-title { font-size:1.65rem; }
-      .hero-stats { gap:22px; }
-      section { padding:60px 18px; }
-      .cta-banner { padding:44px 22px; }
-      .cta-banner h2 { font-size:1.5rem; }
+      .hero h1 { font-size:2.3rem; }
+      .sec-title { font-size:1.75rem; }
+      .hero-stats { gap:26px; }
+      section { padding:72px 18px; }
+      .cta-banner { padding:50px 24px; }
+      .cta-banner h2 { font-size:1.65rem; }
+      .process-line { display:none; }
     }
     @media(max-width:480px) {
       :root { --nav-h:56px; }
       .navbar { padding:0 16px; }
-      .hero { min-height:auto; padding:calc(var(--nav-h) + 48px) 16px 60px; }
-      .hero h1 { font-size:1.65rem; }
-      .hero-sub { font-size:0.9rem; }
-      .stat-num { font-size:1.7rem; }
-      section { padding:48px 14px; }
+      .hero { min-height:auto; padding:calc(var(--nav-h) + 56px) 16px 70px; }
+      .hero h1 { font-size:1.85rem; }
+      .hero-sub { font-size:0.92rem; }
+      .stat-num { font-size:1.75rem; }
+      section { padding:56px 14px; }
       .svc-grid, .port-grid { grid-template-columns:1fr; }
-      .cta-banner { padding:36px 18px; }
+      .cta-banner { padding:40px 20px; }
+      .scroll-cue { display:none; }
+    }
+
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:0.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:0.01ms !important;
+        scroll-behavior:auto !important;
+      }
+      .fi { opacity:1; transform:none; }
     }
   </style>
 </head>
 <body>
 
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
 <!-- ===== NAVBAR ===== -->
-<nav class="navbar">
-  <div class="nav-brand">
+<nav class="navbar" id="navbar">
+  <a class="nav-brand" href="#home">
     <div class="nav-logo"><i class="fas fa-code"></i></div>
     <div class="nav-name">AK <span>Creation</span></div>
-  </div>
+  </a>
   <div class="nav-links" id="navLinks">
     <a href="#services">Services</a>
     <a href="#process">How It Works</a>
@@ -414,22 +813,27 @@
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="home">
-  <div class="hero-orb"></div>
+  <div class="aurora" aria-hidden="true">
+    <span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span>
+  </div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-noise" aria-hidden="true"></div>
   <div class="hero-content">
-    <div class="hero-badge"><i class="fas fa-star"></i> &nbsp;Trusted by local businesses in Odisha</div>
-    <h1>Your Business Deserves a<br><span>Beautiful Website</span></h1>
+    <div class="hero-badge"><span class="live-dot"></span> Trusted by local businesses in Odisha</div>
+    <h1>Your Business Deserves a<br><span class="rotator" id="rotator">Beautiful Website</span><span class="caret" aria-hidden="true"></span></h1>
     <p class="hero-sub">We build fast, mobile-friendly pages for restaurants, transport services, shops and more — delivered in days, not weeks. Book via WhatsApp.</p>
     <div class="hero-btns">
       <button class="btn-wa" onclick="wa('general')"><i class="fab fa-whatsapp"></i> Start Your Project</button>
       <a class="btn-ghost" href="#portfolio"><i class="fas fa-eye"></i> View Our Work</a>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Projects Delivered</div></div>
-      <div class="stat"><div class="stat-num">24hr</div><div class="stat-label">Avg Delivery</div></div>
-      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Mobile Ready</div></div>
+      <div class="stat"><div class="stat-num" data-count="20" data-suffix="+">0+</div><div class="stat-label">Projects Delivered</div></div>
+      <div class="stat"><div class="stat-num" data-count="24" data-suffix="hr">0hr</div><div class="stat-label">Avg Delivery</div></div>
+      <div class="stat"><div class="stat-num" data-count="100" data-suffix="%">0%</div><div class="stat-label">Mobile Ready</div></div>
       <div class="stat"><div class="stat-num">Free</div><div class="stat-label">Hosting Included</div></div>
     </div>
   </div>
+  <div class="scroll-cue" aria-hidden="true"><div class="mouse"></div><div>SCROLL</div></div>
 </section>
 
 <!-- ===== SERVICES ===== -->
@@ -442,7 +846,7 @@
     </div>
     <div class="svc-grid">
 
-      <a class="svc-card svc-card--link fi" href="/wedding-invitations/" style="--c:#7a1e2d;--ib:#fdf0e0;--tb:#fdf0e0;">
+      <a class="svc-card svc-card--link tilt fi" href="/wedding-invitations/" style="--c:#7a1e2d;--ib:#fdf0e0;--tb:#fdf0e0;">
         <div class="svc-icon"><i class="fas fa-ring"></i></div>
         <h3>Digital Wedding Invitation</h3>
         <p>Premium interactive wedding invitations that open like a story — parchment scroll animation, Lord Jagannath invocation, pull-to-reveal date, live countdown, venue welcome. <strong>From ₹2,999</strong> (one-time).</p>
@@ -452,7 +856,7 @@
         <span class="svc-cta">Live Demo &amp; Pricing <i class="fas fa-arrow-right"></i></span>
       </a>
 
-      <a class="svc-card svc-card--link fi" href="/attendance-monitoring/" style="--c:#4f46e5;--ib:#eef2ff;--tb:#eef2ff;">
+      <a class="svc-card svc-card--link tilt fi" href="/attendance-monitoring/" style="--c:#4f46e5;--ib:#eef2ff;--tb:#eef2ff;">
         <div class="svc-icon"><i class="fas fa-location-crosshairs"></i></div>
         <h3>Attendance Monitoring System</h3>
         <p>Personalized GPS-geofenced attendance system for construction, security, delivery and field teams. Real-time dashboard, multi-site scoping, Android employee app. <strong>From ₹30,000</strong> (one-time).</p>
@@ -462,7 +866,7 @@
         <span class="svc-cta">See Features &amp; Pricing <i class="fas fa-arrow-right"></i></span>
       </a>
 
-      <div class="svc-card fi" style="--c:#1565c0;--ib:#e3f0ff;--tb:#e3f0ff;">
+      <div class="svc-card tilt fi" style="--c:#1565c0;--ib:#e3f0ff;--tb:#e3f0ff;">
         <div class="svc-icon"><i class="fas fa-store"></i></div>
         <h3>Business Landing Page</h3>
         <p>A clean, professional page for your shop, clinic, salon or any local business — with services, contact info and a WhatsApp booking button.</p>
@@ -471,16 +875,16 @@
         </div>
       </div>
 
-      <div class="svc-card fi" style="--c:#e65100;--ib:#fff3e0;--tb:#fff3e0;">
+      <div class="svc-card tilt fi" style="--c:#e65100;--ib:#fff3e0;--tb:#fff3e0;">
         <div class="svc-icon"><i class="fas fa-utensils"></i></div>
-        <h3>Restaurant & Food Menu</h3>
+        <h3>Restaurant &amp; Food Menu</h3>
         <p>A beautiful digital menu for your restaurant or food business, with item showcases, prices and one-tap WhatsApp ordering for customers.</p>
         <div class="svc-tags">
           <span class="tag">Restaurant</span><span class="tag">Cafe</span><span class="tag">Tiffin</span><span class="tag">Catering</span>
         </div>
       </div>
 
-      <div class="svc-card fi" style="--c:#2e7d32;--ib:#e8f5e9;--tb:#e8f5e9;">
+      <div class="svc-card tilt fi" style="--c:#2e7d32;--ib:#e8f5e9;--tb:#e8f5e9;">
         <div class="svc-icon"><i class="fas fa-car"></i></div>
         <h3>Transport Booking Page</h3>
         <p>A WhatsApp-powered booking page for cab, auto, tractor or bus services. Customers book in under 5 minutes — no app needed.</p>
@@ -489,16 +893,16 @@
         </div>
       </div>
 
-      <div class="svc-card fi" style="--c:#6d28d9;--ib:#ede9fe;--tb:#ede9fe;">
+      <div class="svc-card tilt fi" style="--c:#6d28d9;--ib:#ede9fe;--tb:#ede9fe;">
         <div class="svc-icon"><i class="fas fa-user-circle"></i></div>
-        <h3>Portfolio & Profile Page</h3>
+        <h3>Portfolio &amp; Profile Page</h3>
         <p>A professional digital profile for freelancers, teachers, doctors or individuals to showcase their skills and get more clients.</p>
         <div class="svc-tags">
           <span class="tag">Resume</span><span class="tag">Portfolio</span><span class="tag">Profile</span>
         </div>
       </div>
 
-      <div class="svc-card fi" style="--c:#0891b2;--ib:#e0f7fa;--tb:#e0f7fa;">
+      <div class="svc-card tilt fi" style="--c:#0891b2;--ib:#e0f7fa;--tb:#e0f7fa;">
         <div class="svc-icon"><i class="fas fa-tools"></i></div>
         <h3>Custom Web Tools</h3>
         <p>Calculators, invoice generators, grade sheets and interactive tools — custom built to solve your specific business or institution needs.</p>
@@ -507,7 +911,7 @@
         </div>
       </div>
 
-      <div class="svc-card fi" style="--c:#25d366;--ib:#e8fdf0;--tb:#e8fdf0;">
+      <div class="svc-card tilt fi" style="--c:#25d366;--ib:#e8fdf0;--tb:#e8fdf0;">
         <div class="svc-icon"><i class="fab fa-whatsapp"></i></div>
         <h3>WhatsApp Integration</h3>
         <p>Every page we build has smart WhatsApp booking — customers tap once and a pre-filled message goes straight to your phone. Included free with all packages.</p>
@@ -528,24 +932,27 @@
       <h2 class="sec-title">Go Live in 3 Easy Steps</h2>
       <p class="sec-sub">No technical knowledge needed. We handle everything from design to delivery — you just share the link.</p>
     </div>
-    <div class="process-grid">
-      <div class="process-card fi">
-        <div class="process-num">1</div>
-        <div class="process-icon">💬</div>
-        <h4>Tell Us Your Idea</h4>
-        <p>WhatsApp us with your business name, what you need and any examples you like. Takes just 5 minutes.</p>
-      </div>
-      <div class="process-card fi">
-        <div class="process-num">2</div>
-        <div class="process-icon">🎨</div>
-        <h4>We Design & Build</h4>
-        <p>We create your full website — design, content, WhatsApp integration — and send you a preview within 24–48 hours.</p>
-      </div>
-      <div class="process-card fi">
-        <div class="process-num">3</div>
-        <div class="process-icon">🚀</div>
-        <h4>Your Page Goes Live</h4>
-        <p>We host it free at your own link. Share it on WhatsApp, Facebook, Google — your business is online instantly.</p>
+    <div class="process-wrap">
+      <div class="process-line" aria-hidden="true"></div>
+      <div class="process-grid">
+        <div class="process-card fi">
+          <div class="process-num">1</div>
+          <div class="process-icon">💬</div>
+          <h4>Tell Us Your Idea</h4>
+          <p>WhatsApp us with your business name, what you need and any examples you like. Takes just 5 minutes.</p>
+        </div>
+        <div class="process-card fi">
+          <div class="process-num">2</div>
+          <div class="process-icon">🎨</div>
+          <h4>We Design &amp; Build</h4>
+          <p>We create your full website — design, content, WhatsApp integration — and send you a preview within 24–48 hours.</p>
+        </div>
+        <div class="process-card fi">
+          <div class="process-num">3</div>
+          <div class="process-icon">🚀</div>
+          <h4>Your Page Goes Live</h4>
+          <p>We host it free at your own link. Share it on WhatsApp, Facebook, Google — your business is online instantly.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -562,7 +969,39 @@
     <div class="port-grid">
 
       <div class="port-card fi">
-        <div class="port-thumb" style="background:linear-gradient(135deg,#4a0f1a,#7a1e2d,#c89b3c);">💍</div>
+        <div class="port-thumb" style="background:linear-gradient(135deg,#4a0f1a,#7a1e2d,#c89b3c);">
+          <span class="port-live-dot">LIVE</span>
+          <svg class="port-art port-art--wedding" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <g class="mandala" opacity="0.5">
+              <circle cx="160" cy="90" r="68" fill="none" stroke="#fce3b5" stroke-width="0.8" stroke-dasharray="2 4"/>
+              <circle cx="160" cy="90" r="54" fill="none" stroke="#f5d78a" stroke-width="0.6"/>
+              <g stroke="#f5d78a" stroke-width="0.6" fill="none">
+                <path d="M160 36 L160 46 M160 134 L160 144 M106 90 L116 90 M204 90 L214 90"/>
+                <path d="M122 52 L128 58 M192 122 L198 128 M122 128 L128 122 M192 58 L198 52"/>
+              </g>
+            </g>
+            <g class="r1">
+              <circle cx="140" cy="90" r="24" fill="none" stroke="#f5d78a" stroke-width="4"/>
+              <circle cx="140" cy="90" r="24" fill="none" stroke="#fff" stroke-width="1" opacity="0.5"/>
+              <polygon points="140,64 144,70 140,76 136,70" fill="#fff"/>
+            </g>
+            <g class="r2">
+              <circle cx="180" cy="90" r="24" fill="none" stroke="#e8c074" stroke-width="4"/>
+              <circle cx="180" cy="90" r="24" fill="none" stroke="#fff" stroke-width="1" opacity="0.4"/>
+            </g>
+            <g fill="#f5a6b0">
+              <ellipse class="petal p1" cx="60" cy="40" rx="7" ry="3.2" transform="rotate(30 60 40)" opacity="0.9"/>
+              <ellipse class="petal p2" cx="260" cy="50" rx="6" ry="2.8" transform="rotate(-20 260 50)" opacity="0.8"/>
+              <ellipse class="petal p3" cx="80" cy="145" rx="7" ry="3" transform="rotate(15 80 145)" opacity="0.85"/>
+              <ellipse class="petal p4" cx="250" cy="140" rx="6.5" ry="3" transform="rotate(-25 250 140)" opacity="0.9"/>
+            </g>
+            <g fill="#fcd34d" class="port-spark">
+              <circle cx="50" cy="95" r="2"/>
+              <circle cx="275" cy="100" r="2.5"/>
+              <circle cx="100" cy="30" r="1.5"/>
+            </g>
+          </svg>
+        </div>
         <div class="port-body">
           <span class="port-pill" style="background:#fdf0e0;color:#7a1e2d;">Wedding Invitation</span>
           <h3>Rohan &amp; Priya — Digital Invite</h3>
@@ -571,8 +1010,40 @@
         </div>
       </div>
 
-<div class="port-card fi">
-        <div class="port-thumb" style="background:linear-gradient(135deg,#7b1fa2,#ab47bc);">🍽️</div>
+      <div class="port-card fi">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#7b1fa2,#ab47bc);">
+          <span class="port-live-dot">LIVE</span>
+          <svg class="port-art port-art--food" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Steam -->
+            <path class="steam s1" d="M140 55 Q136 45 140 35 Q144 25 140 15"/>
+            <path class="steam s2" d="M160 55 Q156 45 160 35 Q164 25 160 15"/>
+            <path class="steam s3" d="M180 55 Q176 45 180 35 Q184 25 180 15"/>
+            <!-- Plate -->
+            <g class="plate">
+              <ellipse cx="160" cy="130" rx="92" ry="22" fill="#000" opacity="0.2"/>
+              <ellipse cx="160" cy="120" rx="90" ry="22" fill="#fff"/>
+              <ellipse cx="160" cy="118" rx="88" ry="20" fill="none" stroke="#e5e7eb" stroke-width="1.2"/>
+              <ellipse cx="160" cy="116" rx="72" ry="16" fill="#fef3c7"/>
+              <!-- Food items -->
+              <circle cx="135" cy="112" r="8" fill="#f97316"/>
+              <circle cx="160" cy="108" r="10" fill="#dc2626"/>
+              <circle cx="185" cy="114" r="7" fill="#16a34a"/>
+              <circle cx="145" cy="118" r="4" fill="#fde68a"/>
+              <circle cx="178" cy="122" r="3.5" fill="#fde68a"/>
+            </g>
+            <!-- Fork -->
+            <g stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round">
+              <line x1="48" y1="58" x2="48" y2="140"/>
+              <line x1="44" y1="58" x2="44" y2="78"/>
+              <line x1="52" y1="58" x2="52" y2="78"/>
+            </g>
+            <!-- Knife -->
+            <g>
+              <rect x="268" y="82" width="4" height="58" rx="2" fill="#fff"/>
+              <path d="M266 58 L274 58 L278 82 L262 82 Z" fill="#fff"/>
+            </g>
+          </svg>
+        </div>
         <div class="port-body">
           <span class="port-pill" style="background:#f3e5f5;color:#7b1fa2;">Restaurant</span>
           <h3>The Cafe Darbar</h3>
@@ -582,7 +1053,43 @@
       </div>
 
       <div class="port-card fi">
-        <div class="port-thumb" style="background:linear-gradient(135deg,#e65100,#ff7043);">🎓</div>
+        <div class="port-thumb" style="background:linear-gradient(135deg,#e65100,#ff7043);">
+          <span class="port-live-dot">LIVE</span>
+          <svg class="port-art port-art--edu" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Books stack -->
+            <g>
+              <rect x="80" y="135" width="160" height="12" rx="2" fill="#fef3c7"/>
+              <rect x="80" y="135" width="160" height="12" rx="2" fill="none" stroke="#fff" stroke-width="0.6"/>
+              <rect x="90" y="123" width="140" height="12" rx="2" fill="#fca5a5"/>
+              <rect x="100" y="111" width="120" height="12" rx="2" fill="#93c5fd"/>
+              <!-- Book spines -->
+              <line x1="120" y1="111" x2="120" y2="147" stroke="#fff" stroke-width="0.8" opacity="0.6"/>
+              <line x1="200" y1="111" x2="200" y2="147" stroke="#fff" stroke-width="0.8" opacity="0.6"/>
+            </g>
+            <!-- Graduation cap -->
+            <g class="cap">
+              <polygon points="160,42 215,75 160,108 105,75" fill="#1e1b4b"/>
+              <polygon points="160,48 207,75 160,102 113,75" fill="none" stroke="#fff" stroke-width="0.6" opacity="0.4"/>
+              <rect x="128" y="75" width="64" height="20" rx="2" fill="#1e1b4b"/>
+              <rect x="128" y="75" width="64" height="4" fill="#312e81"/>
+              <!-- Button on top -->
+              <circle cx="160" cy="75" r="4" fill="#fcd34d"/>
+            </g>
+            <!-- Tassel -->
+            <g class="tassel" stroke="#fcd34d" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <path d="M160 75 L195 80 L200 95"/>
+              <line x1="198" y1="95" x2="198" y2="110" stroke-width="1.5"/>
+              <line x1="200" y1="95" x2="200" y2="112" stroke-width="1.5"/>
+              <line x1="202" y1="95" x2="202" y2="110" stroke-width="1.5"/>
+            </g>
+            <!-- Stars -->
+            <g fill="#fcd34d" class="port-spark">
+              <polygon points="55,45 57,51 63,51 58,55 60,61 55,57 50,61 52,55 47,51 53,51"/>
+              <polygon points="275,35 277,41 283,41 278,45 280,51 275,47 270,51 272,45 267,41 273,41"/>
+              <polygon points="38,100 39,104 43,104 40,106 41,110 38,108 35,110 36,106 33,104 37,104"/>
+            </g>
+          </svg>
+        </div>
         <div class="port-body">
           <span class="port-pill" style="background:#fff3e0;color:#e65100;">Student Tools</span>
           <h3>BPUT Student Toolkit</h3>
@@ -592,7 +1099,43 @@
       </div>
 
       <div class="port-card fi">
-        <div class="port-thumb" style="background:linear-gradient(135deg,#2e7d32,#66bb6a);">🚐</div>
+        <div class="port-thumb" style="background:linear-gradient(135deg,#2e7d32,#66bb6a);">
+          <span class="port-live-dot">LIVE</span>
+          <svg class="port-art port-art--travel" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Distant mountains -->
+            <polygon points="0,110 60,70 110,95 170,55 230,95 290,70 320,100 320,180 0,180" fill="#1b4332" opacity="0.5"/>
+            <polygon points="0,130 70,100 140,120 210,90 280,120 320,110 320,180 0,180" fill="#14532d" opacity="0.6"/>
+            <!-- Sun -->
+            <circle cx="250" cy="45" r="16" fill="#fde68a" opacity="0.9"/>
+            <circle cx="250" cy="45" r="22" fill="#fde68a" opacity="0.3"/>
+            <!-- Motion lines -->
+            <line class="motion m1" x1="30" y1="115" x2="60" y2="115"/>
+            <line class="motion m2" x1="20" y1="128" x2="55" y2="128"/>
+            <line class="motion m3" x1="36" y1="142" x2="62" y2="142"/>
+            <!-- Van/car -->
+            <g class="van">
+              <path d="M90 140 L105 110 Q110 100 125 100 L210 100 Q225 100 230 110 L245 140 L245 158 Q245 162 241 162 L239 162 Q239 170 226 170 Q213 170 213 162 L122 162 Q122 170 109 170 Q96 170 96 162 L94 162 Q90 162 90 158 Z" fill="#f59e0b"/>
+              <path d="M110 138 L118 108 L166 108 L166 138 Z" fill="#fff" opacity="0.85"/>
+              <path d="M172 138 L172 108 L212 108 Q220 108 223 112 L232 138 Z" fill="#fff" opacity="0.85"/>
+              <line x1="90" y1="150" x2="245" y2="150" stroke="#1e1b4b" stroke-width="1.5"/>
+              <!-- Wheels -->
+              <g class="wheel" style="transform-origin:109px 162px">
+                <circle cx="109" cy="162" r="10" fill="#1e1b4b"/>
+                <circle cx="109" cy="162" r="5" fill="#f59e0b"/>
+                <line x1="104" y1="162" x2="114" y2="162" stroke="#fff" stroke-width="1"/>
+                <line x1="109" y1="157" x2="109" y2="167" stroke="#fff" stroke-width="1"/>
+              </g>
+              <g class="wheel" style="transform-origin:226px 162px">
+                <circle cx="226" cy="162" r="10" fill="#1e1b4b"/>
+                <circle cx="226" cy="162" r="5" fill="#f59e0b"/>
+                <line x1="221" y1="162" x2="231" y2="162" stroke="#fff" stroke-width="1"/>
+                <line x1="226" y1="157" x2="226" y2="167" stroke="#fff" stroke-width="1"/>
+              </g>
+            </g>
+            <!-- Road dashes -->
+            <line class="road" x1="0" y1="175" x2="320" y2="175"/>
+          </svg>
+        </div>
         <div class="port-body">
           <span class="port-pill" style="background:#e8f5e9;color:#2e7d32;">Transport Booking</span>
           <h3>Anvisha Travels</h3>
@@ -602,7 +1145,43 @@
       </div>
 
       <div class="port-card fi">
-        <div class="port-thumb" style="background:linear-gradient(135deg,#be185d,#ec4899);">💄</div>
+        <div class="port-thumb" style="background:linear-gradient(135deg,#be185d,#ec4899);">
+          <span class="port-live-dot">LIVE</span>
+          <svg class="port-art port-art--beauty" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Mirror glow backdrop -->
+            <ellipse cx="160" cy="95" rx="70" ry="55" fill="#fff" opacity="0.1"/>
+            <!-- Lipstick -->
+            <g class="lipstick">
+              <!-- Base -->
+              <rect x="128" y="105" width="24" height="60" rx="3" fill="#4a0f1a"/>
+              <rect x="128" y="105" width="24" height="60" rx="3" fill="none" stroke="#fff" stroke-width="0.5" opacity="0.3"/>
+              <!-- Mid band -->
+              <rect x="126" y="95" width="28" height="12" fill="#fcd34d"/>
+              <!-- Bullet -->
+              <path d="M130 95 L132 60 Q140 48 148 60 L150 95 Z" fill="#dc2626"/>
+              <path d="M130 95 L132 60 Q140 48 148 60 L150 95 Z" fill="none" stroke="#fff" stroke-width="0.4" opacity="0.5"/>
+              <ellipse cx="140" cy="62" rx="7" ry="2" fill="#fca5a5" opacity="0.7"/>
+            </g>
+            <!-- Brush -->
+            <g class="brush">
+              <!-- Handle -->
+              <rect x="186" y="95" width="10" height="70" rx="3" fill="#1e1b4b"/>
+              <rect x="186" y="95" width="10" height="70" rx="3" fill="none" stroke="#fcd34d" stroke-width="0.5" opacity="0.6"/>
+              <!-- Ferrule -->
+              <rect x="184" y="78" width="14" height="18" rx="1" fill="#fcd34d"/>
+              <!-- Bristles -->
+              <path d="M184 78 Q180 65 185 55 Q190 50 191 48 Q195 45 197 50 Q202 55 200 65 Q198 73 198 78 Z" fill="#fef3c7"/>
+              <path d="M184 78 Q180 65 185 55 Q190 50 191 48 Q195 45 197 50 Q202 55 200 65 Q198 73 198 78 Z" fill="none" stroke="#fff" stroke-width="0.4" opacity="0.6"/>
+            </g>
+            <!-- Sparkles -->
+            <g fill="#fff" class="port-spark">
+              <polygon points="60,50 62,56 68,58 62,60 60,66 58,60 52,58 58,56"/>
+              <polygon points="245,55 247,61 253,63 247,65 245,71 243,65 237,63 243,61"/>
+              <polygon points="75,135 77,140 81,142 77,144 75,149 73,144 69,142 73,140"/>
+              <polygon points="250,130 252,135 256,137 252,139 250,144 248,139 244,137 248,135"/>
+            </g>
+          </svg>
+        </div>
         <div class="port-body">
           <span class="port-pill" style="background:#fce7f3;color:#be185d;">Makeup Booking</span>
           <h3>Chitranshi Makeover</h3>
@@ -612,7 +1191,54 @@
       </div>
 
       <div class="port-card fi">
-        <div class="port-thumb" style="background:linear-gradient(135deg,#4f46e5,#a855f7);">✨</div>
+        <div class="port-thumb" style="background:linear-gradient(135deg,#4f46e5,#a855f7);">
+          <span class="port-live-dot">LIVE</span>
+          <svg class="port-art port-art--ai" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Floating gallery thumbnails -->
+            <g>
+              <g class="thumb t1">
+                <rect x="55" y="40" width="60" height="42" rx="6" fill="#fff" opacity="0.95"/>
+                <rect x="55" y="40" width="60" height="42" rx="6" fill="none" stroke="#fcd34d" stroke-width="1"/>
+                <circle cx="70" cy="52" r="4" fill="#fcd34d"/>
+                <path d="M55 74 L75 60 L95 70 L115 55 L115 82 L55 82 Z" fill="#a78bfa" opacity="0.8"/>
+              </g>
+              <g class="thumb t2">
+                <rect x="125" y="30" width="60" height="42" rx="6" fill="#fff" opacity="0.95"/>
+                <rect x="125" y="30" width="60" height="42" rx="6" fill="none" stroke="#f472b6" stroke-width="1"/>
+                <path d="M125 64 L145 50 L165 60 L185 46 L185 72 L125 72 Z" fill="#f472b6" opacity="0.8"/>
+                <circle cx="142" cy="44" r="3.5" fill="#fcd34d"/>
+              </g>
+              <g class="thumb t3">
+                <rect x="55" y="98" width="60" height="42" rx="6" fill="#fff" opacity="0.95"/>
+                <rect x="55" y="98" width="60" height="42" rx="6" fill="none" stroke="#5eead4" stroke-width="1"/>
+                <path d="M55 132 L70 116 L85 124 L100 110 L115 120 L115 140 L55 140 Z" fill="#5eead4" opacity="0.8"/>
+                <circle cx="100" cy="108" r="3" fill="#fcd34d"/>
+              </g>
+              <g class="thumb t4">
+                <rect x="125" y="90" width="60" height="42" rx="6" fill="#fff" opacity="0.95"/>
+                <rect x="125" y="90" width="60" height="42" rx="6" fill="none" stroke="#fb923c" stroke-width="1"/>
+                <path d="M125 124 L140 108 L155 118 L175 102 L185 112 L185 132 L125 132 Z" fill="#fb923c" opacity="0.8"/>
+              </g>
+            </g>
+            <!-- Magic wand -->
+            <g class="wand">
+              <rect x="220" y="90" width="4" height="60" fill="#1e1b4b" transform="rotate(25 222 120)" rx="2"/>
+              <rect x="220" y="90" width="4" height="60" fill="none" stroke="#fcd34d" stroke-width="0.4" opacity="0.6" transform="rotate(25 222 120)"/>
+              <!-- Star on top -->
+              <polygon points="245,80 250,92 262,94 253,102 256,114 245,107 234,114 237,102 228,94 240,92"
+                       fill="#fcd34d"/>
+              <polygon points="245,80 250,92 262,94 253,102 256,114 245,107 234,114 237,102 228,94 240,92"
+                       fill="none" stroke="#fff" stroke-width="0.6"/>
+            </g>
+            <!-- Trailing sparkles from wand -->
+            <g fill="#fff" class="port-spark">
+              <polygon points="275,55 277,61 283,63 277,65 275,71 273,65 267,63 273,61"/>
+              <polygon points="290,100 292,105 296,107 292,109 290,114 288,109 284,107 288,105"/>
+              <circle cx="280" cy="140" r="2.5" fill="#fcd34d"/>
+              <circle cx="300" cy="80" r="2"/>
+            </g>
+          </svg>
+        </div>
         <div class="port-body">
           <span class="port-pill" style="background:#ede9fe;color:#4f46e5;">AI Prompts</span>
           <h3>AI Image Prompt Gallery</h3>
@@ -690,7 +1316,7 @@
 <!-- ===== CTA BANNER ===== -->
 <section id="contact">
   <div class="container">
-    <div class="cta-banner">
+    <div class="cta-banner fi fi-zoom">
       <div class="badge-lbl">Ready to Start?</div>
       <h2>Get Your Business Online <span>Today</span></h2>
       <p>Tell us about your business on WhatsApp and we'll have your page ready in 24 hours.</p>
@@ -711,12 +1337,12 @@
     <a href="#contact">Contact</a>
   </div>
   <p>📞 <a href="tel:+917749984274">+91 77499 84274</a> &nbsp;|&nbsp; <a href="https://wa.me/917749984274" target="_blank" rel="noopener">WhatsApp</a></p>
-  <p style="margin-top:6px;">&copy; 2026 AK Creation. All rights reserved. &nbsp;|&nbsp; Made in Odisha ❤️</p>
+  <p style="margin-top:6px;">&copy; <span id="footer-year"></span> AK Creation. All rights reserved. &nbsp;|&nbsp; Made in Odisha ❤️</p>
 </footer>
 
 <!-- Floating WhatsApp -->
 <a class="wa-float" href="https://wa.me/917749984274?text=Hi!%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="WhatsApp">
-  <i class="fab fa-whatsapp"></i>
+  <i class="fab fa-whatsapp" style="position:relative;z-index:1;"></i>
 </a>
 
 <script>
@@ -727,11 +1353,15 @@
     restaurant:"Hi! I need a restaurant menu / food ordering page. Can you help?",
     portfolio: "Hi! I need a portfolio or profile page. Can you build one for me?"
   };
-
   function wa(type) {
     const msg = MSGS[type] || MSGS.general;
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+    window.location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
   }
+
+  /* Footer year */
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Hamburger */
   const hamburger = document.getElementById("hamburger");
@@ -742,16 +1372,98 @@
   });
   function closeNav() { drawer.classList.remove("open"); hamburger.querySelector("i").className = "fas fa-bars"; }
 
+  /* Scroll progress + navbar shrink */
+  const navbar = document.getElementById("navbar");
+  const progress = document.getElementById("scrollProgress");
+  let ticking = false;
+  function onScroll() {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (scrolled / max * 100) : 0) + "%";
+    navbar.classList.toggle("scrolled", scrolled > 60);
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive:true });
+  onScroll();
+
+  /* Rotating headline typewriter */
+  (function typewriter(){
+    const el = document.getElementById("rotator");
+    if (!el || reducedMotion) return;
+    const words = ["Beautiful Website", "Smart Menu", "Booking Page", "Wedding Invite", "Digital Presence"];
+    let wi = 0, ci = 0, deleting = false;
+    function tick() {
+      const word = words[wi];
+      if (!deleting) {
+        ci++;
+        el.textContent = word.slice(0, ci);
+        if (ci === word.length) { deleting = true; return setTimeout(tick, 1600); }
+      } else {
+        ci--;
+        el.textContent = word.slice(0, ci);
+        if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; return setTimeout(tick, 220); }
+      }
+      setTimeout(tick, deleting ? 40 : 75);
+    }
+    tick();
+  })();
+
+  /* 3D tilt on hover */
+  (function tilt(){
+    if (reducedMotion || !window.matchMedia('(hover: hover)').matches) return;
+    document.querySelectorAll('.tilt').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const rx = ((y / r.height) - 0.5) * -6;
+        const ry = ((x / r.width) - 0.5) * 6;
+        card.style.transform = `translateY(-10px) perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  })();
+
   /* Scroll-in animations */
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add("on"), i * 90);
+        setTimeout(() => entry.target.classList.add("on"), i * 70);
         io.unobserve(entry.target);
       }
     });
   }, { threshold: 0.08 });
   document.querySelectorAll(".fi").forEach(el => io.observe(el));
+
+  /* Stat counter animation */
+  (function counters(){
+    const nums = document.querySelectorAll('.stat-num[data-count]');
+    if (!nums.length) return;
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        const dur = reducedMotion ? 0 : 1200;
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - start) / Math.max(1, dur));
+          const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          el.textContent = v + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        co.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    nums.forEach(n => co.observe(n));
+  })();
 </script>
 </body>
 </html>

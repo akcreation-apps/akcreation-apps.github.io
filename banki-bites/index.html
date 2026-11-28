@@ -1689,6 +1689,367 @@
       .steps-track, .steps-progress, .steps-rider { display: none; }
     }
 
+    /* ═══════════════════════════════════════════════════════════
+       ORDER-FLOW DEMO — animated WhatsApp phone mockup
+       ═══════════════════════════════════════════════════════════ */
+    .bb-flow {
+      padding:56px 16px 48px; position:relative;
+    }
+    .bb-flow-head { text-align:center; max-width:640px; margin:0 auto 32px; }
+    .bb-flow-eyebrow {
+      display:inline-flex; align-items:center; gap:7px;
+      font-size:0.68rem; font-weight:800; letter-spacing:0.14em;
+      text-transform:uppercase; color:#FF6B35;
+      background:rgba(255,107,53,0.1); border:1px solid rgba(255,107,53,0.25);
+      padding:5px 12px; border-radius:20px; margin:0 0 12px;
+    }
+    .bb-flow-eyebrow::before {
+      content:''; width:6px; height:6px; border-radius:50%; background:#22c55e;
+      box-shadow:0 0 0 0 rgba(34,197,94,0.7); animation:bbLivePulse 2s infinite;
+    }
+    @keyframes bbLivePulse {
+      0%   { box-shadow:0 0 0 0 rgba(34,197,94,0.7); }
+      70%  { box-shadow:0 0 0 9px rgba(34,197,94,0); }
+      100% { box-shadow:0 0 0 0 rgba(34,197,94,0); }
+    }
+    .bb-flow-title {
+      font-size:clamp(1.5rem, 4vw, 2rem); font-weight:800; letter-spacing:-0.02em;
+      margin:0 0 10px;
+    }
+    .bb-flow-title em { color:#FF6B35; font-style:normal; }
+    .bb-flow-sub {
+      font-size:0.95rem; color:var(--muted,#64748b); line-height:1.65; margin:0;
+    }
+    .bb-flow-grid {
+      display:grid; grid-template-columns:1fr; gap:28px;
+      max-width:1080px; margin:0 auto; align-items:center;
+    }
+    @media (min-width: 900px) {
+      .bb-flow-grid { grid-template-columns:1fr auto; gap:48px; }
+    }
+    .bb-flow-steps {
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .bb-flow-step {
+      display:flex; align-items:flex-start; gap:12px;
+      padding:14px 16px; border-radius:14px;
+      background:var(--surface, rgba(255,255,255,0.72));
+      border:1.5px solid var(--border, rgba(255,107,53,0.14));
+      transition:transform 0.3s cubic-bezier(.22,1,.36,1), border-color 0.3s, box-shadow 0.3s;
+    }
+    .bb-flow-step .bb-step-num {
+      flex-shrink:0; width:30px; height:30px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(135deg, #FF6B35, #F97316);
+      color:#fff; font-weight:800; font-size:0.85rem;
+      box-shadow:0 4px 10px rgba(255,107,53,0.3);
+    }
+    .bb-flow-step .bb-step-body { min-width:0; }
+    .bb-flow-step h4 {
+      font-size:0.95rem; font-weight:700; margin:1px 0 4px;
+      color:var(--text,#1e1b4b); letter-spacing:-0.005em;
+    }
+    .bb-flow-step p {
+      font-size:0.82rem; color:var(--muted,#64748b); line-height:1.55; margin:0;
+    }
+    .bb-flow-step.active {
+      transform:translateX(6px) scale(1.01);
+      border-color:#FF6B35;
+      box-shadow:0 10px 24px rgba(255,107,53,0.14);
+    }
+
+    /* ── Phone frame ─────────────────────────────────────────── */
+    .bb-phone-col {
+      display:flex; justify-content:center; align-items:center;
+      perspective:1200px; position:relative;
+    }
+    .bb-phone-wrap { position:relative; }
+    .bb-phone-wrap::before {
+      content:''; position:absolute; top:50%; left:50%;
+      width:360px; height:420px; transform:translate(-50%,-50%);
+      background:radial-gradient(ellipse, rgba(255,107,53,0.25) 0%, transparent 60%);
+      filter:blur(50px); z-index:-1; pointer-events:none;
+      animation:bbPhoneGlow 5s ease-in-out infinite;
+    }
+    @keyframes bbPhoneGlow {
+      0%,100% { opacity:0.55; transform:translate(-50%,-50%) scale(1); }
+      50%     { opacity:0.9; transform:translate(-50%,-50%) scale(1.08); }
+    }
+    .bb-phone {
+      position:relative; width:290px; height:600px;
+      background:linear-gradient(145deg, #1a1a1c 0%, #0a0a0c 100%);
+      border-radius:44px; padding:11px;
+      box-shadow:
+        0 30px 70px rgba(0,0,0,0.45),
+        0 10px 30px rgba(255,107,53,0.18),
+        inset 0 0 0 2px rgba(255,255,255,0.08);
+      transform:rotateY(var(--bb-ry,-6deg)) rotateX(var(--bb-rx,4deg));
+      transition:transform 0.5s cubic-bezier(.22,1,.36,1);
+      animation:bbPhoneFloat 6s ease-in-out infinite;
+    }
+    .bb-phone:hover { --bb-ry:0deg; --bb-rx:0deg; transform:rotateY(0) rotateX(0) scale(1.03); animation-play-state:paused; }
+    @keyframes bbPhoneFloat {
+      0%,100% { transform:rotateY(var(--bb-ry,-6deg)) rotateX(var(--bb-rx,4deg)) translateY(0); }
+      50%     { transform:rotateY(var(--bb-ry,-6deg)) rotateX(var(--bb-rx,4deg)) translateY(-10px); }
+    }
+    .bb-phone::before {
+      content:''; position:absolute; top:11px; left:50%; transform:translateX(-50%);
+      width:106px; height:26px; background:#000;
+      border-radius:0 0 18px 18px; z-index:5;
+    }
+    .bb-phone::after {
+      content:''; position:absolute; top:18px; left:50%; transform:translateX(16px);
+      width:8px; height:8px; border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, #1a4a4a 0%, #0a1515 70%);
+      z-index:6; box-shadow:inset 0 0 2px rgba(255,255,255,0.3);
+      animation:bbLensGlint 5s ease-in-out infinite;
+    }
+    @keyframes bbLensGlint {
+      0%,85%,100% { box-shadow:inset 0 0 2px rgba(255,255,255,0.3); }
+      90%         { box-shadow:inset 0 0 2px rgba(255,255,255,0.3), 0 0 8px rgba(100,200,255,0.5); }
+    }
+
+    .bb-screen {
+      width:100%; height:100%; background:#0b141a;
+      border-radius:33px; overflow:hidden;
+      display:flex; flex-direction:column; position:relative;
+    }
+    .bb-screen::before {
+      content:''; position:absolute; inset:0; opacity:0.07; pointer-events:none;
+      background-image:
+        radial-gradient(circle at 20% 30%, #25d366 0, transparent 2px),
+        radial-gradient(circle at 70% 50%, #25d366 0, transparent 1.5px),
+        radial-gradient(circle at 40% 80%, #25d366 0, transparent 2px),
+        radial-gradient(circle at 85% 20%, #25d366 0, transparent 1px);
+      background-size:60px 60px;
+    }
+    /* Screen shine sweep */
+    .bb-screen::after {
+      content:''; position:absolute; top:-60%; left:-60%;
+      width:60%; height:220%; z-index:6; pointer-events:none;
+      background:linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.1) 48%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.1) 52%, transparent 60%);
+      transform:rotate(18deg);
+      animation:bbScreenShine 7s ease-in-out infinite;
+    }
+    @keyframes bbScreenShine {
+      0%,60% { left:-60%; opacity:0; }
+      70%    { opacity:1; }
+      100%   { left:120%; opacity:0; }
+    }
+
+    .bb-status {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:13px 22px 3px; color:#fff;
+      font-family:-apple-system,'SF Pro Display',sans-serif;
+      font-size:0.75rem; font-weight:600; position:relative; z-index:3;
+    }
+    .bb-status-right { display:flex; align-items:center; gap:6px; }
+    .bb-status svg { width:13px; height:13px; fill:#fff; }
+    .bb-status .batt {
+      display:inline-block; width:22px; height:11px; border:1.2px solid #fff;
+      border-radius:3px; position:relative; padding:1px;
+    }
+    .bb-status .batt::after {
+      content:''; position:absolute; right:-3px; top:3px; width:2px; height:4px;
+      background:#fff; border-radius:0 1px 1px 0;
+    }
+    .bb-status .batt-fill {
+      display:block; width:85%; height:100%; background:#fff; border-radius:1px;
+    }
+
+    .bb-chat-head {
+      display:flex; align-items:center; gap:10px; padding:9px 13px;
+      background:#1f2c33; position:relative; z-index:2;
+      box-shadow:0 1px 0 rgba(0,0,0,0.3);
+    }
+    .bb-chat-back { color:#a4b2bc; font-size:1.05rem; }
+    .bb-chat-av {
+      width:36px; height:36px; border-radius:50%;
+      background:linear-gradient(135deg, #FF6B35, #F97316);
+      display:flex; align-items:center; justify-content:center;
+      color:#fff; font-weight:800; font-size:0.9rem; position:relative;
+      box-shadow:0 2px 6px rgba(0,0,0,0.3);
+    }
+    .bb-chat-av::after {
+      content:''; position:absolute; bottom:-1px; right:-1px;
+      width:10px; height:10px; border-radius:50%; background:#22c55e;
+      border:2px solid #1f2c33;
+      animation:bbAvatarPulse 2.2s ease-out infinite;
+    }
+    @keyframes bbAvatarPulse {
+      0%   { box-shadow:0 0 0 0 rgba(34,197,94,0.7); }
+      70%  { box-shadow:0 0 0 7px rgba(34,197,94,0); }
+      100% { box-shadow:0 0 0 0 rgba(34,197,94,0); }
+    }
+    .bb-chat-info { flex:1; min-width:0; }
+    .bb-chat-name { color:#e9edef; font-size:0.86rem; font-weight:600; }
+    .bb-chat-sub  { color:#8696a0; font-size:0.65rem; margin-top:1px; min-height:0.8em; }
+    .bb-chat-actions { display:flex; gap:12px; color:#a4b2bc; font-size:0.9rem; }
+
+    .bb-chat-body {
+      flex:1; overflow:hidden; padding:12px 10px;
+      position:relative; z-index:1;
+      display:flex; flex-direction:column; gap:6px;
+    }
+
+    .bb-msg {
+      max-width:80%; padding:7px 10px 19px;
+      font-size:0.74rem; line-height:1.4; color:#e9edef;
+      border-radius:8px; position:relative;
+      opacity:0; transform:translateY(16px) scale(0.85);
+      word-wrap:break-word; box-shadow:0 1px 1px rgba(0,0,0,0.15);
+    }
+    .bb-msg.in  {
+      background:#202c33; align-self:flex-start; border-top-left-radius:2px;
+    }
+    .bb-msg.out {
+      background:#005c4b; align-self:flex-end; border-top-right-radius:2px;
+    }
+    .bb-msg.out::before, .bb-msg.in::before {
+      content:''; position:absolute; top:0; width:8px; height:13px;
+    }
+    .bb-msg.in::before  { left:-6px;  background:#202c33; clip-path:polygon(100% 0, 0 0, 100% 100%); }
+    .bb-msg.out::before { right:-6px; background:#005c4b; clip-path:polygon(0 0, 100% 0, 0 100%); }
+    .bb-msg.out.show { animation:bbMsgOut 0.5s cubic-bezier(.34,1.56,.64,1); animation-fill-mode:forwards; }
+    .bb-msg.in.show  { animation:bbMsgIn 0.5s cubic-bezier(.34,1.56,.64,1); animation-fill-mode:forwards; }
+    @keyframes bbMsgOut {
+      0%   { opacity:0; transform:translate(20px,8px) scale(0.85); }
+      60%  { transform:translate(-3px,0) scale(1.02); }
+      100% { opacity:1; transform:translate(0,0) scale(1); }
+    }
+    @keyframes bbMsgIn {
+      0%   { opacity:0; transform:translate(-20px,8px) scale(0.85); }
+      60%  { transform:translate(3px,0) scale(1.02); }
+      100% { opacity:1; transform:translate(0,0) scale(1); }
+    }
+    .bb-msg b { color:#e9edef; font-weight:600; }
+    .bb-msg .meta {
+      position:absolute; right:8px; bottom:4px;
+      font-size:0.56rem; color:rgba(255,255,255,0.55);
+      display:flex; align-items:center; gap:3px;
+    }
+    .bb-msg.in .meta { color:#8696a0; }
+    .bb-msg .ticks { color:#53bdeb; font-size:0.72rem; letter-spacing:-1px; }
+
+    /* Media cards (QR code + screenshot) */
+    .bb-media {
+      display:block; margin:4px 0 6px;
+      border-radius:6px; overflow:hidden; background:#0b141a;
+      padding:8px; text-align:center;
+    }
+    .bb-media.qr {
+      background:#fff; color:#1B1410; width:140px; height:140px;
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Courier New', monospace; font-size:0.56rem; line-height:1.2;
+      position:relative;
+    }
+    .bb-media.qr svg { width:100%; height:100%; }
+    .bb-media.qr::after {
+      content:''; position:absolute; inset:14px; border:2px solid transparent;
+      border-image:linear-gradient(135deg, #FF6B35, #F97316) 1;
+    }
+    .bb-media.pay-ss {
+      background:linear-gradient(145deg, #e8f5e9, #c8e6c9);
+      width:140px; height:180px; color:#1b5e20; padding:10px;
+      font-size:0.65rem; font-weight:600;
+      display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px;
+      position:relative;
+    }
+    .bb-media.pay-ss .bank-logo {
+      width:34px; height:34px; border-radius:50%;
+      background:#fff; display:flex; align-items:center; justify-content:center;
+      font-size:1rem; color:#1b5e20;
+    }
+    .bb-media.pay-ss .amt {
+      font-family:'Space Grotesk', sans-serif; font-size:1.3rem; font-weight:800;
+      color:#1b5e20;
+    }
+    .bb-media.pay-ss .lbl { opacity:0.7; font-weight:500; font-size:0.56rem; text-transform:uppercase; letter-spacing:1px; }
+    .bb-media.pay-ss .check {
+      width:26px; height:26px; border-radius:50%; background:#22c55e; color:#fff;
+      display:flex; align-items:center; justify-content:center; font-size:0.85rem;
+    }
+
+    .bb-typing {
+      align-self:flex-start; background:#202c33; padding:9px 11px;
+      border-radius:8px; border-top-left-radius:2px;
+      display:none; align-items:center; gap:4px;
+      box-shadow:0 1px 1px rgba(0,0,0,0.15);
+    }
+    .bb-typing.show { display:inline-flex; }
+    .bb-typing span {
+      width:6px; height:6px; border-radius:50%; background:#8696a0;
+      animation:bbTypeDot 1.2s ease-in-out infinite;
+    }
+    .bb-typing span:nth-child(2) { animation-delay:0.15s; }
+    .bb-typing span:nth-child(3) { animation-delay:0.3s; }
+    @keyframes bbTypeDot {
+      0%,60%,100% { transform:translateY(0); opacity:0.5; }
+      30%         { transform:translateY(-4px); opacity:1; }
+    }
+
+    .bb-input-bar {
+      padding:7px 9px; display:flex; align-items:center; gap:8px;
+      background:#1f2c33; border-top:1px solid rgba(255,255,255,0.04);
+      position:relative; z-index:2;
+    }
+    .bb-input {
+      flex:1; background:#2a3942; color:#8696a0;
+      border-radius:22px; padding:7px 13px; font-size:0.68rem;
+      display:flex; align-items:center; gap:6px;
+    }
+    .bb-input-send {
+      width:32px; height:32px; border-radius:50%; background:#00a884;
+      color:#fff; display:flex; align-items:center; justify-content:center;
+      font-size:0.8rem; flex-shrink:0;
+      box-shadow:0 2px 6px rgba(0,168,132,0.4);
+      animation:bbSendBreathe 2.6s ease-in-out infinite;
+    }
+    @keyframes bbSendBreathe {
+      0%,100% { transform:scale(1); }
+      50%     { transform:scale(1.06); }
+    }
+
+    .bb-home-ind {
+      position:absolute; bottom:6px; left:50%; transform:translateX(-50%);
+      width:118px; height:4px; background:rgba(255,255,255,0.35);
+      border-radius:2px; z-index:4;
+    }
+
+    /* Mobile: hide step callouts, phone only; tighten + flatten tilt */
+    @media (max-width: 899px) {
+      .bb-flow-steps { display:none; }
+      .bb-flow-grid  { grid-template-columns:1fr; }
+      .bb-phone { width:260px; height:540px; transform:none; animation:none; }
+      .bb-phone-wrap::before { width:300px; height:360px; }
+    }
+    @media (max-width: 420px) {
+      .bb-phone { width:230px; height:480px; padding:8px; border-radius:36px; }
+      .bb-phone::before { width:88px; height:22px; }
+      .bb-phone-wrap::before { width:250px; height:320px; }
+      .bb-chat-head { padding:7px 10px; }
+      .bb-chat-av { width:30px; height:30px; font-size:0.8rem; }
+      .bb-chat-name { font-size:0.78rem; }
+      .bb-msg { font-size:0.66rem; padding:6px 8px 17px; }
+      .bb-input { font-size:0.6rem; padding:6px 10px; }
+      .bb-input-send { width:28px; height:28px; font-size:0.7rem; }
+      .bb-media.qr { width:118px; height:118px; }
+      .bb-media.pay-ss { width:118px; height:152px; }
+    }
+
+    /* Dark mode for the step cards */
+    @media (prefers-color-scheme: dark) {
+      .bb-flow-step { background:rgba(26,22,36,0.55); border-color:rgba(255,107,53,0.2); }
+      .bb-flow-step h4 { color:#F5F3FA; }
+      .bb-flow-step p  { color:#A8A2B5; }
+      .bb-flow-eyebrow { background:rgba(255,107,53,0.16); border-color:rgba(255,107,53,0.35); color:#FFA572; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bb-phone, .bb-phone-wrap::before, .bb-screen::after, .bb-phone::after,
+      .bb-chat-av::after, .bb-input-send, .bb-flow-eyebrow::before { animation:none !important; }
+      .bb-msg { opacity:1; transform:none; animation:none !important; }
+    }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
   <script>
@@ -2006,6 +2367,98 @@
   <!-- What's on your mind? — category tiles grid (Swiggy/Zomato pattern).
        Every tile funnels to dashboard.html; a ?cat= hint is passed so the
        dashboard can optionally pre-filter if it supports it. -->
+  <!-- ═══ ORDER-FLOW DEMO — Animated WhatsApp phone mockup ═══ -->
+  <section class="bb-flow" aria-label="How a BankiBites order unfolds" data-aos="fade-up">
+    <div class="bb-flow-head">
+      <p class="bb-flow-eyebrow">Watch an order unfold</p>
+      <h2 class="bb-flow-title">From hungry to doorstep in <em>5 messages</em></h2>
+      <p class="bb-flow-sub">No app, no sign-up — see how real customers order via WhatsApp on BankiBites.</p>
+    </div>
+
+    <div class="bb-flow-grid">
+      <!-- Step callouts -->
+      <div class="bb-flow-steps" id="bbFlowSteps">
+        <div class="bb-flow-step" data-step="1">
+          <div class="bb-step-num">1</div>
+          <div class="bb-step-body">
+            <h4>You pick what you want</h4>
+            <p>Browse Banki restaurants, add items to cart, and tap Place Order. We get the message automatically.</p>
+          </div>
+        </div>
+        <div class="bb-flow-step" data-step="2">
+          <div class="bb-step-num">2</div>
+          <div class="bb-step-body">
+            <h4>We verify your address</h4>
+            <p>Quick check — is your location inside our 10 km Banki delivery zone? We confirm on the same chat.</p>
+          </div>
+        </div>
+        <div class="bb-flow-step" data-step="3">
+          <div class="bb-step-num">3</div>
+          <div class="bb-step-body">
+            <h4>We send a QR to pay</h4>
+            <p>Scan with any UPI app — PhonePe, Google Pay, Paytm — and pay the exact amount. No surprise charges.</p>
+          </div>
+        </div>
+        <div class="bb-flow-step" data-step="4">
+          <div class="bb-step-num">4</div>
+          <div class="bb-step-body">
+            <h4>You share the screenshot</h4>
+            <p>Send us the payment confirmation screenshot — takes a second. We verify instantly.</p>
+          </div>
+        </div>
+        <div class="bb-flow-step" data-step="5">
+          <div class="bb-step-num">5</div>
+          <div class="bb-step-body">
+            <h4>ETA reaches you</h4>
+            <p>Your order is locked in with the restaurant. You get a live ETA — food is on the way to your door.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated phone mockup -->
+      <div class="bb-phone-col" aria-hidden="true">
+        <div class="bb-phone-wrap">
+          <div class="bb-phone">
+            <div class="bb-screen">
+              <!-- iOS Status Bar -->
+              <div class="bb-status">
+                <span>9:41</span>
+                <div class="bb-status-right">
+                  <svg viewBox="0 0 24 24"><path d="M2 20h3v-3H2v3zm5 0h3v-7H7v7zm5 0h3v-11h-3v11zm5 0h3V5h-3v15z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 3C7.3 3 3.1 5 .1 8.2l2.1 2.1C4.7 7.6 8.2 6 12 6s7.3 1.6 9.8 4.3l2.1-2.1C20.9 5 16.7 3 12 3zm0 6c-2.8 0-5.3 1-7.3 2.9l2.1 2.1C8.2 12.7 10 12 12 12s3.8.7 5.2 2l2.1-2.1C17.3 10 14.8 9 12 9zm0 6c-1 0-1.9.3-2.6 1l2.6 2.6 2.6-2.6c-.7-.7-1.6-1-2.6-1z"/></svg>
+                  <span class="batt"><span class="batt-fill"></span></span>
+                </div>
+              </div>
+              <!-- Chat Header -->
+              <div class="bb-chat-head">
+                <span class="bb-chat-back">‹</span>
+                <div class="bb-chat-av">B</div>
+                <div class="bb-chat-info">
+                  <div class="bb-chat-name">BankiBites</div>
+                  <div class="bb-chat-sub" id="bbChatStatus">online</div>
+                </div>
+                <div class="bb-chat-actions">
+                  <i class="fas fa-video"></i>
+                  <i class="fas fa-phone"></i>
+                  <i class="fas fa-ellipsis-vertical"></i>
+                </div>
+              </div>
+              <!-- Chat body -->
+              <div class="bb-chat-body" id="bbChatBody"></div>
+              <!-- Input -->
+              <div class="bb-input-bar">
+                <i class="far fa-face-smile" style="color:#8696a0;"></i>
+                <div class="bb-input"><i class="fas fa-paperclip" style="color:#8696a0;"></i> Message</div>
+                <div class="bb-input-send"><i class="fas fa-microphone"></i></div>
+              </div>
+              <div class="bb-home-ind"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="cats" aria-label="Browse food categories in Banki" data-aos="fade-up">
     <div class="cats-head">
       <h2 class="cats-title">What's on your mind?</h2>
@@ -2828,6 +3281,142 @@
         boot();
       } else {
         window.addEventListener('load', boot, { once: true });
+      }
+    })();
+  </script>
+
+  <!-- Order-flow phone mockup animation -->
+  <script>
+    (function(){
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const body = document.getElementById('bbChatBody');
+      const status = document.getElementById('bbChatStatus');
+      const steps = document.querySelectorAll('.bb-flow-step');
+      if (!body) return;
+
+      const QR_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" fill="#fff"/>
+        <g fill="#0b141a">
+          <rect x="6"  y="6"  width="22" height="22"/>
+          <rect x="72" y="6"  width="22" height="22"/>
+          <rect x="6"  y="72" width="22" height="22"/>
+          <rect x="12" y="12" width="10" height="10" fill="#fff"/>
+          <rect x="78" y="12" width="10" height="10" fill="#fff"/>
+          <rect x="12" y="78" width="10" height="10" fill="#fff"/>
+          <rect x="34" y="8"  width="4" height="4"/><rect x="42" y="8" width="4" height="4"/>
+          <rect x="50" y="12" width="4" height="4"/><rect x="58" y="8" width="4" height="4"/>
+          <rect x="38" y="20" width="4" height="4"/><rect x="46" y="20" width="4" height="4"/>
+          <rect x="54" y="20" width="4" height="4"/>
+          <rect x="34" y="34" width="4" height="4"/><rect x="42" y="38" width="4" height="4"/>
+          <rect x="50" y="34" width="4" height="4"/><rect x="58" y="38" width="4" height="4"/>
+          <rect x="34" y="46" width="4" height="4"/><rect x="42" y="50" width="4" height="4"/>
+          <rect x="54" y="46" width="4" height="4"/><rect x="62" y="50" width="4" height="4"/>
+          <rect x="38" y="58" width="4" height="4"/><rect x="50" y="58" width="4" height="4"/>
+          <rect x="34" y="66" width="4" height="4"/><rect x="42" y="66" width="4" height="4"/>
+          <rect x="58" y="66" width="4" height="4"/>
+          <rect x="34" y="76" width="4" height="4"/><rect x="42" y="80" width="4" height="4"/>
+          <rect x="50" y="76" width="4" height="4"/><rect x="58" y="80" width="4" height="4"/>
+          <rect x="70" y="34" width="4" height="4"/><rect x="78" y="42" width="4" height="4"/>
+          <rect x="86" y="34" width="4" height="4"/><rect x="74" y="46" width="4" height="4"/>
+          <rect x="82" y="50" width="4" height="4"/><rect x="90" y="46" width="4" height="4"/>
+          <rect x="70" y="58" width="4" height="4"/><rect x="78" y="62" width="4" height="4"/>
+          <rect x="86" y="58" width="4" height="4"/><rect x="74" y="70" width="4" height="4"/>
+          <rect x="82" y="78" width="4" height="4"/><rect x="90" y="74" width="4" height="4"/>
+        </g>
+      </svg>`;
+
+      const PAY_SS = `
+        <div class="bank-logo">✓</div>
+        <div class="lbl">Payment Successful</div>
+        <div class="amt">₹ 317</div>
+        <div class="lbl" style="opacity:0.55;">To · BankiBites UPI</div>
+        <div class="check">✓</div>
+      `;
+
+      // Matches the real BankiBites order / ETA message format
+      const SCRIPT = [
+        { step:1, who:'out', typing:0, delay:2200, html:
+          '<b>Hello Pizza</b><br>' +
+          'Hello, I would like to place an order for the following items:<br><br>' +
+          'Ordered ID: 202611281744<br><br>' +
+          'Ordered Items:<br><br>' +
+          '<b>Burger:</b><br>' +
+          '&nbsp;&nbsp;- Veg Cheese Burger (2x) - ₹198/-<br><br>' +
+          '<b>Fries:</b><br>' +
+          '&nbsp;&nbsp;- French Fries (large) (1x) - ₹119/-<br><br>' +
+          'Total Price: ₹317/-<br><br>' +
+          'ଡେଲିଭରି ସ୍ଥାନ: Harirajpur<br><br>' +
+          'Payment ପ୍ରକାର: Prepaid<br><br>' +
+          'ଆନୁମାନିକ ସମୟ: ~45 min (06:29 PM)<br><br>' +
+          '<b><i>Note: ଯଦି ଆପଣଙ୍କ ଅର୍ଡର ୫ ମିନିଟ୍ ରେ WhatsApp ରେ ସିନ୍ ନ କରାଯାଏ, ଦୟାକରି ଆମକୁ କଲ୍ କରନ୍ତୁ ।</i></b>' },
+        { step:2, who:'in', typing:1400, delay:1000, html:
+          'ନମସ୍କାର Pratisruti 🙏<br>Thanks for your order!<br>✅ Address verified — Harirajpur is in our delivery zone.' },
+        { step:3, who:'in', typing:1600, delay:1200, html:
+          '💳 Please scan the QR to pay <b>₹317</b> via any UPI app:' +
+          '<span class="bb-media qr">' + QR_SVG + '</span>' +
+          '<span style="font-size:0.66rem; opacity:0.75;">PhonePe · GPay · Paytm · BHIM</span>' },
+        { step:4, who:'out', typing:0, delay:1000, html:
+          '💸 Paid! Here\'s the screenshot 📸' +
+          '<span class="bb-media pay-ss">' + PAY_SS + '</span>' },
+        { step:5, who:'in', typing:1400, delay:2400, html:
+          'ନମସ୍କାର Pratisruti !<br><br>' +
+          'ଆପଣଙ୍କ order ପ୍ରାୟ <b>06:34 pm</b> ସୁଦ୍ଧା ପହଞ୍ଚିଯିବ ।<br><br>' +
+          'କୌଣସି ପ୍ରଶ୍ନ ଥିଲେ ଏହି number ରେ reply କରନ୍ତୁ ।<br><br>' +
+          '<i>_Team BankiBites :)_</i>' },
+      ];
+
+      function addTicks()  { return '<span class="meta"><span class="ticks">✓✓</span></span>'; }
+      function addMetaIn() { return '<span class="meta"></span>'; }
+
+      function highlightStep(n) {
+        steps.forEach(s => s.classList.toggle('active', +s.dataset.step === n));
+      }
+
+      async function playMsg(msg) {
+        highlightStep(msg.step);
+        if (msg.who === 'in' && msg.typing && !reducedMotion) {
+          status.textContent = 'typing…';
+          const t = document.createElement('div');
+          t.className = 'bb-typing show';
+          t.innerHTML = '<span></span><span></span><span></span>';
+          body.appendChild(t);
+          await new Promise(r => setTimeout(r, msg.typing));
+          t.remove();
+          status.textContent = 'online';
+        }
+        const b = document.createElement('div');
+        b.className = 'bb-msg ' + msg.who;
+        b.innerHTML = msg.html + (msg.who === 'out' ? addTicks() : addMetaIn());
+        body.appendChild(b);
+        requestAnimationFrame(() => b.classList.add('show'));
+        // Auto-scroll if content overflows
+        requestAnimationFrame(() => { body.scrollTop = body.scrollHeight; });
+        await new Promise(r => setTimeout(r, msg.delay));
+      }
+
+      async function playSequence() {
+        body.innerHTML = ''; status.textContent = 'online';
+        steps.forEach(s => s.classList.remove('active'));
+        for (const msg of SCRIPT) await playMsg(msg);
+        if (!reducedMotion) {
+          await new Promise(r => setTimeout(r, 5500));
+          body.querySelectorAll('.bb-msg').forEach((el,i) => {
+            setTimeout(() => el.style.opacity = '0', i * 70);
+          });
+          await new Promise(r => setTimeout(r, 1400));
+          playSequence();
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        const po = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { playSequence(); po.unobserve(entry.target); }
+          });
+        }, { threshold: 0.25 });
+        po.observe(body);
+      } else {
+        playSequence();
       }
     })();
   </script>

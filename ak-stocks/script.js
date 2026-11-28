@@ -82,25 +82,84 @@ function renderCharts(stocks) {
     const roe = stocks.map(stock => stock["ROE"]);
     const debtEquity = stocks.map(stock => stock["Debt to Equity"]);
 
+    // Dark-theme chart defaults
+    if (window.Chart) {
+        Chart.defaults.color = '#c4b5fd';
+        Chart.defaults.borderColor = 'rgba(167,139,250,0.15)';
+        Chart.defaults.font.family = "'Poppins', sans-serif";
+    }
+
+    const gridColor = 'rgba(167,139,250,0.12)';
+    const tickColor = '#c4b5fd';
+
     new Chart(ctx2, {
         type: "scatter",
         data: {
             datasets: [{
                 label: "Dividend Yield vs ROE",
                 data: dividends.map((y, i) => ({ x: roe[i], y, label: labels[i] })),
-                backgroundColor: "lime"
+                backgroundColor: "rgba(34,197,94,0.75)",
+                borderColor: "#22c55e",
+                borderWidth: 1,
+                pointRadius: 5,
+                pointHoverRadius: 7
             }]
         },
-        options: { responsive: true, maintainAspectRatio: false,  plugins: { tooltip: { callbacks: { label: function(tooltipItem) { return labels[tooltipItem.dataIndex] + ': ROE ' + tooltipItem.raw.x + ', Yield ' + tooltipItem.raw.y; } } } } }
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: tickColor } },
+                tooltip: {
+                    backgroundColor: 'rgba(10,7,30,0.95)',
+                    borderColor: 'rgba(167,139,250,0.3)',
+                    borderWidth: 1,
+                    titleColor: '#fff',
+                    bodyColor: '#c4b5fd',
+                    callbacks: {
+                        label: function (tooltipItem) {
+                            return labels[tooltipItem.dataIndex] + ': ROE ' + tooltipItem.raw.x + ', Yield ' + tooltipItem.raw.y;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: { grid: { color: gridColor }, ticks: { color: tickColor } },
+                y: { grid: { color: gridColor }, ticks: { color: tickColor } }
+            }
+        }
     });
 
     new Chart(ctx5, {
         type: "bar",
-        data: { labels, datasets: [{ label: "Debt to Equity Ratio", data: debtEquity, backgroundColor: "pink" }] },
+        data: {
+            labels,
+            datasets: [{
+                label: "Debt to Equity Ratio",
+                data: debtEquity,
+                backgroundColor: "rgba(245,158,11,0.7)",
+                borderColor: "#f59e0b",
+                borderWidth: 1,
+                borderRadius: 4
+            }]
+        },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: { x: { ticks: { callback: (value) => truncateLabel(value) } } }
+            plugins: {
+                legend: { labels: { color: tickColor } },
+                tooltip: {
+                    backgroundColor: 'rgba(10,7,30,0.95)',
+                    borderColor: 'rgba(167,139,250,0.3)',
+                    borderWidth: 1,
+                    titleColor: '#fff',
+                    bodyColor: '#c4b5fd'
+                }
+            },
+            scales: {
+                x: { grid: { color: gridColor }, ticks: { color: tickColor, callback: (value) => truncateLabel(value) } },
+                y: { grid: { color: gridColor }, ticks: { color: tickColor } }
+            }
         }
     });
 }

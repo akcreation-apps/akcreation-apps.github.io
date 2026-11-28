@@ -7,6 +7,7 @@
     <meta name="keywords" content="BSE 100 stocks, NSE 100 stocks, high ROE stocks, dividend yield stocks, best dividend stocks, stock market alerts, WhatsApp stock tracking, real-time stock monitoring, passive income investing, smart investing, stock price drop alerts, automated stock tracking, long-term investing, market volatility alerts, wealth creation, stress-free investing, investing without daily tracking, dividend-paying stocks India, financial freedom">
     <meta name="author" content="AK Stocks">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#07031a">
     <meta property="og:title" content="AK Stocks - Real-Time Stock Alerts & Passive Investing">
     <meta property="og:description" content="Get real-time stock alerts for NSE & BSE stocks with high ROE & dividend yield. Passive investing made easy with WhatsApp notifications.">
     <meta property="og:image" content="https://akcreation-apps.com/ak-stocks/banner.webp">
@@ -16,9 +17,13 @@
     <meta name="twitter:description" content="Track high ROE and dividend-paying stocks in real-time. Get alerts when stocks drop, and invest stress-free with our automated system.">
     <meta name="twitter:image" content="https://akcreation-apps.com/ak-stocks/banner.webp">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <title>AK Stocks – Smart Investing for Passive Income 💰</title>
+    <title>AK Stocks – Smart Investing for Passive Income</title>
     <link rel="canonical" href="https://akcreation-apps.com/ak-stocks/">
     <link rel="icon" type="image/png" href="https://akcreation-apps.com/ak-stocks/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
     <!-- Schema Markup for SEO -->
     <script type="application/ld+json">
@@ -37,80 +42,204 @@
     </script>
 </head>
 <body>
-    <header class="banner">
-        <!-- Navigation Bar -->
-        <nav class="navbar">
-            <div class="logo-container">
-                <a class="logo-container" href="index.html">
-                    <img onclick="window.location.href=''" src="logo.webp" alt="📊 AK Stocks Logo">
-                    <span onclick="window.location.href=''" class="logo-text">AK Stocks</span>
-                </a>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+    <a class="nav-brand" href="index.html">
+        <div class="nav-logo"><img src="logo.webp" alt="AK Stocks Logo"></div>
+        <div class="nav-name">AK <span>Stocks</span></div>
+    </a>
+    <div class="nav-links">
+        <a href="#strategy">Strategy</a>
+        <a href="#orderHistory">Orders</a>
+        <a href="#pricing">Pricing</a>
+        <a href="stock-list.html">Stock List</a>
+    </div>
+    <div class="nav-right">
+        <button class="nav-cta" id="navCta"><i class="fab fa-whatsapp"></i> Join Now</button>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="home">
+    <div class="aurora" aria-hidden="true">
+        <span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span>
+    </div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-noise" aria-hidden="true"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><span class="live-dot"></span> Real-time NSE &amp; BSE stock alerts</div>
+        <h1>Smart Investing for<br><span class="rotator">Passive Income</span></h1>
+        <p class="hero-sub">We identify profitable stocks for <strong>dividend-based passive income</strong> — automated tracking, WhatsApp alerts, zero stress.</p>
+        <div class="hero-btns">
+            <button class="btn-wa" id="heroCta"><i class="fab fa-whatsapp"></i> Start Investing</button>
+            <a class="btn-ghost" href="#strategy"><i class="fas fa-chart-line"></i> See Strategy</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><div class="stat-num" data-count="100" data-suffix="+">0+</div><div class="stat-label">Stocks Tracked</div></div>
+            <div class="stat"><div class="stat-num" data-count="15" data-suffix="%">0%</div><div class="stat-label">Min ROE Filter</div></div>
+            <div class="stat"><div class="stat-num" data-count="2" data-suffix="%+">0%+</div><div class="stat-label">Dividend Yield</div></div>
+            <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Auto Monitoring</div></div>
+        </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><div class="mouse"></div><div>SCROLL</div></div>
+</header>
+
+<section id="info" class="info alt-bg">
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">The Basics</div>
+            <h2 class="sec-title">What Is Dividend Passive Income?</h2>
+        </div>
+        <div class="info-card fi">
+            <p>💰 <strong>Dividend-based passive income</strong> refers to earnings generated from stocks that pay <strong>dividends</strong> regularly.</p>
+            <p>📊 Dividends are <strong>profits</strong> distributed by companies to their shareholders, usually on a <strong>quarterly or annual</strong> basis.</p>
+            <p>💤 Investors earn this income <em>passively</em> without actively trading stocks.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">Why Dividends</div>
+            <h2 class="sec-title">A Great Passive Income Strategy</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card tilt fi" style="--c:#22c55e;">
+                <div class="why-icon">💵</div>
+                <h4>Regular Income</h4>
+                <p>Get paid without selling your stocks — recurring cashflow quarter after quarter.</p>
             </div>
-            <div>
-                <a href="stock-list.html">Stock List</a>
+            <div class="why-card tilt fi" style="--c:#f59e0b;">
+                <div class="why-icon">📈</div>
+                <h4>Compounding Growth</h4>
+                <p>Reinvest dividends to buy more shares — wealth snowballs over time.</p>
             </div>
-        </nav>
-        <!-- Responsive Banner -->
-        <div class="banner-content">
-            <h1>Smart Investing for Passive Income!</h1>
-            <p>We help you identify profitable stocks for <strong>dividend-based passive income 💰</strong>.</p>        </div>
-    </header>
+            <div class="why-card tilt fi" style="--c:#7c3aed;">
+                <div class="why-icon">⚖️</div>
+                <h4>Lower Risk</h4>
+                <p>Compared to active trading, dividend stocks provide stability and peace of mind.</p>
+            </div>
+            <div class="why-card tilt fi" style="--c:#06b6d4;">
+                <div class="why-icon">🔄</div>
+                <h4>Works in Any Market</h4>
+                <p>Earn income even when stock prices fluctuate — bull or bear, dividends keep flowing.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <section id="info" class="info">
-        <p><strong>💰 Dividend-based passive income</strong> refers to earnings generated from stocks that pay <strong>dividends</strong> regularly.</p>
-        <p>📊 Dividends are <strong>profits</strong> distributed by companies to their shareholders, usually on a <strong>quarterly or annual</strong> basis.</p>
-        <p>💤 Investors earn this income <em>passively</em> without actively trading stocks.</p>
-    </section>
+<section class="alt-bg">
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">How It Works</div>
+            <h2 class="sec-title">Three Simple Steps</h2>
+            <p class="sec-sub">A straightforward path from your first share to recurring passive payouts.</p>
+        </div>
+        <div class="process-wrap">
+            <div class="process-line" aria-hidden="true"></div>
+            <div class="process-grid">
+                <div class="process-card fi">
+                    <div class="process-num">1</div>
+                    <div class="process-icon">🛒</div>
+                    <h4>Buy Dividend Stocks</h4>
+                    <p>Invest in companies with a history of paying stable dividends consistently.</p>
+                </div>
+                <div class="process-card fi">
+                    <div class="process-num">2</div>
+                    <div class="process-icon">📥</div>
+                    <h4>Hold the Stocks</h4>
+                    <p>You earn dividends as long as you own the shares — set it and forget it.</p>
+                </div>
+                <div class="process-card fi">
+                    <div class="process-num">3</div>
+                    <div class="process-icon">💰</div>
+                    <h4>Receive Payouts</h4>
+                    <p>Dividends credited to your account — take cash or reinvest for compounding.</p>
+                </div>
+            </div>
+        </div>
 
-    <section>
-        <h2>🌟 Why It’s a Great Passive Income Strategy?</h2>
-        <p>✅ <strong>Regular Income</strong> – Get paid without selling your stocks. 💵</p>
-        <p>✅ <strong>Compounding Growth</strong> – Reinvest dividends to buy more shares. 📈</p>
-        <p>✅ <strong>Lower Risk</strong> – Compared to active trading, dividend stocks provide stability. ⚖️</p>
-        <p>✅ <strong>Works in Any Market</strong> – Earn income even when stock prices fluctuate. 🔄</p>
-    </section>
+        <div class="example-card fi">
+            <div class="badge-lbl">Worked Example</div>
+            <h3>₹1,00,000 → ₹5,000/year</h3>
+            <ul class="example-list">
+                <li>🛒 Buy <strong>100 shares</strong> of a company offering <strong>5% annual dividend yield</strong> at ₹1,000 per share.</li>
+                <li>💰 Total investment = <strong>₹1,00,000</strong>.</li>
+                <li>📅 Annual dividend = <strong>5% of ₹1,00,000 = ₹5,000</strong> (₹1,250 per quarter).</li>
+            </ul>
+        </div>
+    </div>
+</section>
 
-    <section>
-        <h2>⚙️ How It Works:</h2>
-        <p>📌 <strong>Buy Dividend-Paying Stocks</strong> – Invest in companies that have a history of paying stable dividends.</p>
-        <p>📌 <strong>Hold the Stocks</strong> – You earn dividends as long as you own the shares.</p>
-        <p>📌 <strong>Receive Payouts</strong> – Dividends are credited to your account (cash or reinvested in more shares). 💵</p>
+<section id="strategy">
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">Our Edge</div>
+            <h2 class="sec-title">Investment Strategy &amp; Criteria</h2>
+            <p class="sec-sub">We monitor <strong>NIFTY 100, BSE 100, Nifty Next 50 and Nifty Midcap 100</strong> stocks — tracking only those that pass our filters.</p>
+        </div>
+        <div class="criteria-grid">
+            <div class="criteria-card buy fi">
+                <div class="crit-head">
+                    <span class="crit-pill crit-buy">🟢 Buy Criteria</span>
+                </div>
+                <ul class="crit-list">
+                    <li><i class="fas fa-check-circle"></i> ROE (Return on Equity) ≥ 15%</li>
+                    <li><i class="fas fa-check-circle"></i> Dividend Yield ≥ 2%</li>
+                    <li><i class="fas fa-check-circle"></i> Debt to Equity ≤ 1</li>
+                    <li><i class="fas fa-check-circle"></i> Daily returns ≤ -2%</li>
+                </ul>
+            </div>
+            <div class="criteria-card sell fi">
+                <div class="crit-head">
+                    <span class="crit-pill crit-sell">🔴 Sell Criteria</span>
+                </div>
+                <ul class="crit-list">
+                    <li><i class="fas fa-times-circle"></i> Fails ROE / Dividend filter</li>
+                    <li><i class="fas fa-times-circle"></i> Fails Debt to Equity filter</li>
+                    <li><i class="fas fa-times-circle"></i> Profit (if purchased) ≥ 13%</li>
+                    <li><i class="fas fa-times-circle"></i> Wait until 3 Sell Notifications</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
 
-        <h3>📊 Example:</h3>
-        <p>🛒 You buy <strong>100 shares</strong> of a company offering a <strong>5% annual dividend yield</strong> at ₹1,000 per share.</p>
-        <p>💰 Your total investment = <strong>₹1,00,000.</strong></p>
-        <p>📅 Dividend payout = <strong>5% of ₹1,00,000 = ₹5,000 per year</strong> (₹1,250 per quarter).</p>
-    </section>
+<section id="stock-list" class="alt-bg">
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">Notifications</div>
+            <h2 class="sec-title">Stay Alerted — On WhatsApp</h2>
+        </div>
+        <div class="notify-grid">
+            <div class="notify-card fi">
+                <div class="notify-icon"><i class="fas fa-calendar-week"></i></div>
+                <h4>Weekly Review</h4>
+                <p>Get a WhatsApp notification whenever we add or remove any stock from our watchlist.</p>
+            </div>
+            <div class="notify-card fi">
+                <div class="notify-icon"><i class="fas fa-bell"></i></div>
+                <h4>Daily Buy / Sell Alerts</h4>
+                <p>Instant WhatsApp alerts whenever a stock triggers our Buy or Sell criteria during market hours.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <section id="strategy">
-        <h2>📌 Investment Strategy & Stock Criteria</h2>
-        <p>We monitor <strong>NIFTY 100, BSE 100, Nifty Next 50 and Nifty Midcap 100</strong> stocks and track those meeting our Buy Criteria, initiating real-time monitoring for them.</p>
-        <h3>🟢 Buy Criteria:</h3>
-        <ul>
-            <li>📊 ROE (Return on Equity) ≥ 15%</li>
-            <li>💰 Dividend ≥ 2%</li>
-            <li>💸 Debt To Equity ≤ 1</li>
-            <li>📉 Daily returns ≤ -2%</li>
-        </ul>
-        <h3>🔴 Sell Criteria:</h3>
-        <ul>
-            <li>❌ Fails to meet ROE / Dividend</li>
-            <li>❌ Fails to meet Debt To Equity</li>
-            <li>💰 Profit (If Purchased) ≥ 13%</li>
-            <li>⏳ Wait Until 3 Sell Notifications</li>
-        </ul>
-    </section>
-
-    <section id="stock-list">
-        <h2>📢 Stock Notifications</h2>
-        <p>📲 Get <strong>WhatsApp Notifications</strong> for a weekly review if we add or remove any new stocks.</p>
-        <p>📲 Get <strong>WhatsApp Notifications</strong> for daily Buy/Sell alerts.</p>
-    </section>
-    <section id="orderHistory">
-        <h2>📜 Recent Orders</h2>
+<section id="orderHistory">
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">Live Feed</div>
+            <h2 class="sec-title">Recent Orders</h2>
+        </div>
         <div class="order-container">
-            <div class="order-box">
-                <h3>📈 Recent Buy Orders</h3>
+            <div class="order-box buy-box fi">
+                <h3><i class="fas fa-arrow-trend-up"></i> Recent Buy Orders</h3>
                 <table>
                     <thead>
                         <tr>
@@ -123,8 +252,8 @@
                 </table>
             </div>
 
-            <div class="order-box">
-                <h3>📉 Recent Sell Orders</h3>
+            <div class="order-box sell-box fi">
+                <h3><i class="fas fa-arrow-trend-down"></i> Recent Sell Orders</h3>
                 <table>
                     <thead>
                         <tr>
@@ -137,122 +266,263 @@
                 </table>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section>
-        <h2 style="text-align: center;">📊 Stock Analytics</h2>
-        <div class="container">
-            <div class="chart-section">
+<section class="alt-bg">
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">Analytics</div>
+            <h2 class="sec-title">Stock Analytics Dashboard</h2>
+            <p class="sec-sub">Live insights into our tracked universe — pulled fresh every session.</p>
+        </div>
+        <div class="chart-grid">
+            <div class="chart-section fi">
                 <p class="chart-title">💰 Dividend Yield vs ROE</p>
-                <p class="chart-description">📊 High ROE with a stable dividend yield can indicate a strong company.</p>
+                <p class="chart-description">High ROE with a stable dividend yield can indicate a strong company.</p>
                 <div class="chart-container">
                     <span class="loading">⏳ Loading...</span>
                     <canvas id="dividendROEChart"></canvas>
                 </div>
             </div>
 
-            <div class="chart-section">
+            <div class="chart-section fi">
                 <p class="chart-title">⚖️ Debt-to-Equity Ratio</p>
-                <p class="chart-description">🔍 A high Debt-to-Equity ratio may indicate financial risk, whereas a low ratio suggests stability.</p>
+                <p class="chart-description">High D/E may indicate financial risk — a low ratio suggests stability.</p>
                 <div class="chart-container">
                     <span class="loading">⏳ Loading...</span>
                     <canvas id="debtEquityChart"></canvas>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="why-join">
-        <h2>🔍 Why Join AK Stocks?</h2>
-        <ul>
-            <li>⚡ Real-time stock alerts for better decision-making.</li>
-            <li>🔍 Exclusive stock picks based on advanced analytics.</li>
-            <li>🔄 Long-Term Growth, dividend reinvestment compounds wealth.</li>
-            <li>📈 Financial Freedom, build a portfolio that give income for life.</li>
-            <li>💵 Consistent Cash Flow, earn dividends as regular income.</li>
-            <li>🛠️ Minimal effort, automated tracking.</li>
-        </ul>
-    </section>
+<section id="why-join">
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">The AK Edge</div>
+            <h2 class="sec-title">Why Join AK Stocks?</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card tilt fi" style="--c:#f59e0b;"><div class="why-icon">⚡</div><h4>Real-Time Alerts</h4><p>Instant notifications for better and faster decision-making.</p></div>
+            <div class="why-card tilt fi" style="--c:#7c3aed;"><div class="why-icon">🔍</div><h4>Exclusive Picks</h4><p>Stock selections based on advanced analytics and filters.</p></div>
+            <div class="why-card tilt fi" style="--c:#06b6d4;"><div class="why-icon">🔄</div><h4>Long-Term Growth</h4><p>Dividend reinvestment compounds wealth year after year.</p></div>
+            <div class="why-card tilt fi" style="--c:#22c55e;"><div class="why-icon">📈</div><h4>Financial Freedom</h4><p>Build a portfolio that pays you income for life.</p></div>
+            <div class="why-card tilt fi" style="--c:#ec4899;"><div class="why-icon">💵</div><h4>Consistent Cashflow</h4><p>Earn dividends as a regular income stream.</p></div>
+            <div class="why-card tilt fi" style="--c:#a855f7;"><div class="why-icon">🛠️</div><h4>Minimal Effort</h4><p>Fully automated tracking — zero daily monitoring.</p></div>
+        </div>
+    </div>
+</section>
 
-    <section id="pricing">
-        <h2>💰 Pricing Plans</h2>
-        <p>Choose the plan that suits your investment journey!</p>
-        <table class="pricing-table">
-            <thead>
-                <tr>
-                    <th>Duration</th>
-                    <th>Price (₹)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>📆 1 Month</td>
-                    <td>₹ 29/- <span class="small-text"> (Non-refundable) </span></td>
-                </tr>
-                <tr>
-                    <td>📆 6 Months</td>
-                    <td>₹ 169/- <span class="small-text"> (Non-refundable) </span></td>
-                </tr>
-                <tr>
-                    <td>📆 12 Months</td>
-                    <td>₹ 299/- <span class="small-text"> (Non-refundable) </span></td>
-                </tr>
-            </tbody>
-        </table>
-        <p class="small-text">*Prices are subject to change without notice.</p>
-    </section>
+<section id="pricing" class="alt-bg">
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">Pricing</div>
+            <h2 class="sec-title">Simple, Affordable Plans</h2>
+            <p class="sec-sub">Choose the plan that suits your investment journey.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="price-card tilt fi">
+                <div class="price-tag">1 Month</div>
+                <div class="price-amount">₹29<span>/-</span></div>
+                <p class="price-note">Non-refundable</p>
+                <button class="btn-wa btn-wa-sm" onclick="akJoin()"><i class="fab fa-whatsapp"></i> Choose</button>
+            </div>
+            <div class="price-card tilt popular fi">
+                <div class="price-ribbon">Most Popular</div>
+                <div class="price-tag">6 Months</div>
+                <div class="price-amount">₹169<span>/-</span></div>
+                <p class="price-note">Non-refundable</p>
+                <button class="btn-wa btn-wa-sm" onclick="akJoin()"><i class="fab fa-whatsapp"></i> Choose</button>
+            </div>
+            <div class="price-card tilt fi">
+                <div class="price-tag">12 Months</div>
+                <div class="price-amount">₹299<span>/-</span></div>
+                <p class="price-note">Non-refundable</p>
+                <button class="btn-wa btn-wa-sm" onclick="akJoin()"><i class="fab fa-whatsapp"></i> Choose</button>
+            </div>
+        </div>
+        <p class="small-text" style="text-align:center;margin-top:18px;">*Prices are subject to change without notice.</p>
+    </div>
+</section>
 
+<section id="faq">
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">FAQ</div>
+            <h2 class="sec-title">Questions? Answered.</h2>
+        </div>
+        <div class="faq-list">
+            <details class="faq-item fi"><summary>💳 How do I make a payment?</summary><p>Payments can be made via UPI, bank transfer, or online payment gateways.</p></details>
+            <details class="faq-item fi"><summary>📆 Can I cancel my subscription anytime?</summary><p>Yes, you can cancel anytime, but refunds are not applicable.</p></details>
+            <details class="faq-item fi"><summary>🔄 Will my subscription renew automatically?</summary><p>No, you will need to manually renew your plan.</p></details>
+            <details class="faq-item fi"><summary>💬 How much dividend is guaranteed?</summary><p>Past performance does not guarantee future results. Dividend payouts depend on company policies, market conditions, and other external factors.</p></details>
+        </div>
+    </div>
+</section>
 
-    <section id="faq">
-        <h2>❓ FAQ</h2>
-        <h3>💳 How do I make a payment?</h3>
-        <p>Payments can be made via UPI, bank transfer, or online payment gateways.</p>
+<section id="contact">
+    <div class="container">
+        <div class="cta-banner fi fi-zoom">
+            <div class="badge-lbl">Ready to Start?</div>
+            <h2>Start Your Financial Journey <span>Today</span></h2>
+            <p>Join AK Stocks on WhatsApp and get real-time alerts tailored to smart passive investing.</p>
+            <div class="cta-btns">
+                <button class="btn-wa-lg" id="whatsappBtn"><i class="fab fa-whatsapp"></i> Join AK Stocks</button>
+                <a class="btn-call" href="tel:+917749984274"><i class="fas fa-phone"></i> Call Us</a>
+            </div>
+        </div>
+    </div>
+</section>
 
-        <h3>📆 Can I cancel my subscription anytime?</h3>
-        <p>Yes, you can cancel anytime, but refunds are not applicable.</p>
+<section id="terms" class="legal-section alt-bg">
+    <div class="container">
+        <div class="legal-card fi">
+            <h3>📜 Terms of Use</h3>
+            <p>By accessing and using this website, you agree to the following:</p>
+            <ul>
+                <li>The website provides general stock market information but does not offer personalized investment advice.</li>
+                <li>We do not endorse, recommend, or guarantee any specific stock or investment strategy.</li>
+                <li>All investments involve risks, and you may lose capital. Always conduct independent research.</li>
+                <li>You are responsible for your own financial decisions. We are not responsible for any financial loss.</li>
+            </ul>
+        </div>
 
-        <h3>🔄 Will my subscription renew automatically?</h3>
-        <p>No, you will need to manually renew your plan.</p>
-        <h3>💬 How much dividend is guaranteed?</h3>
-        <p>Past performance does not guarantee future results.</p>
-        <p>Dividend payouts depend on company policies, market conditions, and other external factors.</p>
-    </section>
+        <div class="legal-card fi" id="legal">
+            <h3>⚠️ Disclaimer</h3>
+            <p><strong>Not Financial Advice:</strong> The information provided on this website is for educational and informational purposes only. It does not constitute financial, investment, or legal advice.</p>
+            <p><strong>No Guarantees:</strong> We do not guarantee the accuracy, completeness, or reliability of the stock alerts or any financial projections. Past performance is not indicative of future results.</p>
+            <p><strong>Independent Decision-Making:</strong> Users should conduct their own due diligence and consult a professional financial advisor before making any investment decisions.</p>
+            <p><strong>Limitation of Liability:</strong> Under no circumstances shall we be liable for any losses or damages arising from reliance on the information provided on this site.</p>
+        </div>
+    </div>
+</section>
 
-    <section id="terms" class="legal-section">
-        <h3>📜 Terms of Use</h3>
-        <p>By accessing and using this website, you agree to the following:</p>
-        <ul>
-            <li>📌 The website provides general stock market information but does not offer personalized investment advice.</li>
-            <li>⚠️ We do not endorse, recommend, or guarantee any specific stock or investment strategy.</li>
-            <li>📈 All investments involve risks, and you may lose capital. Always conduct independent research.</li>
-            <li>🔍 You are responsible for your own financial decisions. We are not responsible for any financial loss.</li>
-        </ul>
-    </section>
-
-    <section id="legal" class="legal-section">
-        <h3>⚠️ Disclaimer</h3>
-        <p><strong>Not Financial Advice:</strong> The information provided on this website is for educational and informational purposes only. It does not constitute financial, investment, or legal advice.</p>
-        <p><strong>No Guarantees:</strong> We do not guarantee the accuracy, completeness, or reliability of the stock alerts or any financial projections. Past performance is not indicative of future results.</p>
-        <p><strong>Independent Decision-Making:</strong> Users should conduct their own due diligence and consult a professional financial advisor before making any investment decisions.</p>
-        <p><strong>Limitation of Liability:</strong> Under no circumstances shall we be liable for any losses or damages arising from reliance on the information provided on this site.</p>
-
-    </section>
-
-    <section class="chat-section">
-        <h3>💬 Chat with Admin</h3>
-        <div class="chat-container">
+<section class="chat-section">
+    <div class="container">
+        <div class="sec-head">
+            <div class="badge-lbl">Direct Line</div>
+            <h2 class="sec-title">💬 Chat with Admin</h2>
+            <p class="sec-sub">Have a quick question? Send it straight to our WhatsApp.</p>
+        </div>
+        <div class="chat-card fi">
             <div class="chat-input-container">
                 <input type="text" id="chatMessage" placeholder="✍️ Ask your question here..." />
-                <button onclick="sendMessage()">Send</button>
+                <button onclick="sendMessage()"><i class="fab fa-whatsapp"></i> Send</button>
             </div>
             <p id="error-message" class="error-message">⚠️ Please enter a message before sending.</p>
         </div>
-    </section>
+    </div>
+</section>
 
-    <footer>
-        <button id="whatsappBtn">📲 Start your financial journey with AK Stocks</button>
-    </footer>
+<footer>
+    <div class="footer-links">
+        <a href="#strategy">Strategy</a>
+        <a href="#pricing">Pricing</a>
+        <a href="stock-list.html">Stock List</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <p>📞 <a href="tel:+917749984274">+91 77499 84274</a> &nbsp;|&nbsp; <a href="https://wa.me/917749984274" target="_blank" rel="noopener">WhatsApp</a></p>
+    <p style="margin-top:6px;">&copy; <span id="footer-year"></span> <a href="https://akcreation-apps.com/services.html">AK Creation</a>. All rights reserved. &nbsp;|&nbsp; Made in Odisha ❤️</p>
+</footer>
 
-    <script src="script.js"></script>
+<!-- Floating WhatsApp -->
+<a class="wa-float" id="waFloat" href="#" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp" style="position:relative;z-index:1;"></i>
+</a>
+
+<script>
+    /* Footer year */
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    const AK_WA = "917749984274";
+    const AK_MSG = "Hi! Am interested in joining Ak Stocks.";
+
+    function akJoin() {
+        window.location.href = "https://wa.me/" + AK_WA + "?text=" + encodeURIComponent(AK_MSG);
+    }
+    document.getElementById('navCta').addEventListener('click', akJoin);
+    document.getElementById('heroCta').addEventListener('click', akJoin);
+    document.getElementById('waFloat').addEventListener('click', function (e) {
+        e.preventDefault();
+        akJoin();
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Scroll progress + navbar shrink */
+    const navbar = document.getElementById("navbar");
+    const progress = document.getElementById("scrollProgress");
+    let ticking = false;
+    function onScroll() {
+        const h = document.documentElement;
+        const scrolled = h.scrollTop;
+        const max = h.scrollHeight - h.clientHeight;
+        progress.style.width = (max > 0 ? (scrolled / max * 100) : 0) + "%";
+        navbar.classList.toggle("scrolled", scrolled > 60);
+        ticking = false;
+    }
+    window.addEventListener("scroll", () => {
+        if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+    }, { passive: true });
+    onScroll();
+
+    /* 3D tilt */
+    (function tilt() {
+        if (reducedMotion || !window.matchMedia('(hover: hover)').matches) return;
+        document.querySelectorAll('.tilt').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const r = card.getBoundingClientRect();
+                const x = e.clientX - r.left;
+                const y = e.clientY - r.top;
+                const rx = ((y / r.height) - 0.5) * -6;
+                const ry = ((x / r.width) - 0.5) * 6;
+                card.style.transform = `translateY(-8px) perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+                card.style.setProperty('--mx', x + 'px');
+                card.style.setProperty('--my', y + 'px');
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+    })();
+
+    /* Scroll-in animations */
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add("on"), i * 70);
+                io.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".fi").forEach(el => io.observe(el));
+
+    /* Stat counter animation */
+    (function counters() {
+        const nums = document.querySelectorAll('.stat-num[data-count]');
+        if (!nums.length) return;
+        const co = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = parseInt(el.dataset.count, 10);
+                const suffix = el.dataset.suffix || '';
+                const dur = reducedMotion ? 0 : 1200;
+                const start = performance.now();
+                function step(now) {
+                    const p = Math.min(1, (now - start) / Math.max(1, dur));
+                    const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                    el.textContent = v + suffix;
+                    if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+                co.unobserve(el);
+            });
+        }, { threshold: 0.4 });
+        nums.forEach(n => co.observe(n));
+    })();
+</script>
+
+<script src="script.js"></script>
 </body>
 </html>
