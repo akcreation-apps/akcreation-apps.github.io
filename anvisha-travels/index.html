@@ -789,6 +789,63 @@
       .at-hero-phone-col .at-phone { width:195px; height:410px; }
       .at-hero-phone-col .at-phone-wrap::before { width:210px; height:260px; }
     }
+
+    /* ═══ HERO TEXT ANIMATIONS ═══ */
+    /* Letter-by-letter reveal for the first line of the h1 */
+    .at-h1-line1 .at-char {
+      display:inline-block; opacity:0; transform:translateY(16px);
+      animation:atCharIn 0.6s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    @keyframes atCharIn { to { opacity:1; transform:translateY(0); } }
+
+    /* Rotator word gets gradient + caret */
+    .at-h1-rotator {
+      font-style:italic;
+      background:linear-gradient(90deg, #E85D1A 0%, #F59E0B 40%, #FF8140 70%, #E85D1A 100%);
+      background-size:300% 100%;
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+      animation:atHeroGrad 8s ease infinite;
+      display:inline-block; min-width:1ch;
+    }
+    .at-h1-caret {
+      display:inline-block; width:3px; height:0.9em;
+      background:#E85D1A; margin-left:3px; vertical-align:-0.08em;
+      animation:atCaretBlink 1s steps(2) infinite;
+    }
+    @keyframes atHeroGrad { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+    @keyframes atCaretBlink { 50% { opacity:0; } }
+
+    /* Hero-lead subtle accent underline */
+    .hero-lead {
+      position:relative; display:inline-block;
+    }
+    .hero-lead::after {
+      content:''; position:absolute; bottom:-10px; left:50%; transform:translateX(-50%);
+      width:0; height:1px;
+      background:linear-gradient(90deg, transparent, #E85D1A, transparent);
+      animation:atLeadUnderline 3s ease-in-out 1.6s forwards;
+    }
+    @keyframes atLeadUnderline { to { width:140px; } }
+
+    /* Stat numbers (already counter-animated) — add a gentle enter */
+    .hero-stat .num {
+      display:inline-block;
+      animation:atNumPop 0.7s cubic-bezier(.22,1,.36,1) backwards;
+    }
+    .hero-stat:nth-child(1) .num { animation-delay:1.1s; }
+    .hero-stat:nth-child(2) .num { animation-delay:1.25s; }
+    .hero-stat:nth-child(3) .num { animation-delay:1.4s; }
+    @keyframes atNumPop {
+      0%   { opacity:0; transform:translateY(12px) scale(0.9); }
+      100% { opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .at-h1-line1 .at-char { opacity:1 !important; transform:none !important; animation:none !important; }
+      .at-h1-caret, .hero-lead::after, .hero-stat .num,
+      .at-h1-rotator { animation:none !important; }
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="36497ef4-1185-47b9-bcfb-24598a1a29d3"></script>
@@ -890,7 +947,7 @@
         <div class="hero-copy">
           <p class="hero-kicker rise d1">Banki · Cuttack · Since Forever</p>
           <h1 id="hero-heading" class="hero-title rise d2">
-            Wherever Odisha goes,<br>we <em>go too.</em>
+            <span class="at-h1-line1" id="atH1Line1">Wherever Odisha goes,</span><br>we <em class="at-h1-rotator" id="atH1Rotator">go too.</em><span class="at-h1-caret" aria-hidden="true"></span>
           </h1>
           <p class="hero-lead rise d3">
             Trusted cabs from Banki to Cuttack, Bhubaneswar, Puri &amp; beyond —
@@ -1588,6 +1645,45 @@
   <script>
     (function(){
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Hero H1: letter-by-letter reveal for line 1
+      (function splitLine1(){
+        const el = document.getElementById('atH1Line1');
+        if (!el) return;
+        const text = el.textContent;
+        el.textContent = '';
+        let delay = 0;
+        for (const ch of text) {
+          const s = document.createElement('span');
+          s.className = 'at-char';
+          s.textContent = ch === ' ' ? ' ' : ch;
+          s.style.animationDelay = (reducedMotion ? 0 : delay) + 'ms';
+          el.appendChild(s);
+          delay += 28;
+        }
+      })();
+
+      // Hero H1: rotating typewriter for the <em> word
+      (function heroRotator(){
+        const el = document.getElementById('atH1Rotator');
+        if (!el || reducedMotion) return;
+        const words = ['go too.', 'drive you.', 'ride along.', 'roll with you.', 'go too.'];
+        let wi = 0, ci = words[0].length, deleting = false;
+        setTimeout(tick, 2200);
+        function tick(){
+          const word = words[wi];
+          if (!deleting) {
+            ci++;
+            el.textContent = word.slice(0, ci);
+            if (ci >= word.length) { deleting = true; return setTimeout(tick, 1800); }
+          } else {
+            ci--;
+            el.textContent = word.slice(0, ci);
+            if (ci <= 0) { deleting = false; wi = (wi + 1) % words.length; return setTimeout(tick, 240); }
+          }
+          setTimeout(tick, deleting ? 42 : 80);
+        }
+      })();
 
       // Scroll progress bar
       const bar = document.getElementById('atScrollProgress');
