@@ -37,31 +37,17 @@
     cdS.textContent = pad(s);
   }
 
-  // ============== CONFETTI ==============
+  // ============== CONFETTI (used sparingly — only the hero reveal + gift open) ==============
   function fireConfetti() {
     if (typeof confetti !== 'function') return;
-    var colors = ['#ff4d8d', '#ff7ab8', '#ffb703', '#ffffff'];
-    confetti({ particleCount: 120, spread: 80, origin: { y: .6 }, colors: colors });
-    setTimeout(function () {
-      confetti({ particleCount: 80, spread: 100, origin: { x: 0, y: .7 }, colors: colors });
-      confetti({ particleCount: 80, spread: 100, origin: { x: 1, y: .7 }, colors: colors });
-    }, 400);
-  }
-
-  // ============== SCROLL REVEAL ==============
-  function miniBurst(el) {
-    if (typeof confetti !== 'function') return;
-    var r = el.getBoundingClientRect();
-    var x = (r.left + r.width / 2) / window.innerWidth;
-    var y = (r.top + r.height / 3) / window.innerHeight;
     confetti({
-      particleCount: 24, spread: 55, startVelocity: 28, gravity: .9,
-      scalar: .7, ticks: 90,
-      origin: { x: x, y: y },
+      particleCount: 70, spread: 70, startVelocity: 35,
+      origin: { y: .65 },
       colors: ['#ff4d8d', '#ff7ab8', '#ffb703', '#ffffff']
     });
   }
 
+  // ============== SCROLL REVEAL ==============
   function initReveal() {
     var items = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
@@ -72,10 +58,6 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) {
           e.target.classList.add('in');
-          // mini confetti when timeline items or gift section enter
-          if (e.target.classList.contains('t-item') || e.target.classList.contains('gift')) {
-            miniBurst(e.target);
-          }
           io.unobserve(e.target);
         }
       });
