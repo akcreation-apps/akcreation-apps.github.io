@@ -584,6 +584,107 @@
     .btn-service i { font-size: .78rem; transition: transform .25s; }
     .btn-service:hover i { transform: translateX(4px); }
 
+    /* ===== SERVICE CARD ART BAND ===== */
+    .card-art {
+      position: relative;
+      height: 130px;
+      margin: -32px -28px 22px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent-c) 85%, #1e1b4b), color-mix(in srgb, var(--accent-c) 55%, #312e81));
+    }
+    .card-art::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(135deg, rgba(0,0,0,0.08) 0%, transparent 50%, rgba(0,0,0,0.18) 100%);
+    }
+    .card-art svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      filter: drop-shadow(0 6px 16px rgba(0,0,0,0.28));
+      transition: transform .55s var(--ease-out-quint);
+    }
+    .service-card:hover .card-art svg { transform: scale(1.06); }
+    .card-art-live {
+      position: absolute; top: 12px; right: 12px; z-index: 2;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(0,0,0,0.35); backdrop-filter: blur(8px);
+      padding: 4px 10px; border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: .6rem;
+      color: #fff; font-weight: 700; letter-spacing: 1px;
+    }
+    .card-art-live::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34,197,94,.7); animation: livePulse 2s infinite;
+    }
+
+    /* Shared sparkle */
+    .ls-spark { transform-origin: center; animation: lsSparkle 3s ease-in-out infinite; }
+    @keyframes lsSparkle {
+      0%,100% { opacity: .3; transform: scale(.85); }
+      50%     { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* 1. CAB — van with motion lines, road, mountains */
+    .art-cab .van { animation: artVanBounce 1.4s ease-in-out infinite; transform-origin: center; }
+    @keyframes artVanBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+    .art-cab .wheel { transform-origin: center; animation: artWheel .8s linear infinite; }
+    @keyframes artWheel { to { transform: rotate(360deg); } }
+    .art-cab .motion {
+      stroke: #fff; stroke-width: 2.5; stroke-linecap: round;
+      animation: artMotion .9s ease-in infinite;
+    }
+    .art-cab .m2 { animation-delay: .3s; }
+    .art-cab .m3 { animation-delay: .6s; }
+    @keyframes artMotion {
+      0%   { opacity: 0; transform: translateX(0); }
+      40%  { opacity: .9; }
+      100% { opacity: 0; transform: translateX(-30px); }
+    }
+    .art-cab .road {
+      stroke: #fff; stroke-width: 2; stroke-dasharray: 14 10; opacity: .75;
+      animation: artRoad 1s linear infinite;
+    }
+    @keyframes artRoad { to { stroke-dashoffset: -24; } }
+
+    /* 2. MAKEUP — lipstick + brush + sparkles */
+    .art-makeup .lipstick { animation: artLippy 4.5s ease-in-out infinite; transform-origin: 140px 110px; }
+    @keyframes artLippy {
+      0%,100% { transform: rotate(-10deg) translateY(0); }
+      50%     { transform: rotate(-14deg) translateY(-3px); }
+    }
+    .art-makeup .brush { animation: artBrush 4.5s ease-in-out infinite; transform-origin: 190px 90px; }
+    @keyframes artBrush {
+      0%,100% { transform: rotate(18deg) translateY(0); }
+      50%     { transform: rotate(22deg) translateY(-3px); }
+    }
+
+    /* 3. WEBSITE — laptop + code brackets + cursor + sparkles */
+    .art-web .laptop { animation: artLaptopBob 5s ease-in-out infinite; transform-origin: center; }
+    @keyframes artLaptopBob {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-3px); }
+    }
+    .art-web .cursor-blink { animation: artCursorBlink 1s steps(2) infinite; }
+    @keyframes artCursorBlink { 50% { opacity: 0; } }
+    .art-web .bracket-l { animation: artBracket 3s ease-in-out infinite; transform-origin: center; }
+    .art-web .bracket-r { animation: artBracket 3s ease-in-out infinite reverse; transform-origin: center; }
+    @keyframes artBracket {
+      0%,100% { transform: translateX(0) rotate(0); }
+      50%     { transform: translateX(-3px) rotate(-3deg); }
+    }
+    .art-web .code-line {
+      stroke: #fff; stroke-width: 2; stroke-linecap: round; opacity: 0;
+      stroke-dasharray: 40; stroke-dashoffset: 40;
+      animation: artCodeLine 2.5s ease-in-out infinite;
+    }
+    .art-web .cl2 { animation-delay: .4s; }
+    .art-web .cl3 { animation-delay: .8s; }
+    @keyframes artCodeLine {
+      0%   { opacity: 0; stroke-dashoffset: 40; }
+      30%  { opacity: 1; stroke-dashoffset: 0; }
+      70%  { opacity: 1; }
+      100% { opacity: 0; stroke-dashoffset: -40; }
+    }
+
     /* ===== DARK MODE icon-bg overrides ===== */
     @media (prefers-color-scheme: dark) {
       .card-cab    { --icon-bg: rgba(245,158,11,.15);  --icon-text: #fde68a; }
@@ -721,7 +822,42 @@
       <!-- Card 1: Book A Cab -->
       <div class="service-card card-cab tilt fi fi-up"
            style="--accent-c:#f59e0b; --icon-bg:#fef3c7; --icon-text:#92400e;">
-        <div class="card-icon"><i class="fas fa-taxi"></i></div>
+        <div class="card-art art-cab">
+          <span class="card-art-live">LIVE</span>
+          <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Mountains -->
+            <polygon points="0,75 60,40 110,60 170,30 230,60 290,40 320,65 320,130 0,130" fill="#1b4332" opacity="0.5"/>
+            <polygon points="0,90 70,65 140,80 210,55 280,80 320,72 320,130 0,130" fill="#14532d" opacity="0.6"/>
+            <!-- Sun -->
+            <circle cx="250" cy="22" r="14" fill="#fde68a" opacity="0.9"/>
+            <circle cx="250" cy="22" r="20" fill="#fde68a" opacity="0.3"/>
+            <!-- Motion lines -->
+            <line class="motion m1" x1="30" y1="78" x2="60" y2="78"/>
+            <line class="motion m2" x1="20" y1="90" x2="55" y2="90"/>
+            <line class="motion m3" x1="36" y1="102" x2="62" y2="102"/>
+            <!-- Van -->
+            <g class="van">
+              <path d="M90 100 L105 72 Q110 63 125 63 L210 63 Q225 63 230 72 L245 100 L245 115 Q245 118 241 118 L239 118 Q239 124 226 124 Q213 124 213 118 L122 118 Q122 124 109 124 Q96 124 96 118 L94 118 Q90 118 90 115 Z" fill="#f59e0b"/>
+              <path d="M110 98 L118 70 L166 70 L166 98 Z" fill="#fff" opacity="0.85"/>
+              <path d="M172 98 L172 70 L212 70 Q220 70 223 74 L232 98 Z" fill="#fff" opacity="0.85"/>
+              <line x1="90" y1="108" x2="245" y2="108" stroke="#1e1b4b" stroke-width="1.5"/>
+              <g class="wheel" style="transform-origin:109px 118px">
+                <circle cx="109" cy="118" r="9" fill="#1e1b4b"/>
+                <circle cx="109" cy="118" r="4" fill="#f59e0b"/>
+                <line x1="104" y1="118" x2="114" y2="118" stroke="#fff" stroke-width="1"/>
+                <line x1="109" y1="113" x2="109" y2="123" stroke="#fff" stroke-width="1"/>
+              </g>
+              <g class="wheel" style="transform-origin:226px 118px">
+                <circle cx="226" cy="118" r="9" fill="#1e1b4b"/>
+                <circle cx="226" cy="118" r="4" fill="#f59e0b"/>
+                <line x1="221" y1="118" x2="231" y2="118" stroke="#fff" stroke-width="1"/>
+                <line x1="226" y1="113" x2="226" y2="123" stroke="#fff" stroke-width="1"/>
+              </g>
+            </g>
+            <!-- Road dashes -->
+            <line class="road" x1="0" y1="128" x2="320" y2="128"/>
+          </svg>
+        </div>
         <div class="powered-by"><i class="fas fa-circle" style="font-size:.4rem;"></i> Powered by <span>Anvisha Travels</span></div>
         <h3 class="card-title">Book A Cab</h3>
         <p class="card-desc">Fast, reliable cab bookings in Banki and beyond — no waiting, no haggling. Available for local trips, outstation, and airport runs.</p>
@@ -731,7 +867,37 @@
       <!-- Card 2: Makeup Artist -->
       <div class="service-card card-makeup tilt fi fi-up"
            style="--accent-c:#ec4899; --icon-bg:#fce7f3; --icon-text:#9d174d;">
-        <div class="card-icon"><i class="fas fa-magic"></i></div>
+        <div class="card-art art-makeup">
+          <span class="card-art-live">LIVE</span>
+          <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Mirror glow backdrop -->
+            <ellipse cx="160" cy="70" rx="80" ry="45" fill="#fff" opacity="0.1"/>
+            <!-- Lipstick -->
+            <g class="lipstick">
+              <rect x="128" y="78" width="24" height="46" rx="3" fill="#4a0f1a"/>
+              <rect x="128" y="78" width="24" height="46" rx="3" fill="none" stroke="#fff" stroke-width=".5" opacity=".3"/>
+              <rect x="126" y="70" width="28" height="10" fill="#fcd34d"/>
+              <path d="M130 70 L132 42 Q140 32 148 42 L150 70 Z" fill="#dc2626"/>
+              <path d="M130 70 L132 42 Q140 32 148 42 L150 70 Z" fill="none" stroke="#fff" stroke-width=".4" opacity=".5"/>
+              <ellipse cx="140" cy="44" rx="6" ry="1.8" fill="#fca5a5" opacity=".7"/>
+            </g>
+            <!-- Brush -->
+            <g class="brush">
+              <rect x="186" y="72" width="10" height="52" rx="3" fill="#1e1b4b"/>
+              <rect x="186" y="72" width="10" height="52" rx="3" fill="none" stroke="#fcd34d" stroke-width=".5" opacity=".6"/>
+              <rect x="184" y="56" width="14" height="16" rx="1" fill="#fcd34d"/>
+              <path d="M184 56 Q180 42 185 32 Q190 26 191 24 Q195 22 197 26 Q202 32 200 42 Q198 50 198 56 Z" fill="#fef3c7"/>
+              <path d="M184 56 Q180 42 185 32 Q190 26 191 24 Q195 22 197 26 Q202 32 200 42 Q198 50 198 56 Z" fill="none" stroke="#fff" stroke-width=".4" opacity=".6"/>
+            </g>
+            <!-- Sparkles -->
+            <g fill="#fff" class="ls-spark">
+              <polygon points="60,30 62,36 68,38 62,40 60,46 58,40 52,38 58,36"/>
+              <polygon points="245,32 247,38 253,40 247,42 245,48 243,42 237,40 243,38"/>
+              <polygon points="75,100 77,104 81,106 77,108 75,113 73,108 69,106 73,104"/>
+              <polygon points="250,95 252,100 256,102 252,104 250,109 248,104 244,102 248,100"/>
+            </g>
+          </svg>
+        </div>
         <div class="powered-by"><i class="fas fa-circle" style="font-size:.4rem;"></i> Powered by <span>Chitranshi Makeover</span></div>
         <h3 class="card-title">Professional Makeup Artist</h3>
         <p class="card-desc">Bridal, party &amp; occasion makeup by a trusted local artist — glam looks, HD finish, and personalised styling for your big day.</p>
@@ -746,7 +912,45 @@
       <!-- Card 3: Website / App -->
       <div class="service-card card-web tilt fi fi-up"
            style="--accent-c:#6366f1; --icon-bg:#e0e7ff; --icon-text:#3730a3;">
-        <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="card-art art-web">
+          <span class="card-art-live">LIVE</span>
+          <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- Code brackets backdrop -->
+            <text class="bracket-l" x="40" y="80" font-family="'JetBrains Mono', monospace" font-size="58" font-weight="700" fill="#fff" opacity="0.18">{</text>
+            <text class="bracket-r" x="260" y="80" font-family="'JetBrains Mono', monospace" font-size="58" font-weight="700" fill="#fff" opacity="0.18">}</text>
+            <!-- Laptop -->
+            <g class="laptop">
+              <!-- Screen -->
+              <rect x="105" y="30" width="110" height="68" rx="5" fill="#1e1b4b"/>
+              <rect x="105" y="30" width="110" height="68" rx="5" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.6"/>
+              <!-- Screen content -->
+              <rect x="112" y="37" width="96" height="8" rx="1" fill="#312e81"/>
+              <!-- Window buttons -->
+              <circle cx="117" cy="41" r="1.5" fill="#f87171"/>
+              <circle cx="122" cy="41" r="1.5" fill="#fcd34d"/>
+              <circle cx="127" cy="41" r="1.5" fill="#4ade80"/>
+              <!-- Code lines being typed -->
+              <line class="code-line cl1" x1="115" y1="55" x2="155" y2="55"/>
+              <line class="code-line cl2" x1="120" y1="65" x2="175" y2="65"/>
+              <line class="code-line cl3" x1="115" y1="75" x2="150" y2="75"/>
+              <!-- Static ghost lines -->
+              <line x1="115" y1="85" x2="200" y2="85" stroke="#fff" stroke-width="1.5" opacity="0.25"/>
+              <!-- Blinking cursor -->
+              <rect class="cursor-blink" x="202" y="81" width="2" height="8" fill="#fcd34d"/>
+              <!-- Base -->
+              <path d="M90 98 L230 98 L222 108 L98 108 Z" fill="#1e1b4b"/>
+              <path d="M90 98 L230 98 L222 108 L98 108 Z" fill="none" stroke="#fff" stroke-width="1" opacity="0.4"/>
+              <rect x="150" y="98" width="20" height="2" rx="1" fill="#312e81"/>
+            </g>
+            <!-- Sparkles -->
+            <g fill="#fcd34d" class="ls-spark">
+              <polygon points="30,30 32,36 38,38 32,40 30,46 28,40 22,38 28,36"/>
+              <polygon points="290,30 292,36 298,38 292,40 290,46 288,40 282,38 288,36"/>
+              <circle cx="40" cy="100" r="2.5"/>
+              <circle cx="280" cy="105" r="2.5"/>
+            </g>
+          </svg>
+        </div>
         <div class="powered-by"><i class="fas fa-circle" style="font-size:.4rem;"></i> Powered by <span>AK Creation</span></div>
         <h3 class="card-title">Personalized Website / App</h3>
         <p class="card-desc">Your custom digital presence — built fast, mobile-first, and designed to grow your business. Restaurants, shops, transport, portfolios &amp; more.</p>
