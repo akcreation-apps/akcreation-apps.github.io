@@ -44,6 +44,9 @@
     </div>
   </section>
 
+  <!-- Always-alive audio element (outside hidden main so iOS can prime it on first tap) -->
+  <audio id="bg-music" src="assets/music.mp3" loop preload="auto"></audio>
+
   <!-- ============== MAIN EXPERIENCE ============== -->
   <div id="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="aurora" aria-hidden="true">
@@ -166,11 +169,6 @@
     </section>
 
     <!-- MUSIC TOGGLE -->
-    <!--
-      Drop your song file at:  happy-bday-wiffy/assets/music.mp3
-      (any filename works — just update the src below)
-    -->
-    <audio id="bg-music" src="assets/music.mp3" loop preload="auto"></audio>
     <button id="music-toggle" class="music-toggle" type="button" aria-label="Play music">
       <span class="eq" aria-hidden="true">
         <span></span><span></span><span></span><span></span>

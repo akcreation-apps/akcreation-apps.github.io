@@ -198,52 +198,40 @@
     });
   }
 
-  // Auto-start music on first gesture — fresh user gesture, autoplay-safe (incl. iOS Safari).
-  // iOS requires the play() call to be synchronous inside the gesture handler, and the
-  // audio element to have been "touched" (load()) during that gesture.
+  // ============== AUTO-START MUSIC ON FIRST TOUCH ==============
+  // Fires on the VERY first tap anywhere on the page.
+  // audio.play() is called synchronously inside the handler — mandatory for iOS Safari.
   var musicArmed = false;
-  function armMusic() {
+  function armOnce(e) {
     if (musicArmed || !audio) return;
     musicArmed = true;
     try {
-      // iOS: priming the element inside the gesture unlocks it for later async play.
-      if (audio.readyState < 2) { audio.load(); }
       audio.muted = false;
-      if (CAN_FADE) audio.volume = 0;
+      // Sync play inside gesture — this is what iOS requires.
       var p = audio.play();
       if (p && typeof p.then === 'function') {
         p.then(function () {
           if (musicBtn) musicBtn.classList.add('playing');
           fadeTo(TARGET_VOLUME, 1200);
         }).catch(function () {
-          // if blocked, allow re-arm on next real tap
-          musicArmed = false;
+          musicArmed = false; // allow retry on next tap
         });
       } else {
         if (musicBtn) musicBtn.classList.add('playing');
         fadeTo(TARGET_VOLUME, 1200);
       }
-    } catch (e) {
+    } catch (err) {
       musicArmed = false;
     }
-    if (musicArmed) {
-      window.removeEventListener('scroll',      armMusic);
-      window.removeEventListener('wheel',       armMusic);
-      window.removeEventListener('touchstart',  armMusic);
-      window.removeEventListener('touchend',    armMusic);
-      window.removeEventListener('pointerdown', armMusic);
-      window.removeEventListener('click',       armMusic);
-      window.removeEventListener('keydown',     armMusic);
-    }
   }
-  // Cover every gesture type — touch, pointer, mouse, keyboard, scroll.
-  window.addEventListener('touchstart',  armMusic, { passive: true });
-  window.addEventListener('touchend',    armMusic, { passive: true });
-  window.addEventListener('pointerdown', armMusic, { passive: true });
-  window.addEventListener('click',       armMusic, { passive: true });
-  window.addEventListener('wheel',       armMusic, { passive: true });
-  window.addEventListener('scroll',      armMusic, { passive: true });
-  window.addEventListener('keydown',     armMusic);
+  // Register on DOCUMENT + capture phase so it fires even before other handlers.
+  // Capture phase = earliest possible — happens on literal first touch.
+  var armOpts = { capture: true, passive: true };
+  document.addEventListener('touchstart',  armOnce, armOpts);
+  document.addEventListener('pointerdown', armOnce, armOpts);
+  document.addEventListener('mousedown',   armOnce, armOpts);
+  document.addEventListener('click',       armOnce, armOpts);
+  document.addEventListener('keydown',     armOnce, { capture: true });
 
   // ============== PEEK BUTTON ==============
   if (peekBtn) {
