@@ -285,6 +285,17 @@ function renderWhoLine(t) {
   return `<div><b>Created by</b> ${escapeHtml(legacy)}</div>`;
 }
 
+// Customer reference the driver typed when logging the trip. Pure hint for
+// admin — never used to auto-create a customer record.
+function renderCustomerRef(t) {
+  const c = t.customerRef;
+  if (!c || (!c.name && !c.phone)) return '';
+  const parts = [];
+  if (c.name)  parts.push(escapeHtml(c.name));
+  if (c.phone) parts.push(`+91 ${escapeHtml(c.phone)}`);
+  return `<div><b>Customer (driver note)</b> ${parts.join(' · ')}</div>`;
+}
+
 function renderRow(t, opts) {
   const showEdit = !!(opts && opts.showEdit);
   const route = t.route || {};
@@ -304,6 +315,7 @@ function renderRow(t, opts) {
       ${renderWhoLine(t)}
       <div><b>Distance</b> ${escapeHtml(String(t.km ?? 0))} km</div>
       <div><b>Misc</b> ₹${escapeHtml(String(t.miscCost ?? 0))}</div>
+      ${renderCustomerRef(t)}
       ${t.notes ? `<div><b>Notes</b> ${escapeHtml(t.notes)}</div>` : ''}
     </div>
     <div class="row-actions">

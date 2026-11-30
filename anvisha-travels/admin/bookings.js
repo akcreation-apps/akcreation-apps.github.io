@@ -299,6 +299,15 @@ async function allocateBooking(db, b) {
   const vehicleOptions = vehicleReg.ids
     .map(id => ({ id, ...(vehicleReg.registry[id] || {}) }))
     .filter(v => v.status !== 'inactive' || v.id === currentVehicleId);
+  if (currentVehicleId && !vehicleOptions.some(v => v.id === currentVehicleId)) {
+    const snap = b.allocatedVehicle || {};
+    vehicleOptions.unshift({
+      id: currentVehicleId,
+      number: snap.number || currentVehicleId,
+      model: snap.model || '',
+      status: 'removed',
+    });
+  }
 
   const currentDriverUid = (b.allocatedDriver && b.allocatedDriver.uid) || '';
   const driverOptionsHtml = drivers.map(d =>
@@ -343,6 +352,8 @@ async function allocateBooking(db, b) {
             model: vr.model || null,
             capacity: vr.capacity != null ? vr.capacity : null,
           };
+        } else if (vehicleId === currentVehicleId && b.allocatedVehicle) {
+          vehicle = b.allocatedVehicle;
         }
       }
       return { driver: d, vehicle };
@@ -602,6 +613,18 @@ export async function openBookingModal(db, existing) {
   const vehicleOptions = vehicleReg.ids
     .map(id => ({ id, ...(vehicleReg.registry[id] || {}) }))
     .filter(v => v.status !== 'inactive' || v.id === currentVehicleId);
+  // If the booking's current vehicle has been deleted from the registry, keep it
+  // pinned in the dropdown using the booking's snapshot so editing doesn't
+  // silently blank it out.
+  if (currentVehicleId && !vehicleOptions.some(v => v.id === currentVehicleId)) {
+    const snap = b.allocatedVehicle || {};
+    vehicleOptions.unshift({
+      id: currentVehicleId,
+      number: snap.number || currentVehicleId,
+      model: snap.model || '',
+      status: 'removed',
+    });
+  }
   // Suggest "AT N" whenever the booking has no customer name yet — covers both
   // admin-created bookings AND web-submitted bookings (which arrive nameless).
   const suggestedName = cust.name ? cust.name : await suggestAtName(customers);
@@ -878,6 +901,9 @@ export async function openBookingModal(db, existing) {
             model: vr.model || null,
             capacity: vr.capacity != null ? vr.capacity : null,
           };
+        } else if (vehicleId === currentVehicleId && b.allocatedVehicle) {
+          // Vehicle deleted from registry — preserve the booking's snapshot.
+          allocatedVehicle = b.allocatedVehicle;
         }
       }
       return {
