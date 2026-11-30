@@ -9,6 +9,7 @@ import { renderBookings }  from './bookings.js';
 import { renderTrips }     from './trips.js';
 import { renderCustomers } from './customers.js';
 import { renderDrivers }   from './drivers.js';
+import { renderVehicles }  from './vehicles.js';
 import { renderExpenses }  from './expenses.js';
 import { renderBroadcast } from './broadcast.js';
 import { renderReferrals } from './referrals.js';
@@ -41,6 +42,7 @@ const ADMIN_TABS = [
   { key: 'expenses',   label: 'Expenses',   icon: 'fa-receipt',     render: renderExpenses },
   { key: 'customers',  label: 'Customers',  icon: 'fa-users',       render: renderCustomers },
   { key: 'drivers',    label: 'Drivers',    icon: 'fa-id-card',     render: renderDrivers },
+  { key: 'vehicles',   label: 'Vehicles',   icon: 'fa-car',         render: renderVehicles },
   { key: 'referrals',  label: 'Referrals',  icon: 'fa-user-tag',    render: renderReferrals },
   { key: 'broadcast',  label: 'Broadcast',  icon: 'fa-bullhorn',    render: renderBroadcast },
 ];

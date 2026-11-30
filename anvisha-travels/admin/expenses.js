@@ -52,7 +52,21 @@ export async function renderExpenses(ctx) {
     }
   } catch (_) { /* swallow */ }
 
-  renderForm(panel.querySelector('#ex-form'), db, drivers);
+  // ── Vehicle options (optional link; active only) ──
+  let vehicles = [];
+  try {
+    const meta = await getDoc(doc(db, COL.META, 'vehicles'));
+    if (meta.exists()) {
+      const data = meta.data();
+      const ids = data.ids || [];
+      const registry = data.registry || {};
+      vehicles = ids
+        .map(id => ({ id, ...(registry[id] || {}) }))
+        .filter(v => v.status !== 'inactive');
+    }
+  } catch (_) { /* swallow */ }
+
+  renderForm(panel.querySelector('#ex-form'), db, drivers, vehicles);
 
   // ── Filters ──
   const filters = [
@@ -117,7 +131,7 @@ export async function renderExpenses(ctx) {
   }
 }
 
-function renderForm(host, db, drivers) {
+function renderForm(host, db, drivers, vehicles) {
   const today = new Date().toISOString().slice(0, 10);
   host.innerHTML = `
     <div class="f-row cols-3">
@@ -135,6 +149,13 @@ function renderForm(host, db, drivers) {
         <label class="f-label" for="ex-amt">Amount (₹)</label>
         <input id="ex-amt" type="number" class="f-input" min="0" step="1" inputmode="numeric" placeholder="e.g. 500">
       </div>
+    </div>
+    <div class="f-group">
+      <label class="f-label" for="ex-vehicle">Vehicle <span class="text-muted-an" style="font-weight:400; letter-spacing:0;">— optional</span></label>
+      <select id="ex-vehicle" class="f-select">
+        <option value="">— None (company-wide) —</option>
+        ${(vehicles || []).map(v => `<option value="${escapeAttr(v.id)}">${escapeHtml(v.number || v.id)}${v.model ? ' · ' + escapeHtml(v.model) : ''}</option>`).join('')}
+      </select>
     </div>
     <div id="ex-extra"></div>
     <button id="ex-save" class="btn-an mt-8"><i class="fas fa-plus"></i> Add expense</button>
@@ -203,11 +224,16 @@ function renderForm(host, db, drivers) {
     try {
       window.avBusy('Saving expense…');
       const driverProfile = drivers.find(d => d.uid === driverUid);
+      const vehicleSel = host.querySelector('#ex-vehicle');
+      const vehicleId  = vehicleSel ? vehicleSel.value : '';
+      const vehicleProfile = vehicleId ? (vehicles || []).find(v => v.id === vehicleId) : null;
       await addDoc(collection(db, COL.EXPENSES), {
         category, date, amount, note,
         driver: category === 'salary' && driverProfile
           ? { uid: driverProfile.uid, name: driverProfile.name || '' }
           : null,
+        vehicleId: vehicleProfile ? vehicleProfile.id : null,
+        vehicleNumber: vehicleProfile ? (vehicleProfile.number || null) : null,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -226,12 +252,16 @@ function renderForm(host, db, drivers) {
 function renderRow(e) {
   const cat = CATEGORIES.find(c => c.key === e.category) || { label: e.category, icon: 'fa-coins' };
   const driver = e.driver && e.driver.name ? ` · ${escapeHtml(e.driver.name)}` : '';
+  const vehicleChip = e.vehicleNumber
+    ? `<span class="chip" title="Linked to vehicle"><i class="fas fa-car" aria-hidden="true"></i> ${escapeHtml(e.vehicleNumber)}</span>`
+    : '';
   return `
   <div class="row-card">
     <div class="row-top">
       <div class="flex-row flex-grow">
         <span class="chip"><i class="fas ${cat.icon}" aria-hidden="true"></i> ${cat.label}</span>
         <strong>${fmtINR(e.amount)}</strong>
+        ${vehicleChip}
         <span class="text-muted-an">${escapeHtml(fmtDate(e.date))}${driver}</span>
       </div>
     </div>

@@ -122,6 +122,8 @@ function renderRow(b) {
   const dest = b.destination ? `→ ${escapeHtml(b.destination)}` : '';
   const allocated = b.allocatedDriver && b.allocatedDriver.name
     ? `<div><b>Driver</b> ${escapeHtml(b.allocatedDriver.name)}${b.allocatedDriver.phone ? ' · ' + escapeHtml(b.allocatedDriver.phone) : ''}</div>` : '';
+  const vehicleLine = b.allocatedVehicle && b.allocatedVehicle.number
+    ? `<div><b>Vehicle</b> ${escapeHtml(b.allocatedVehicle.number)}${b.allocatedVehicle.model ? ' · ' + escapeHtml(b.allocatedVehicle.model) : ''}</div>` : '';
 
   // Customer-gated actions: Confirm + Allocate only appear once a phone is on file.
   const hasCustomer = !!(customer.phone);
@@ -148,6 +150,7 @@ function renderRow(b) {
       ${dest ? `<div><b>Route</b> ${dest}</div>` : ''}
       <div><b>Customer</b> ${customer.name ? escapeHtml(customer.name) : '<i class="text-muted-an">unidentified</i>'}${customer.phone ? ' · ' + escapeHtml(customer.phone) : ''}</div>
       ${allocated}
+      ${vehicleLine}
       ${b.fare ? `<div><b>Fare</b> ₹${escapeHtml(String(b.fare))}${fareSuffix(b)}</div>` : ''}
       ${b.fuel ? `<div><b>Fuel</b> ${escapeHtml(b.fuel.type || '—')} · ${b.fuel.qty != null ? escapeHtml(String(b.fuel.qty)) + ' · ' : ''}₹${escapeHtml(String(b.fuel.cost ?? 0))}</div>` : ''}
       ${b.referral ? `<div><b>Referral</b> ${escapeHtml(b.referral)}</div>` : ''}
@@ -271,7 +274,7 @@ We'll share driver details once allocated. Thank you for choosing Anvisha Travel
   }
 }
 
-// ── Allocate booking: pick driver → save → open WhatsApp to driver with details ──
+// ── Allocate booking: pick driver + vehicle → save → open WhatsApp to driver with details ──
 async function allocateBooking(db, b) {
   // Fetch drivers list
   let drivers = [];
@@ -290,17 +293,36 @@ async function allocateBooking(db, b) {
     return;
   }
 
-  const optionsHtml = drivers.map(d =>
-    `<option value="${escapeAttr(d.uid)}">${escapeHtml(d.name || d.uid.slice(0,8))}${d.phone ? ' · ' + escapeHtml(d.phone) : ''}</option>`
+  // Fetch vehicles — same "active + currently assigned if inactive" rule as the booking modal.
+  const vehicleReg = await loadVehiclesRegistry(db);
+  const currentVehicleId = (b.allocatedVehicle && b.allocatedVehicle.id) || '';
+  const vehicleOptions = vehicleReg.ids
+    .map(id => ({ id, ...(vehicleReg.registry[id] || {}) }))
+    .filter(v => v.status !== 'inactive' || v.id === currentVehicleId);
+
+  const currentDriverUid = (b.allocatedDriver && b.allocatedDriver.uid) || '';
+  const driverOptionsHtml = drivers.map(d =>
+    `<option value="${escapeAttr(d.uid)}"${d.uid === currentDriverUid ? ' selected' : ''}>${escapeHtml(d.name || d.uid.slice(0,8))}${d.phone ? ' · ' + escapeHtml(d.phone) : ''}</option>`
   ).join('');
 
+  const vehicleOptionsHtml = `
+    <option value="">— Not assigned —</option>
+    ${vehicleOptions.map(v => {
+      const label = `${v.number || v.id}${v.model ? ' · ' + v.model : ''}${v.status === 'inactive' ? ' · inactive' : ''}`;
+      return `<option value="${escapeAttr(v.id)}"${v.id === currentVehicleId ? ' selected' : ''}>${escapeHtml(label)}</option>`;
+    }).join('')}
+  `;
+
   const r = await Swal.fire({
-    title: 'Allocate to driver',
+    title: 'Allocate trip',
     html: `
       <div style="text-align:left;">
-        <p class="text-muted-an" style="font-size:13px;">Pick a driver. They'll receive the booking details on WhatsApp.</p>
+        <p class="text-muted-an" style="font-size:13px;">Pick a driver and the vehicle for this trip. The driver will receive the booking details on WhatsApp.</p>
         <label class="f-label" for="al-driver">Driver</label>
-        <select id="al-driver" class="f-select">${optionsHtml}</select>
+        <select id="al-driver" class="f-select" style="margin-bottom:10px;">${driverOptionsHtml}</select>
+        <label class="f-label" for="al-vehicle">Vehicle <span class="text-muted-an" style="font-weight:400;">— optional</span></label>
+        <select id="al-vehicle" class="f-select">${vehicleOptionsHtml}</select>
+        ${vehicleOptions.length === 0 ? `<div class="text-muted-an" style="font-size:12px; margin-top:4px;">Add vehicles in the Vehicles tab to assign one here.</div>` : ''}
       </div>
     `,
     showCancelButton: true,
@@ -309,11 +331,25 @@ async function allocateBooking(db, b) {
       const uid = document.getElementById('al-driver').value;
       const d = drivers.find(x => x.uid === uid);
       if (!d) { Swal.showValidationMessage('Pick a driver'); return false; }
-      return d;
+      const vehicleId = document.getElementById('al-vehicle').value;
+      let vehicle = null;
+      if (vehicleId) {
+        const vr = vehicleReg.registry[vehicleId];
+        if (vr) {
+          vehicle = {
+            id: vehicleId,
+            number: vr.number || null,
+            type: vr.type || null,
+            model: vr.model || null,
+            capacity: vr.capacity != null ? vr.capacity : null,
+          };
+        }
+      }
+      return { driver: d, vehicle };
     },
   });
   if (!r.isConfirmed) return;
-  const driver = r.value;
+  const { driver, vehicle } = r.value;
   const driverPhone = normalisePhone(driver.phone);
 
   window.avBusy('Saving — please wait…');
@@ -321,6 +357,7 @@ async function allocateBooking(db, b) {
     await updateDoc(doc(db, COL.BOOKINGS, b.id), {
       status: 'allocated',
       allocatedDriver: { uid: driver.uid, name: driver.name || '', phone: driver.phone || '' },
+      allocatedVehicle: vehicle,
       allocatedAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     });
@@ -340,12 +377,15 @@ async function allocateBooking(db, b) {
   const custFriendly = displayName(b.customer && b.customer.name);
   const cust = custFriendly ? `\nCustomer: ${custFriendly}` : '';
   const phone = (b.customer && b.customer.phone) ? `\nCustomer phone: +91${normalisePhone(b.customer.phone)}` : '';
+  const vehLine = vehicle && vehicle.number
+    ? `\nVehicle: ${vehicle.number}${vehicle.model ? ' (' + vehicle.model + ')' : ''}`
+    : '';
   const text =
 `🚖 New trip allocated — Anvisha Travels
 
 Date: ${fmtDate(b.date)}
 Time: ${fmtTimeLabel(b.time)}
-Passengers: ${b.passengers}${dest}${fare}${cust}${phone}
+Passengers: ${b.passengers}${dest}${fare}${cust}${phone}${vehLine}
 
 Please confirm pickup with the customer. Drive safe.`;
   // Save succeeded — spinner stays visible until the wa.me navigation kicks in.
@@ -353,10 +393,8 @@ Please confirm pickup with the customer. Drive safe.`;
 }
 
 // ── Share driver details with the customer (post-allocation) ──
-// Cab number is hardcoded for v1 — switch to per-trip / per-driver lookup
-// once Anvisha runs more than one vehicle.
-const CAB_NUMBER = 'OD 02 DQ 7999';
-
+// Cab number comes from the booking's allocated vehicle (set in the booking
+// modal). Falls back to "TBD" when no vehicle is attached.
 async function shareDriverDetails(b) {
   if (!b.allocatedDriver || !b.allocatedDriver.uid) {
     Swal.fire('Not allocated', 'Allocate a driver first, then share their details.', 'info');
@@ -367,6 +405,7 @@ async function shareDriverDetails(b) {
   const friendly = displayName(b.customer && b.customer.name);
   const driverName  = b.allocatedDriver.name  || 'Your driver';
   const driverPhone = b.allocatedDriver.phone ? `+91 ${normalisePhone(b.allocatedDriver.phone)}` : '—';
+  const cabNumber   = (b.allocatedVehicle && b.allocatedVehicle.number) || 'TBD';
   const text =
 `Hi${friendly ? ' ' + friendly : ''}! 🚖
 
@@ -374,7 +413,7 @@ Your driver for ${fmtDate(b.date)} at ${fmtTimeLabel(b.time)}:
 
 👤 *Driver:* ${driverName}
 📞 *Phone:* ${driverPhone}
-🚘 *Cab no:* ${CAB_NUMBER}
+🚘 *Cab no:* ${cabNumber}
 
 You can call the driver directly for any pickup-time questions. Safe travels — Team Anvisha Travels.`;
   const r = await Swal.fire({
@@ -540,11 +579,29 @@ async function loadAllPlacesForBookingModal(db) {
   return _bookingPlacesCache;
 }
 
+async function loadVehiclesRegistry(db) {
+  try {
+    const meta = await getDoc(doc(db, COL.META, 'vehicles'));
+    if (!meta.exists()) return { ids: [], registry: {} };
+    const data = meta.data();
+    return { ids: Array.isArray(data.ids) ? data.ids : [], registry: data.registry || {} };
+  } catch (_) {
+    return { ids: [], registry: {} };
+  }
+}
+
 export async function openBookingModal(db, existing) {
   const isEdit = !!existing;
   const b = existing || {};
   const cust = b.customer || {};
   const customers = await loadAllCustomers(db);
+  const vehicleReg = await loadVehiclesRegistry(db);
+  const currentVehicleId = (b.allocatedVehicle && b.allocatedVehicle.id) || '';
+  // Show active vehicles + the currently assigned one (even if inactive) so
+  // edits don't silently drop a historical assignment.
+  const vehicleOptions = vehicleReg.ids
+    .map(id => ({ id, ...(vehicleReg.registry[id] || {}) }))
+    .filter(v => v.status !== 'inactive' || v.id === currentVehicleId);
   // Suggest "AT N" whenever the booking has no customer name yet — covers both
   // admin-created bookings AND web-submitted bookings (which arrive nameless).
   const suggestedName = cust.name ? cust.name : await suggestAtName(customers);
@@ -650,6 +707,17 @@ export async function openBookingModal(db, existing) {
           <label class="f-label" for="bm-fqty">Fuel qty (L / kg) <span class="text-muted-an" style="font-weight:400; letter-spacing:0;">— optional</span></label>
           <input id="bm-fqty" type="number" class="f-input" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 4.5" value="${b.fuel && b.fuel.qty != null ? escapeAttr(String(b.fuel.qty)) : ''}">
         </div>
+      </div>
+      <div class="f-group mb-12">
+        <label class="f-label" for="bm-vehicle">Vehicle <span class="text-muted-an" style="font-weight:400; letter-spacing:0;">— optional</span></label>
+        <select id="bm-vehicle" class="f-select">
+          <option value="">— Not assigned —</option>
+          ${vehicleOptions.map(v => {
+            const label = `${v.number || v.id}${v.model ? ' · ' + v.model : ''}${v.status === 'inactive' ? ' · inactive' : ''}`;
+            return `<option value="${escapeAttr(v.id)}"${v.id === currentVehicleId ? ' selected' : ''}>${escapeHtml(label)}</option>`;
+          }).join('')}
+        </select>
+        ${vehicleOptions.length === 0 ? `<div class="text-muted-an" style="font-size:12px; margin-top:4px;">Add vehicles in the Vehicles tab to assign one here.</div>` : ''}
       </div>
     </form>
   `;
@@ -798,6 +866,20 @@ export async function openBookingModal(db, existing) {
       }
       const fuel = (fcost == null) ? null : { type: ftype || null, qty: fqty, cost: fcost };
       const referral = document.getElementById('bm-referral').value.trim() || null;
+      const vehicleId = document.getElementById('bm-vehicle').value;
+      let allocatedVehicle = null;
+      if (vehicleId) {
+        const vr = vehicleReg.registry[vehicleId];
+        if (vr) {
+          allocatedVehicle = {
+            id: vehicleId,
+            number: vr.number || null,
+            type: vr.type || null,
+            model: vr.model || null,
+            capacity: vr.capacity != null ? vr.capacity : null,
+          };
+        }
+      }
       return {
         date, time, passengers: pax,
         destination: document.getElementById('bm-dest').value.trim() || null,
@@ -813,6 +895,7 @@ export async function openBookingModal(db, existing) {
         collectedAmount,
         fuel,
         referral,
+        allocatedVehicle,
       };
     },
   });

@@ -1,5 +1,5 @@
 import { COL } from '../firebase-config.js';
-import { collection, getDocs } from 'https://www.gstatic.com/firebasejs/9.20.0/firebase-firestore.js';
+import { collection, getDocs, doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.20.0/firebase-firestore.js';
 import {
   fmtINR, fmtNum, toDateSafe, startOfDay, startOfMonth, addDays, groupBy, topN,
   chartPalette, applyChartGlobalDefaults, wireStatsBlockResize,
@@ -82,6 +82,11 @@ export async function renderDashboard(ctx) {
       ${kpi('completed', 'Completed trips')}
       ${kpi('km',        'Distance (km)')}
       ${kpi('aov',       'Avg fare / trip')}
+    </div>
+
+    <h3 class="card-title mb-12" style="margin-top:18px;">Vehicle-wise P&amp;L</h3>
+    <div class="kpi-grid" id="veh-pnl-grid">
+      <div class="empty" style="grid-column:1/-1;"><i class="fas fa-car-side"></i> Loading vehicle breakdown…</div>
     </div>
 
     <h3 class="card-title mb-12" style="margin-top:18px;">Payments</h3>
@@ -183,14 +188,17 @@ export async function renderDashboard(ctx) {
   });
 
   // ── Load everything once ──
-  let bookings = [], trips = [], expenses = [];
+  let bookings = [], trips = [], expenses = [], vehiclesMeta = { ids: [], registry: {} };
   try {
     window.avBusy('Loading analytics…');
-    [bookings, trips, expenses] = await Promise.all([
+    const [bk, tr, ex, vh] = await Promise.all([
       getDocs(collection(db, COL.BOOKINGS)).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))),
       getDocs(collection(db, COL.TRIPS   )).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))),
       getDocs(collection(db, COL.EXPENSES)).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))),
+      getDoc(doc(db, COL.META, 'vehicles')).then(sn => sn.exists() ? sn.data() : { ids: [], registry: {} }).catch(() => ({ ids: [], registry: {} })),
     ]);
+    bookings = bk; trips = tr; expenses = ex;
+    vehiclesMeta = { ids: Array.isArray(vh.ids) ? vh.ids : [], registry: vh.registry || {} };
     window.avDone();
   } catch (e) {
     window.avDone();
@@ -267,6 +275,9 @@ export async function renderDashboard(ctx) {
       pendingCard.style.borderColor = anyOwed ? 'rgba(239,68,68,0.45)' : 'rgba(34,197,94,0.45)';
       pendingCard.style.background  = anyOwed ? 'rgba(239,68,68,0.06)' : 'rgba(34,197,94,0.06)';
     }
+
+    // ── Vehicle-wise P&L ──
+    renderVehiclePnl(bkInRange, exInRange, vehiclesMeta);
 
     // Clear old charts before re-drawing
     charts.forEach(c => { try { c.destroy(); } catch (_) {} });
@@ -523,6 +534,76 @@ export async function renderDashboard(ctx) {
 
     wireStatsBlockResize(charts);
   }
+}
+
+function renderVehiclePnl(bookingsInRange, expensesInRange, vehiclesMeta) {
+  const host = document.getElementById('veh-pnl-grid');
+  if (!host) return;
+
+  const registry = vehiclesMeta.registry || {};
+  const buckets = new Map();
+  const bucket = key => {
+    let b = buckets.get(key);
+    if (!b) { b = { earnings: 0, fuel: 0, tagged: 0 }; buckets.set(key, b); }
+    return b;
+  };
+
+  // Earnings = fare on completed bookings. Fuel always counts as an expense
+  // against whichever vehicle served the booking, even if the booking isn't
+  // completed yet (fuel was spent either way).
+  for (const b of bookingsInRange) {
+    const key = (b.allocatedVehicle && b.allocatedVehicle.id) || '__unassigned__';
+    const bk = bucket(key);
+    if (b.status === 'completed') bk.earnings += Number(b.fare || 0);
+    bk.fuel += Number((b.fuel && b.fuel.cost) || 0);
+  }
+  for (const e of expensesInRange) {
+    const key = e.vehicleId || '__unassigned__';
+    bucket(key).tagged += Number(e.amount || 0);
+  }
+
+  // Always surface every known active vehicle so the admin sees zero-activity
+  // ones too. Inactive vehicles only show if they had activity in range.
+  (vehiclesMeta.ids || []).forEach(id => {
+    const v = registry[id] || {};
+    if (!buckets.has(id) && v.status !== 'inactive') bucket(id);
+  });
+
+  const entries = Array.from(buckets.entries()).map(([key, agg]) => {
+    const v = key === '__unassigned__' ? null : (registry[key] || null);
+    const label = key === '__unassigned__'
+      ? 'Unassigned'
+      : (v && v.number) ? v.number : (key.slice(0, 10));
+    const net = agg.earnings - agg.fuel - agg.tagged;
+    return { key, label, agg, net };
+  });
+
+  // Hide no-activity unassigned bucket; keep known vehicles visible.
+  const visible = entries.filter(e => e.key !== '__unassigned__' || e.agg.earnings || e.agg.fuel || e.agg.tagged);
+  visible.sort((a, b) => b.net - a.net);
+
+  if (!visible.length) {
+    host.innerHTML = `<div class="empty" style="grid-column:1/-1;"><i class="fas fa-car-side"></i> No vehicles with activity yet. Add vehicles in the Vehicles tab and assign one to a booking.</div>`;
+    return;
+  }
+
+  host.innerHTML = visible.map(e => {
+    const expTotal = e.agg.fuel + e.agg.tagged;
+    const borderColor = e.net >= 0 ? 'rgba(34,197,94,0.45)' : 'rgba(239,68,68,0.45)';
+    const bg          = e.net >= 0 ? 'rgba(34,197,94,0.06)' : 'rgba(239,68,68,0.06)';
+    return `
+      <div class="kpi" style="border-color:${borderColor}; background:${bg};">
+        <div class="kpi-label">${escapeHtmlDash(e.label)}</div>
+        <div class="kpi-value">${fmtINR(e.net)}</div>
+        <div class="kpi-sub">Earn ${fmtINR(e.agg.earnings)} · Exp ${fmtINR(expTotal)}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function escapeHtmlDash(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
 function kpi(id, label, extraId) {
