@@ -66,7 +66,15 @@ export async function renderDashboard(ctx) {
   panel.innerHTML = `
     <h2 class="section-title"><i class="fas fa-chart-line"></i> Dashboard</h2>
 
-    <div class="filter-bar" id="db-range" style="margin-bottom:14px;"></div>
+    <div class="flex-row" style="gap:12px; flex-wrap:wrap; align-items:flex-end; margin-bottom:14px;">
+      <div class="f-group" style="min-width:220px;">
+        <label class="f-label" for="db-vehicle">Vehicle</label>
+        <select id="db-vehicle" class="f-select">
+          <option value="">All vehicles</option>
+        </select>
+      </div>
+      <div class="filter-bar" id="db-range" style="margin:0;"></div>
+    </div>
 
     <h3 class="card-title mb-12" style="margin-top:4px;">Profit &amp; Loss</h3>
     <div class="kpi-grid" id="pnl-kpis">
@@ -82,11 +90,6 @@ export async function renderDashboard(ctx) {
       ${kpi('completed', 'Completed trips')}
       ${kpi('km',        'Distance (km)')}
       ${kpi('aov',       'Avg fare / trip')}
-    </div>
-
-    <h3 class="card-title mb-12" style="margin-top:18px;">Vehicle-wise P&amp;L</h3>
-    <div class="kpi-grid" id="veh-pnl-grid">
-      <div class="empty" style="grid-column:1/-1;"><i class="fas fa-car-side"></i> Loading vehicle breakdown…</div>
     </div>
 
     <h3 class="card-title mb-12" style="margin-top:18px;">Payments</h3>
@@ -206,6 +209,34 @@ export async function renderDashboard(ctx) {
     return;
   }
 
+  // ── Vehicle filter ──
+  state.vehicleId = '';
+  const vehicleSelect = panel.querySelector('#db-vehicle');
+  (vehiclesMeta.ids || []).forEach(id => {
+    const v = (vehiclesMeta.registry || {})[id] || {};
+    const label = `${v.number || id}${v.model ? ' · ' + v.model : ''}${v.status === 'inactive' ? ' · inactive' : ''}`;
+    const opt = document.createElement('option');
+    opt.value = id;
+    opt.textContent = label;
+    vehicleSelect.appendChild(opt);
+  });
+  // Keep an "Unassigned" bucket available so admin can audit bookings/expenses
+  // not yet tagged to a vehicle.
+  const unassignedOpt = document.createElement('option');
+  unassignedOpt.value = '__unassigned__';
+  unassignedOpt.textContent = 'Unassigned';
+  vehicleSelect.appendChild(unassignedOpt);
+  vehicleSelect.addEventListener('change', () => {
+    state.vehicleId = vehicleSelect.value;
+    compute();
+  });
+
+  // Booking → vehicle id lookup (used to filter trips by vehicle via bookingId).
+  const bookingVehicleMap = new Map();
+  bookings.forEach(b => {
+    bookingVehicleMap.set(b.id, (b.allocatedVehicle && b.allocatedVehicle.id) || '__unassigned__');
+  });
+
   const charts = [];
   compute();
 
@@ -216,14 +247,41 @@ export async function renderDashboard(ctx) {
     return d >= state.range.from && d < state.range.to;
   }
 
+  function matchesVehicle(rec, kind) {
+    const vid = state.vehicleId;
+    if (!vid) return true; // "All vehicles"
+    if (kind === 'booking') {
+      const key = (rec.allocatedVehicle && rec.allocatedVehicle.id) || '__unassigned__';
+      return key === vid;
+    }
+    if (kind === 'expense') {
+      const key = rec.vehicleId || '__unassigned__';
+      return key === vid;
+    }
+    if (kind === 'trip') {
+      // Trips inherit the vehicle from their linked booking. Untied trips
+      // are treated as "Unassigned".
+      const key = rec.bookingId ? (bookingVehicleMap.get(rec.bookingId) || '__unassigned__') : '__unassigned__';
+      return key === vid;
+    }
+    return true;
+  }
+
   function compute() {
-    // Slice everything for the active range.
-    const bkInRange = bookings.filter(b => inRange(b, 'completedAt') || inRange(b, 'createdAt'));
-    const trInRange = trips.filter(t => inRange(t, 'createdAt'));
-    const exInRange = expenses.filter(e => inRange(e, 'date'));
+    // Scope the full datasets by the vehicle filter first, then slice by date
+    // where needed. All chart/KPI math below uses these scoped locals — never
+    // the outer `bookings`/`trips`/`expenses` — so the vehicle picker affects
+    // every tile and chart on the dashboard.
+    const bookingsV = bookings.filter(b => matchesVehicle(b, 'booking'));
+    const tripsV    = trips.filter(t => matchesVehicle(t, 'trip'));
+    const expensesV = expenses.filter(e => matchesVehicle(e, 'expense'));
+
+    const bkInRange = bookingsV.filter(b => inRange(b, 'completedAt') || inRange(b, 'createdAt'));
+    const trInRange = tripsV.filter(t => inRange(t, 'createdAt'));
+    const exInRange = expensesV.filter(e => inRange(e, 'date'));
 
     // ── Revenue: fare from completed bookings ──
-    const completedBookings = bookings.filter(b => (b.status === 'completed') && (inRange(b, 'completedAt') || inRange(b, 'createdAt')));
+    const completedBookings = bookingsV.filter(b => (b.status === 'completed') && (inRange(b, 'completedAt') || inRange(b, 'createdAt')));
     const revenue = completedBookings.reduce((a, b) => a + Number(b.fare || 0), 0);
 
     // ── Direct costs: fuel from bookings + misc from trips ──
@@ -276,9 +334,6 @@ export async function renderDashboard(ctx) {
       pendingCard.style.background  = anyOwed ? 'rgba(239,68,68,0.06)' : 'rgba(34,197,94,0.06)';
     }
 
-    // ── Vehicle-wise P&L ──
-    renderVehiclePnl(bkInRange, exInRange, vehiclesMeta);
-
     // Clear old charts before re-drawing
     charts.forEach(c => { try { c.destroy(); } catch (_) {} });
     charts.length = 0;
@@ -301,18 +356,18 @@ export async function renderDashboard(ctx) {
       }
 
       const revByMonth = months.map(m =>
-        bookings.filter(b => b.status === 'completed').reduce((a, b) => {
+        bookingsV.filter(b => b.status === 'completed').reduce((a, b) => {
           const d = toDateSafe(b.completedAt) || toDateSafe(b.createdAt);
           return inMonth(d, m) ? a + Number(b.fare || 0) : a;
         }, 0)
       );
       const directByMonth = months.map(m => {
-        const fuelPart = bookings.reduce((a, b) => {
+        const fuelPart = bookingsV.reduce((a, b) => {
           const d = toDateSafe(b.completedAt) || toDateSafe(b.createdAt) || (b.date && new Date(b.date));
           if (!inMonth(d, m)) return a;
           return a + Number((b.fuel && b.fuel.cost) || 0);
         }, 0);
-        const miscPart = trips.reduce((a, t) => {
+        const miscPart = tripsV.reduce((a, t) => {
           const d = toDateSafe(t.createdAt) || (t.date && new Date(t.date));
           if (!inMonth(d, m)) return a;
           return a + Number(t.miscCost || 0);
@@ -320,7 +375,7 @@ export async function renderDashboard(ctx) {
         return fuelPart + miscPart;
       });
       const opexByMonth = months.map(m =>
-        expenses.reduce((a, e) => {
+        expensesV.reduce((a, e) => {
           const d = (e.date && new Date(e.date)) || toDateSafe(e.createdAt);
           return inMonth(d, m) ? a + Number(e.amount || 0) : a;
         }, 0)
@@ -362,7 +417,7 @@ export async function renderDashboard(ctx) {
 
       const cumThis = new Array(daysInThisMonth).fill(0);
       const cumLast = new Array(daysInThisMonth).fill(0);
-      for (const b of bookings) {
+      for (const b of bookingsV) {
         if (b.status !== 'completed') continue;
         const t = toDateSafe(b.completedAt) || toDateSafe(b.createdAt);
         if (!t) continue;
@@ -534,76 +589,6 @@ export async function renderDashboard(ctx) {
 
     wireStatsBlockResize(charts);
   }
-}
-
-function renderVehiclePnl(bookingsInRange, expensesInRange, vehiclesMeta) {
-  const host = document.getElementById('veh-pnl-grid');
-  if (!host) return;
-
-  const registry = vehiclesMeta.registry || {};
-  const buckets = new Map();
-  const bucket = key => {
-    let b = buckets.get(key);
-    if (!b) { b = { earnings: 0, fuel: 0, tagged: 0 }; buckets.set(key, b); }
-    return b;
-  };
-
-  // Earnings = fare on completed bookings. Fuel always counts as an expense
-  // against whichever vehicle served the booking, even if the booking isn't
-  // completed yet (fuel was spent either way).
-  for (const b of bookingsInRange) {
-    const key = (b.allocatedVehicle && b.allocatedVehicle.id) || '__unassigned__';
-    const bk = bucket(key);
-    if (b.status === 'completed') bk.earnings += Number(b.fare || 0);
-    bk.fuel += Number((b.fuel && b.fuel.cost) || 0);
-  }
-  for (const e of expensesInRange) {
-    const key = e.vehicleId || '__unassigned__';
-    bucket(key).tagged += Number(e.amount || 0);
-  }
-
-  // Always surface every known active vehicle so the admin sees zero-activity
-  // ones too. Inactive vehicles only show if they had activity in range.
-  (vehiclesMeta.ids || []).forEach(id => {
-    const v = registry[id] || {};
-    if (!buckets.has(id) && v.status !== 'inactive') bucket(id);
-  });
-
-  const entries = Array.from(buckets.entries()).map(([key, agg]) => {
-    const v = key === '__unassigned__' ? null : (registry[key] || null);
-    const label = key === '__unassigned__'
-      ? 'Unassigned'
-      : (v && v.number) ? v.number : (key.slice(0, 10));
-    const net = agg.earnings - agg.fuel - agg.tagged;
-    return { key, label, agg, net };
-  });
-
-  // Hide no-activity unassigned bucket; keep known vehicles visible.
-  const visible = entries.filter(e => e.key !== '__unassigned__' || e.agg.earnings || e.agg.fuel || e.agg.tagged);
-  visible.sort((a, b) => b.net - a.net);
-
-  if (!visible.length) {
-    host.innerHTML = `<div class="empty" style="grid-column:1/-1;"><i class="fas fa-car-side"></i> No vehicles with activity yet. Add vehicles in the Vehicles tab and assign one to a booking.</div>`;
-    return;
-  }
-
-  host.innerHTML = visible.map(e => {
-    const expTotal = e.agg.fuel + e.agg.tagged;
-    const borderColor = e.net >= 0 ? 'rgba(34,197,94,0.45)' : 'rgba(239,68,68,0.45)';
-    const bg          = e.net >= 0 ? 'rgba(34,197,94,0.06)' : 'rgba(239,68,68,0.06)';
-    return `
-      <div class="kpi" style="border-color:${borderColor}; background:${bg};">
-        <div class="kpi-label">${escapeHtmlDash(e.label)}</div>
-        <div class="kpi-value">${fmtINR(e.net)}</div>
-        <div class="kpi-sub">Earn ${fmtINR(e.agg.earnings)} · Exp ${fmtINR(expTotal)}</div>
-      </div>
-    `;
-  }).join('');
-}
-
-function escapeHtmlDash(s) {
-  if (s == null) return '';
-  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
 function kpi(id, label, extraId) {
