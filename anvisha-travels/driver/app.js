@@ -371,13 +371,18 @@ async function renderEarnings(ctx) {
     <div class="kpi-grid" id="dr-earn-kpis">
       ${kpi('paid_count',    'Paid trips')}
       ${kpi('pending_count', 'Pending trips')}
-      ${kpi('paid_amt',      'Received (₹)')}
-      ${kpi('pending_amt',   'Outstanding (₹)')}
     </div>
-    <h3 class="section-title" style="font-size:14px; margin-top:18px;"><i class="fas fa-list"></i> Allocated to me</h3>
-    <div id="de-list" class="row-list"></div>
+    <div class="flex-row" style="justify-content:space-between; align-items:center; gap:8px; margin-top:18px; flex-wrap:wrap;">
+      <h3 class="section-title" style="font-size:14px; margin:0;"><i class="fas fa-list"></i> Allocated to me</h3>
+      <label class="flex-row" style="gap:6px; font-size:13px; cursor:pointer;">
+        <input id="de-pending-only" type="checkbox" style="cursor:pointer;">
+        <span>Show pending only</span>
+      </label>
+    </div>
+    <div id="de-list" class="row-list mt-8"></div>
   `;
   const list = panel.querySelector('#de-list');
+  const pendingToggle = panel.querySelector('#de-pending-only');
   list.innerHTML = `<div class="empty"><i class="fas fa-spinner fa-spin"></i> Loading…</div>`;
   let bookings = [];
   try {
@@ -398,19 +403,28 @@ async function renderEarnings(ctx) {
   const completed = bookings.filter(b => b.status === 'completed');
   const paid     = completed.filter(b => !!b.paid);
   const pending  = completed.filter(b => !b.paid);
-  const paidAmt    = paid.reduce((a, b) => a + Number(b.fare || 0), 0);
-  const pendingAmt = pending.reduce((a, b) => a + Number(b.fare || 0), 0);
-
   setKpi('paid_count',    fmtNum(paid.length));
   setKpi('pending_count', fmtNum(pending.length));
-  setKpi('paid_amt',      fmtINR(paidAmt));
-  setKpi('pending_amt',   fmtINR(pendingAmt));
 
-  if (!bookings.length) {
-    list.innerHTML = `<div class="empty"><i class="far fa-folder-open"></i> No bookings allocated to you yet.</div>`;
-    return;
+  function renderList() {
+    if (!bookings.length) {
+      list.innerHTML = `<div class="empty"><i class="far fa-folder-open"></i> No bookings allocated to you yet.</div>`;
+      return;
+    }
+    const pendingOnly = pendingToggle.checked;
+    // "Pending" = completed trips still awaiting payment. Mirrors the KPI
+    // bucket above so the on-screen total always matches the "Pending" count.
+    const rows = pendingOnly
+      ? bookings.filter(b => b.status === 'completed' && !b.paid)
+      : bookings;
+    if (!rows.length) {
+      list.innerHTML = `<div class="empty"><i class="fas fa-circle-check"></i> No pending payments. All caught up!</div>`;
+      return;
+    }
+    list.innerHTML = rows.map(renderEarningsRow).join('');
   }
-  list.innerHTML = bookings.map(renderEarningsRow).join('');
+  pendingToggle.addEventListener('change', renderList);
+  renderList();
 }
 
 function renderEarningsRow(b) {

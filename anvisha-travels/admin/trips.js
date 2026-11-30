@@ -184,6 +184,16 @@ async function renderDriverForm(host, db, ctx) {
     </div>
     <div class="f-row cols-2">
       <div class="f-group">
+        <label class="f-label" for="dt-cust-name">Customer name <span class="text-muted-an" style="font-weight:400;">— optional</span></label>
+        <input id="dt-cust-name" type="text" class="f-input" placeholder="For admin reference only" autocomplete="off">
+      </div>
+      <div class="f-group">
+        <label class="f-label" for="dt-cust-phone">Customer mobile <span class="text-muted-an" style="font-weight:400;">— optional</span></label>
+        <input id="dt-cust-phone" type="tel" class="f-input" placeholder="10 digits" inputmode="numeric" autocomplete="off">
+      </div>
+    </div>
+    <div class="f-row cols-2">
+      <div class="f-group">
         <label class="f-label" for="dt-misc">Misc (toll/parking ₹)</label>
         <input id="dt-misc" type="number" class="f-input" min="0" step="1" inputmode="numeric" placeholder="0">
       </div>
@@ -219,7 +229,7 @@ async function renderDriverForm(host, db, ctx) {
       Swal.fire({ icon: 'success', title: 'Trip logged', timer: 1400, showConfirmButton: false });
       // Reset trip-specific fields but keep date AND source (drivers usually
       // depart from the same town all day — re-typing it is friction).
-      ['dt-km','dt-dst','dt-misc','dt-notes'].forEach(id => host.querySelector('#' + id).value = '');
+      ['dt-km','dt-dst','dt-cust-name','dt-cust-phone','dt-misc','dt-notes'].forEach(id => host.querySelector('#' + id).value = '');
     } catch (e) {
       window.avDone();
       Swal.fire('Save failed', e.message || String(e), 'error');
@@ -234,16 +244,24 @@ function collectDriverForm(host) {
   const dst      = host.querySelector('#dt-dst').value.trim();
   const misc     = parseFloat(host.querySelector('#dt-misc').value) || 0;
   const notes    = host.querySelector('#dt-notes').value.trim();
+  const custName  = host.querySelector('#dt-cust-name').value.trim();
+  const custPhone = host.querySelector('#dt-cust-phone').value.replace(/\D/g, '').slice(-10);
 
   if (!date || isNaN(km) || km <= 0 || !src || !dst) {
     Swal.fire('Missing fields', 'Please fill date, km and route.', 'warning');
     return null;
   }
+  // Customer fields are a reference hint for admin — they never auto-create
+  // a customer record. Only persisted when the driver actually typed something.
+  const customerRef = (custName || custPhone)
+    ? { name: custName || null, phone: custPhone || null }
+    : null;
   return {
     date, km,
     route: { source: src, destination: dst },
     miscCost: misc,
     notes: notes || null,
+    customerRef,
   };
 }
 
