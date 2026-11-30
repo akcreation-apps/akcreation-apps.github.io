@@ -425,6 +425,10 @@ async function openTripLogModal(db, ctx, isAdmin) {
           <div class="f-group" style="position:relative;"><label class="f-label" for="tlm-dst">Destination</label><input id="tlm-dst" type="text" class="f-input" autocomplete="off"></div>
         </div>
         <div class="f-row cols-2">
+          <div class="f-group"><label class="f-label" for="tlm-cust-name">Customer name <span class="text-muted-an" style="font-weight:400;">— optional</span></label><input id="tlm-cust-name" type="text" class="f-input" placeholder="Reference only" autocomplete="off"></div>
+          <div class="f-group"><label class="f-label" for="tlm-cust-phone">Customer mobile <span class="text-muted-an" style="font-weight:400;">— optional</span></label><input id="tlm-cust-phone" type="tel" class="f-input" placeholder="10 digits" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="f-row cols-2">
           <div class="f-group"><label class="f-label" for="tlm-misc">Misc ₹</label><input id="tlm-misc" type="number" class="f-input" min="0" inputmode="numeric"></div>
           <div class="f-group"><label class="f-label" for="tlm-notes">Notes</label><input id="tlm-notes" type="text" class="f-input"></div>
         </div>
@@ -439,11 +443,17 @@ async function openTripLogModal(db, ctx, isAdmin) {
         Swal.showValidationMessage('Fill date, km and route');
         return false;
       }
+      const custName  = document.getElementById('tlm-cust-name').value.trim();
+      const custPhone = document.getElementById('tlm-cust-phone').value.replace(/\D/g, '').slice(-10);
+      const customerRef = (custName || custPhone)
+        ? { name: custName || null, phone: custPhone || null }
+        : null;
       return {
         date, km,
         route: { source: src, destination: dst },
         miscCost: parseFloat(document.getElementById('tlm-misc').value) || 0,
         notes: document.getElementById('tlm-notes').value.trim() || null,
+        customerRef,
       };
     },
   });
@@ -488,6 +498,10 @@ async function openTripEditModal(db, trip) {
           <div class="f-group" style="position:relative;"><label class="f-label" for="tem-dst">Destination</label><input id="tem-dst" type="text" class="f-input" autocomplete="off" value="${escapeAttr(route.destination || '')}"></div>
         </div>
         <div class="f-row cols-2">
+          <div class="f-group"><label class="f-label" for="tem-cust-name">Customer name <span class="text-muted-an" style="font-weight:400;">— optional</span></label><input id="tem-cust-name" type="text" class="f-input" autocomplete="off" value="${escapeAttr((trip.customerRef && trip.customerRef.name) || '')}"></div>
+          <div class="f-group"><label class="f-label" for="tem-cust-phone">Customer mobile <span class="text-muted-an" style="font-weight:400;">— optional</span></label><input id="tem-cust-phone" type="tel" class="f-input" inputmode="numeric" autocomplete="off" value="${escapeAttr((trip.customerRef && trip.customerRef.phone) || '')}"></div>
+        </div>
+        <div class="f-row cols-2">
           <div class="f-group"><label class="f-label" for="tem-misc">Misc ₹</label><input id="tem-misc" type="number" class="f-input" min="0" inputmode="numeric" value="${escapeAttr(trip.miscCost != null ? String(trip.miscCost) : '')}"></div>
           <div class="f-group"><label class="f-label" for="tem-notes">Notes</label><input id="tem-notes" type="text" class="f-input" value="${escapeAttr(trip.notes || '')}"></div>
         </div>
@@ -502,11 +516,17 @@ async function openTripEditModal(db, trip) {
         Swal.showValidationMessage('Fill date, km and route');
         return false;
       }
+      const custName  = document.getElementById('tem-cust-name').value.trim();
+      const custPhone = document.getElementById('tem-cust-phone').value.replace(/\D/g, '').slice(-10);
+      const customerRef = (custName || custPhone)
+        ? { name: custName || null, phone: custPhone || null }
+        : null;
       return {
         date, km,
         route: { source: src, destination: dst },
         miscCost: parseFloat(document.getElementById('tem-misc').value) || 0,
         notes: document.getElementById('tem-notes').value.trim() || null,
+        customerRef,
       };
     },
   });
