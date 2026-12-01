@@ -1,37 +1,92 @@
 {
-    "PZAdwySxuNb8fOEuCVGC": {
-        "total_cart_value": 229,
-        "created_at": "2026-10-25T11:20:05.223000+00:00",
+    "cnfJnGZdOpZDuPwAW3Uc": {
+        "total_cart_value": 207,
+        "created_at": "2026-11-28T14:30:28.484000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Sisua",
+        "tcd_place": "Khamaranga",
         "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
-                            "price": 229,
-                            "image_src": "../food_src/Chicken_Pizza_(small).webp",
-                            "type": "NonVeg",
-                            "quantity": 1,
-                            "id": 201,
-                            "name": "Chicken Pizza (small)"
+                            "price": 69,
+                            "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
+                            "type": "Veg",
+                            "quantity": 2,
+                            "id": 501,
+                            "name": "Grilled Classic Sandwitch"
                         }
                     ],
-                    "name": "Pizza"
+                    "name": "Sandwitch"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/Classic_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 301,
+                            "name": "Classic Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "miSnwNEyGvlBd9nPPBmo": {
+        "total_cart_value": 317,
+        "created_at": "2026-11-28T12:14:11.957000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Harirajpur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 2,
+                            "id": 302,
+                            "name": "Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 119,
+                            "image_src": "../food_src/French_Fries_(large).webp",
+                            "quantity": 1,
+                            "id": 602,
+                            "name": "French Fries (large)"
+                        }
+                    ],
+                    "name": "Fries"
                 }
             }
         ],
         "status": "Approved"
     },
-    "sgwqWZhFNT9PVC0un4cJ": {
-        "total_cart_value": 209,
-        "created_at": "2026-10-22T13:11:09.563000+00:00",
+    "STlrS9WpuudXPgUbCKL4": {
+        "total_cart_value": 228,
+        "created_at": "2026-11-28T12:12:47.954000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Banki",
+        "tcd_place": "Ragadi",
         "order_details": [
             {
                 "category": {
@@ -47,110 +102,52 @@
                     ],
                     "name": "Pizza"
                 }
-            }
-        ],
-        "delivery_charges": 50,
-        "status": "Approved"
-    },
-    "3mGVGXchOKQaW5FddbY8": {
-        "total_cart_value": 888,
-        "created_at": "2026-10-21T11:00:52.742000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
-        "table_no": "COD",
-        "tcd_place": "Makundapur",
-        "order_details": [
+            },
             {
                 "category": {
                     "dish_details": [
                         {
-                            "price": 299,
-                            "image_src": "../food_src/Mushroom_Pizza_(medium).webp",
+                            "price": 69,
+                            "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
                             "type": "Veg",
                             "quantity": 1,
-                            "id": 108,
-                            "name": "Mushroom Pizza (medium)"
-                        },
-                        {
-                            "price": 589,
-                            "image_src": "../food_src/Chicken_Pizza_(large).webp",
-                            "type": "NonVeg",
-                            "quantity": 1,
-                            "id": 203,
-                            "name": "Chicken Pizza (large)"
+                            "id": 501,
+                            "name": "Grilled Classic Sandwitch"
                         }
                     ],
-                    "name": "Pizza"
+                    "name": "Sandwitch"
                 }
             }
         ],
         "status": "Approved"
     },
-    "D2o5ahpdB2AYAm6f56FT": {
-        "total_cart_value": 229,
-        "created_at": "2026-10-20T11:06:30.057000+00:00",
+    "MWmQEgvyVLGOHspZ2jXp": {
+        "total_cart_value": 298,
+        "created_at": "2026-11-28T10:57:54.686000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Banki",
+        "tcd_place": "Ranapur",
         "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
-                            "price": 229,
-                            "image_src": "../food_src/Chicken_Pizza_(small).webp",
-                            "type": "NonVeg",
+                            "price": 109,
+                            "image_src": "../food_src/Butter_Scotch_Milk_Shake.webp",
                             "quantity": 1,
-                            "id": 201,
-                            "name": "Chicken Pizza (small)"
+                            "id": 802,
+                            "name": "Butter Scotch Milk Shake"
                         }
                     ],
-                    "name": "Pizza"
+                    "name": "Milk Shake"
                 }
-            }
-        ],
-        "status": "Approved"
-    },
-    "7QpdBj0Evd2sEeD0ZUaE": {
-        "total_cart_value": 229,
-        "created_at": "2026-10-20T10:59:43.543000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Banki",
-        "order_details": [
+            },
             {
                 "category": {
                     "dish_details": [
                         {
-                            "price": 229,
-                            "image_src": "../food_src/Chicken_Pizza_(small).webp",
-                            "type": "NonVeg",
-                            "quantity": 1,
-                            "id": 201,
-                            "name": "Chicken Pizza (small)"
-                        }
-                    ],
-                    "name": "Pizza"
-                }
-            }
-        ],
-        "status": "Rejected"
-    },
-    "bz5tMBAppmBHj43aaIux": {
-        "total_cart_value": 229,
-        "created_at": "2026-10-19T13:30:48.802000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Bankigada",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 179,
+                            "price": 189,
                             "image_src": "../food_src/Paneer_Pizza_(small).webp",
                             "type": "Veg",
                             "quantity": 1,
@@ -162,16 +159,81 @@
                 }
             }
         ],
-        "delivery_charges": 50,
-        "status": "Rejected"
+        "status": "Approved"
     },
-    "IHhVp6bqO42CJkQjnay8": {
-        "total_cart_value": 237,
-        "created_at": "2026-10-19T12:58:28.674000+00:00",
+    "61ZZXebrZcmQZwiioDcl": {
+        "total_cart_value": 299,
+        "created_at": "2026-11-26T15:27:10.283000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Banki",
+        "tcd_place": "Sisua",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 299,
+                            "image_src": "../food_src/Paneer_Pizza_(medium).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 105,
+                            "name": "Paneer Pizza (medium)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "qp4RJlLps0fKhOgUVCos": {
+        "total_cart_value": 298,
+        "created_at": "2026-11-26T11:43:12.960000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Khamaranga",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Mushroom_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 107,
+                            "name": "Mushroom Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Cold_Coffee.webp",
+                            "quantity": 1,
+                            "id": 901,
+                            "name": "Cold Coffee"
+                        }
+                    ],
+                    "name": "Coffe"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "FlrhtgCGdLPnsX0pn1F6": {
+        "total_cart_value": 149,
+        "created_at": "2026-11-26T10:57:44.623000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Gopalapur",
         "order_details": [
             {
                 "category": {
@@ -183,7 +245,74 @@
                             "quantity": 1,
                             "id": 502,
                             "name": "Grilled Paneer Sandwitch"
+                        }
+                    ],
+                    "name": "Sandwitch"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Approved"
+    },
+    "i1ng9479xzXxy5LFBVQK": {
+        "total_cart_value": 298,
+        "created_at": "2026-11-24T15:29:56.430000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": true,
+        "table_no": "COD",
+        "tcd_place": "Patapur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 119,
+                            "image_src": "../food_src/French_Fries_(large).webp",
+                            "quantity": 1,
+                            "id": 602,
+                            "name": "French Fries (large)"
                         },
+                        {
+                            "price": 179,
+                            "image_src": "../food_src/Crispy_Chicken_Finger_(5pc).webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 701,
+                            "name": "Crispy Chicken Finger (5pc)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "Sk6VNYsRFjIFHOjCx5jL": {
+        "total_cart_value": 207,
+        "created_at": "2026-11-24T13:36:30.366000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Sisua",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/Classic_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 301,
+                            "name": "Classic Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
                         {
                             "price": 69,
                             "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
@@ -213,250 +342,13 @@
         ],
         "status": "Approved"
     },
-    "fRS65L5kWV2Irpf8IXW0": {
-        "total_cart_value": 119,
-        "created_at": "2026-10-19T11:04:47.850000+00:00",
+    "ZJaHUT0X2OLf4sbwTadL": {
+        "total_cart_value": 297,
+        "created_at": "2026-11-24T13:35:30.239000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Bedapur",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 69,
-                            "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 501,
-                            "name": "Grilled Classic Sandwitch"
-                        }
-                    ],
-                    "name": "Sandwitch"
-                }
-            }
-        ],
-        "delivery_charges": 50,
-        "status": "Approved"
-    },
-    "kYuDkn071j8ZIDLq06AT": {
-        "total_cart_value": 229,
-        "created_at": "2026-10-15T12:37:29.826000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
-        "table_no": "COD",
-        "tcd_place": "Dompada",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 229,
-                            "image_src": "../food_src/Chicken_Pizza_(small).webp",
-                            "type": "NonVeg",
-                            "quantity": 1,
-                            "id": 201,
-                            "name": "Chicken Pizza (small)"
-                        }
-                    ],
-                    "name": "Pizza"
-                }
-            }
-        ],
-        "status": "Rejected"
-    },
-    "BuqBOEOdPskBiMy0NB2C": {
-        "total_cart_value": 359,
-        "created_at": "2026-10-13T14:35:05.760000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
-        "table_no": "COD",
-        "tcd_place": "Dhansar",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 359,
-                            "image_src": "../food_src/Chicken_Pizza_(medium).webp",
-                            "type": "NonVeg",
-                            "quantity": 1,
-                            "id": 202,
-                            "name": "Chicken Pizza (medium)"
-                        }
-                    ],
-                    "name": "Pizza"
-                }
-            }
-        ],
-        "status": "Approved"
-    },
-    "1bSD9gXXoZs1TTmWpHQr": {
-        "total_cart_value": 229,
-        "created_at": "2026-10-13T14:10:55.450000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
-        "table_no": "COD",
-        "tcd_place": "Karabara",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 179,
-                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 104,
-                            "name": "Paneer Pizza (small)"
-                        }
-                    ],
-                    "name": "Pizza"
-                }
-            }
-        ],
-        "delivery_charges": 50,
-        "status": "Approved"
-    },
-    "LoX1jAFhfTeRDnsYEQeI": {
-        "total_cart_value": 357,
-        "created_at": "2026-10-12T13:28:29.534000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Sisua",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 179,
-                            "image_src": "../food_src/Crispy_Chicken_Finger_(5pc).webp",
-                            "type": "NonVeg",
-                            "quantity": 1,
-                            "id": 701,
-                            "name": "Crispy Chicken Finger (5pc)"
-                        }
-                    ],
-                    "name": "Fries"
-                }
-            },
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 109,
-                            "image_src": "../food_src/Chicken_Cheese_Burger.webp",
-                            "type": "NonVeg",
-                            "quantity": 1,
-                            "id": 402,
-                            "name": "Chicken Cheese Burger"
-                        },
-                        {
-                            "price": 69,
-                            "image_src": "../food_src/Classic_Burger.webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 301,
-                            "name": "Classic Burger"
-                        }
-                    ],
-                    "name": "Burger"
-                }
-            }
-        ],
-        "status": "Approved"
-    },
-    "nLF2Wj3C339n6fZNfpsu": {
-        "total_cart_value": 248,
-        "created_at": "2026-10-12T11:40:05.873000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Banki",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 179,
-                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 104,
-                            "name": "Paneer Pizza (small)"
-                        }
-                    ],
-                    "name": "Pizza"
-                }
-            },
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 69,
-                            "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 501,
-                            "name": "Grilled Classic Sandwitch"
-                        }
-                    ],
-                    "name": "Sandwitch"
-                }
-            }
-        ],
-        "status": "Approved"
-    },
-    "W7NH5ie2pgqekjFQuXfj": {
-        "total_cart_value": 248,
-        "created_at": "2026-10-11T14:45:19.788000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Banki",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 179,
-                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 104,
-                            "name": "Paneer Pizza (small)"
-                        }
-                    ],
-                    "name": "Pizza"
-                }
-            },
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 69,
-                            "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 501,
-                            "name": "Grilled Classic Sandwitch"
-                        }
-                    ],
-                    "name": "Sandwitch"
-                }
-            }
-        ],
-        "status": "Approved"
-    },
-    "RULN6sjgEQS3T7SbuTCJ": {
-        "total_cart_value": 436,
-        "created_at": "2026-10-09T14:09:48.314000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
-        "table_no": "COD",
-        "tcd_place": "Makundapur",
+        "tcd_place": "College Square",
         "order_details": [
             {
                 "category": {
@@ -485,32 +377,73 @@
                 "category": {
                     "dish_details": [
                         {
-                            "price": 119,
-                            "image_src": "../food_src/French_Fries_(large).webp",
-                            "quantity": 2,
-                            "id": 602,
-                            "name": "French Fries (large)"
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 302,
+                            "name": "Cheese Burger"
                         }
                     ],
-                    "name": "Fries"
+                    "name": "Burger"
                 }
             }
         ],
         "status": "Approved"
     },
-    "4Lk6LVfcmXjFgi9VlqnF": {
-        "total_cart_value": 229,
-        "created_at": "2026-10-09T13:26:06.020000+00:00",
+    "2YvY2lU6wzR6x3HK7yWh": {
+        "total_cart_value": 208,
+        "created_at": "2026-11-23T13:07:05.684000+00:00",
         "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
+        "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Charigharia",
+        "tcd_place": "Gopalapur",
         "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
-                            "price": 179,
+                            "price": 99,
+                            "image_src": "../food_src/Chicken_Classic_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 401,
+                            "name": "Chicken Classic Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chocolate_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 801,
+                            "name": "Chocolate Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "csRZaHApE8RP1ceUeI4F": {
+        "total_cart_value": 258,
+        "created_at": "2026-11-23T12:42:15.119000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Charchika",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
                             "image_src": "../food_src/Paneer_Pizza_(small).webp",
                             "type": "Veg",
                             "quantity": 1,
@@ -520,53 +453,7 @@
                     ],
                     "name": "Pizza"
                 }
-            }
-        ],
-        "delivery_charges": 50,
-        "status": "Rejected"
-    },
-    "DYfZlOHkZnKHhXMte2Kz": {
-        "total_cart_value": 267,
-        "created_at": "2026-10-09T13:13:40.415000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Banki",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 99,
-                            "image_src": "../food_src/Grilled_Paneer_Sandwitch.webp",
-                            "type": "Veg",
-                            "quantity": 2,
-                            "id": 502,
-                            "name": "Grilled Paneer Sandwitch"
-                        },
-                        {
-                            "price": 69,
-                            "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 501,
-                            "name": "Grilled Classic Sandwitch"
-                        }
-                    ],
-                    "name": "Sandwitch"
-                }
-            }
-        ],
-        "status": "Approved"
-    },
-    "auvrmCTHzRwHp0WFcpz1": {
-        "total_cart_value": 119,
-        "created_at": "2026-10-09T12:36:47.394000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
-        "table_no": "COD",
-        "tcd_place": "Dhanaar",
-        "order_details": [
+            },
             {
                 "category": {
                     "dish_details": [
@@ -583,41 +470,52 @@
                 }
             }
         ],
-        "delivery_charges": 50,
-        "status": "Rejected"
+        "status": "Approved"
     },
-    "ma8zVAIq5bghERXH1YO4": {
-        "total_cart_value": 517,
-        "created_at": "2026-10-08T14:47:26.735000+00:00",
+    "wC6MHU13TzhzVeSYszRu": {
+        "total_cart_value": 519,
+        "created_at": "2026-11-22T13:23:37.377000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Ragadi",
+        "tcd_place": "Banki",
         "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
-                            "price": 109,
-                            "image_src": "../food_src/Butter_Scotch_Milk_Shake.webp",
-                            "quantity": 2,
-                            "id": 802,
-                            "name": "Butter Scotch Milk Shake"
+                            "price": 519,
+                            "image_src": "../food_src/Mushroom_Pizza_(large).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 109,
+                            "name": "Mushroom Pizza (large)"
                         }
                     ],
-                    "name": "Milk Shake"
+                    "name": "Pizza"
                 }
-            },
+            }
+        ],
+        "status": "Approved"
+    },
+    "51sDPOMi3ZxA66Ll1ZyJ": {
+        "total_cart_value": 299,
+        "created_at": "2026-11-22T12:59:14.035000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
                             "price": 299,
-                            "image_src": "../food_src/Mushroom_Pizza_(medium).webp",
+                            "image_src": "../food_src/Paneer_Pizza_(medium).webp",
                             "type": "Veg",
                             "quantity": 1,
-                            "id": 108,
-                            "name": "Mushroom Pizza (medium)"
+                            "id": 105,
+                            "name": "Paneer Pizza (medium)"
                         }
                     ],
                     "name": "Pizza"
@@ -626,13 +524,13 @@
         ],
         "status": "Approved"
     },
-    "DOreNiNIWxLhWi5zhzkR": {
-        "total_cart_value": 237,
-        "created_at": "2026-10-06T15:20:10.831000+00:00",
+    "tHa1gb3paN4sYmhMFEmG": {
+        "total_cart_value": 119,
+        "created_at": "2026-11-22T12:30:12.427000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Bedapur",
+        "tcd_place": "Sahadapada",
         "order_details": [
             {
                 "category": {
@@ -641,39 +539,25 @@
                             "price": 69,
                             "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
                             "type": "Veg",
-                            "quantity": 2,
+                            "quantity": 1,
                             "id": 501,
                             "name": "Grilled Classic Sandwitch"
                         }
                     ],
                     "name": "Sandwitch"
                 }
-            },
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 99,
-                            "image_src": "../food_src/Cheese_Burger.webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 302,
-                            "name": "Cheese Burger"
-                        }
-                    ],
-                    "name": "Burger"
-                }
             }
         ],
-        "status": "Rejected"
+        "delivery_charges": 50,
+        "status": "Approved"
     },
-    "gbrQGOKWZ3QMiG7iK9zD": {
-        "total_cart_value": 218,
-        "created_at": "2026-10-06T10:48:37.217000+00:00",
+    "rsqZv3mRWJJscyd5GqNW": {
+        "total_cart_value": 278,
+        "created_at": "2026-11-22T12:16:08.911000+00:00",
         "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
+        "tcd_place_custom": true,
         "table_no": "COD",
-        "tcd_place": "Banki",
+        "tcd_place": "Bilipasa",
         "order_details": [
             {
                 "category": {
@@ -687,135 +571,6 @@
                         }
                     ],
                     "name": "Fries"
-                }
-            },
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 99,
-                            "image_src": "../food_src/Grilled_Paneer_Sandwitch.webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 502,
-                            "name": "Grilled Paneer Sandwitch"
-                        }
-                    ],
-                    "name": "Sandwitch"
-                }
-            }
-        ],
-        "status": "Approved"
-    },
-    "SHSEhbazgJ59JJS25SUS": {
-        "total_cart_value": 207,
-        "created_at": "2026-10-05T11:50:28.488000+00:00",
-        "triggered_to": "+917749984274",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Chakapada",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 69,
-                            "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
-                            "type": "Veg",
-                            "quantity": 3,
-                            "id": 501,
-                            "name": "Grilled Classic Sandwitch"
-                        }
-                    ],
-                    "name": "Sandwitch"
-                }
-            }
-        ],
-        "status": "Approved"
-    },
-    "foUupTwluuznZSqiioai": {
-        "total_cart_value": 149,
-        "created_at": "2026-10-04T15:20:05.058000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
-        "table_no": "COD",
-        "tcd_place": "Charchika Sahi ,sub jail front,behind the charchika hotel",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 99,
-                            "image_src": "../food_src/Grilled_Mushroom_Sandwitch.webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 503,
-                            "name": "Grilled Mushroom Sandwitch"
-                        }
-                    ],
-                    "name": "Sandwitch"
-                }
-            }
-        ],
-        "delivery_charges": 50,
-        "status": "Approved"
-    },
-    "xQIz3bHP8U45uvYU82AY": {
-        "total_cart_value": 188,
-        "created_at": "2026-10-04T12:42:56.914000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Bankigada",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 69,
-                            "image_src": "../food_src/Classic_Burger.webp",
-                            "type": "Veg",
-                            "quantity": 2,
-                            "id": 301,
-                            "name": "Classic Burger"
-                        }
-                    ],
-                    "name": "Burger"
-                }
-            }
-        ],
-        "delivery_charges": 50,
-        "status": "Rejected"
-    },
-    "AinkWAWfgyvHebxvWeg9": {
-        "total_cart_value": 327,
-        "created_at": "2026-10-02T14:35:25.518000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Sisua",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 99,
-                            "image_src": "../food_src/Cheese_Burger.webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 302,
-                            "name": "Cheese Burger"
-                        },
-                        {
-                            "price": 69,
-                            "image_src": "../food_src/Classic_Burger.webp",
-                            "type": "Veg",
-                            "quantity": 1,
-                            "id": 301,
-                            "name": "Classic Burger"
-                        }
-                    ],
-                    "name": "Burger"
                 }
             },
             {
@@ -834,15 +589,1721 @@
                 }
             }
         ],
+        "status": "Rejected"
+    },
+    "nlaNbQUpy0ZxT7i53ssz": {
+        "total_cart_value": 337,
+        "created_at": "2026-11-21T13:42:07.459000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Butter_Scotch_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 802,
+                            "name": "Butter Scotch Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Cold_Coffee.webp",
+                            "quantity": 1,
+                            "id": 901,
+                            "name": "Cold Coffee"
+                        }
+                    ],
+                    "name": "Coffe"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 119,
+                            "image_src": "../food_src/French_Fries_(large).webp",
+                            "quantity": 1,
+                            "id": 602,
+                            "name": "French Fries (large)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            }
+        ],
         "status": "Approved"
     },
-    "80vfAuZKx6q1zyoAWCfs": {
-        "total_cart_value": 527,
-        "created_at": "2026-10-01T14:59:57.964000+00:00",
+    "7EGvRag3ornvZG8ge2AL": {
+        "total_cart_value": 299,
+        "created_at": "2026-11-21T13:18:36.889000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 299,
+                            "image_src": "../food_src/Paneer_Pizza_(medium).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 105,
+                            "name": "Paneer Pizza (medium)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "2uXB9AGAqRWePKqvDxP6": {
+        "total_cart_value": 207,
+        "created_at": "2026-11-21T12:07:35.464000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Khamaranga",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/French_Fries_(small).webp",
+                            "quantity": 1,
+                            "id": 601,
+                            "name": "French Fries (small)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/Classic_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 2,
+                            "id": 301,
+                            "name": "Classic Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "yl2Az0K7V39Z6eMuLgrl": {
+        "total_cart_value": 149,
+        "created_at": "2026-11-21T11:02:23.402000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Gopalapur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 302,
+                            "name": "Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Approved"
+    },
+    "YxivI11Iw0ZLq1qgPv0T": {
+        "total_cart_value": 208,
+        "created_at": "2026-11-20T14:54:43.144000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Bheda",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Butter_Scotch_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 802,
+                            "name": "Butter Scotch Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Chicken_Classic_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 401,
+                            "name": "Chicken Classic Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "8liKmN5ZAHkm1OaQW5Qy": {
+        "total_cart_value": 208,
+        "created_at": "2026-11-20T14:35:29.878000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": true,
+        "table_no": "COD",
+        "tcd_place": "Karabara",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chocolate_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 801,
+                            "name": "Chocolate Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 302,
+                            "name": "Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "D0M5EtdTizLatK9PyGU9": {
+        "total_cart_value": 299,
+        "created_at": "2026-11-20T13:35:54.659000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": true,
+        "table_no": "COD",
+        "tcd_place": "Gopinathpur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 299,
+                            "image_src": "../food_src/Paneer_Pizza_(medium).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 105,
+                            "name": "Paneer Pizza (medium)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "PAuyudcVDKByDyhYxP3G": {
+        "total_cart_value": 267,
+        "created_at": "2026-11-20T13:21:03.715000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
         "tcd_place": "Bedapur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 2,
+                            "id": 302,
+                            "name": "Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 501,
+                            "name": "Grilled Classic Sandwitch"
+                        }
+                    ],
+                    "name": "Sandwitch"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "ArGeMPhss44swAZqHjmm": {
+        "total_cart_value": 218,
+        "created_at": "2026-11-20T12:18:34.654000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chicken_Cheese_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 2,
+                            "id": 402,
+                            "name": "Chicken Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "5tomW9dKhGa8YT2QStSj": {
+        "total_cart_value": 298,
+        "created_at": "2026-11-20T12:04:41.047000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Harirajpur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chicken_Cheese_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 402,
+                            "name": "Chicken Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 104,
+                            "name": "Paneer Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "X08QxDNgkbXYXo0I79MM": {
+        "total_cart_value": 258,
+        "created_at": "2026-11-20T11:54:26.583000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": true,
+        "table_no": "COD",
+        "tcd_place": "Dhansar",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/Classic_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 301,
+                            "name": "Classic Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 104,
+                            "name": "Paneer Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "2HL5ouIjpU2DqT5W82M3": {
+        "total_cart_value": 239,
+        "created_at": "2026-11-20T11:15:17.038000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 104,
+                            "name": "Paneer Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
+    },
+    "QxMKdBB132zt7HWc6FmE": {
+        "total_cart_value": 248,
+        "created_at": "2026-11-19T14:50:52.972000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Sahadapada",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 302,
+                            "name": "Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Grilled_Paneer_Sandwitch.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 502,
+                            "name": "Grilled Paneer Sandwitch"
+                        }
+                    ],
+                    "name": "Sandwitch"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
+    },
+    "OeJ69pkSY1uwo3Gpm4FZ": {
+        "total_cart_value": 288,
+        "created_at": "2026-11-19T14:23:39.184000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Butter_Scotch_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 802,
+                            "name": "Butter Scotch Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 179,
+                            "image_src": "../food_src/Crispy_Chicken_Finger_(5pc).webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 701,
+                            "name": "Crispy Chicken Finger (5pc)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "01H9nTIrz4kAXGFW8iVv": {
+        "total_cart_value": 159,
+        "created_at": "2026-11-19T14:08:55.407000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Sahadapada",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chicken_Cheese_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 402,
+                            "name": "Chicken Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Approved"
+    },
+    "SklPIth97pxag94R8kMS": {
+        "total_cart_value": 239,
+        "created_at": "2026-11-19T14:04:15+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": true,
+        "table_no": "COD",
+        "tcd_place": "Dangipita upar sahi",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Mushroom_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 107,
+                            "name": "Mushroom Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
+    },
+    "eGMrAHpeRc6Be0AMsrmh": {
+        "total_cart_value": 228,
+        "created_at": "2026-11-19T13:38:15.940000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": true,
+        "table_no": "COD",
+        "tcd_place": "Brahmapura",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 159,
+                            "image_src": "../food_src/Classic_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 101,
+                            "name": "Classic Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/French_Fries_(small).webp",
+                            "quantity": 1,
+                            "id": 601,
+                            "name": "French Fries (small)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "kiUXPIEON8N3Il1MAr5L": {
+        "total_cart_value": 228,
+        "created_at": "2026-11-19T13:34:15.639000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 159,
+                            "image_src": "../food_src/Classic_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 101,
+                            "name": "Classic Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/Classic_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 301,
+                            "name": "Classic Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "2fnaflOm3PKN0Zqo0V8B": {
+        "total_cart_value": 258,
+        "created_at": "2026-11-19T13:08:27.600000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Sisua",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 104,
+                            "name": "Paneer Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/French_Fries_(small).webp",
+                            "quantity": 1,
+                            "id": 601,
+                            "name": "French Fries (small)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "PgC2xyCLICGL68iPtCyl": {
+        "total_cart_value": 258,
+        "created_at": "2026-11-19T13:03:15.005000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Sisua",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 104,
+                            "name": "Paneer Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/French_Fries_(small).webp",
+                            "quantity": 1,
+                            "id": 601,
+                            "name": "French Fries (small)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "Jnmjz6sbRVHD2ulu4vOn": {
+        "total_cart_value": 239,
+        "created_at": "2026-11-18T11:37:36.404000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": true,
+        "table_no": "COD",
+        "tcd_place": "Kuspangi",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 104,
+                            "name": "Paneer Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
+    },
+    "LsltuiVuxMxjL1uz8E2X": {
+        "total_cart_value": 288,
+        "created_at": "2026-11-17T15:25:54.324000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "College Square",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chicken_Cheese_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 402,
+                            "name": "Chicken Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 179,
+                            "image_src": "../food_src/Crispy_Chicken_Finger_(5pc).webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 701,
+                            "name": "Crispy Chicken Finger (5pc)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "wdz8lSiOBAP4kPFkwdtV": {
+        "total_cart_value": 316,
+        "created_at": "2026-11-17T13:43:48.434000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chocolate_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 801,
+                            "name": "Chocolate Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
+                            "type": "Veg",
+                            "quantity": 2,
+                            "id": 501,
+                            "name": "Grilled Classic Sandwitch"
+                        }
+                    ],
+                    "name": "Sandwitch"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/French_Fries_(small).webp",
+                            "quantity": 1,
+                            "id": 601,
+                            "name": "French Fries (small)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "P0Z99ptrmGxeZwsFOqqA": {
+        "total_cart_value": 149,
+        "created_at": "2026-11-17T12:16:11.720000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Gopalapur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 302,
+                            "name": "Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Approved"
+    },
+    "pn758T1A93zx42ex2QMI": {
+        "total_cart_value": 218,
+        "created_at": "2026-11-17T11:36:32.717000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chocolate_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 801,
+                            "name": "Chocolate Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chicken_Cheese_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 402,
+                            "name": "Chicken Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "1do9ErOgM43uNz2Rm9cc": {
+        "total_cart_value": 218,
+        "created_at": "2026-11-16T14:32:10.483000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": true,
+        "table_no": "COD",
+        "tcd_place": "Raghunathpur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Butter_Scotch_Milk_Shake.webp",
+                            "quantity": 2,
+                            "id": 802,
+                            "name": "Butter Scotch Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "xilcHq0qWfH1J5kFo66b": {
+        "total_cart_value": 119,
+        "created_at": "2026-11-16T11:45:10.181000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/French_Fries_(small).webp",
+                            "quantity": 1,
+                            "id": 601,
+                            "name": "French Fries (small)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
+    },
+    "NYXsBzWJWidob9I0VOtr": {
+        "total_cart_value": 239,
+        "created_at": "2026-11-15T11:53:21.339000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": true,
+        "table_no": "COD",
+        "tcd_place": "Brahmapura",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Mushroom_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 107,
+                            "name": "Mushroom Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
+    },
+    "EWrqC1pLWRyKMrfGEVuL": {
+        "total_cart_value": 237,
+        "created_at": "2026-11-14T15:13:27.125000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Chicken_Classic_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 401,
+                            "name": "Chicken Classic Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/Grilled_Classic_Sandwitch.webp",
+                            "type": "Veg",
+                            "quantity": 2,
+                            "id": 501,
+                            "name": "Grilled Classic Sandwitch"
+                        }
+                    ],
+                    "name": "Sandwitch"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "CCKx84TBy2REu2UzssOg": {
+        "total_cart_value": 149,
+        "created_at": "2026-11-14T11:23:05.232000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Gopalapur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Grilled_Paneer_Sandwitch.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 502,
+                            "name": "Grilled Paneer Sandwitch"
+                        }
+                    ],
+                    "name": "Sandwitch"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Approved"
+    },
+    "s4h869AFKpOaqaJHqX1F": {
+        "total_cart_value": 589,
+        "created_at": "2026-11-13T14:49:33.560000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": true,
+        "table_no": "COD",
+        "tcd_place": "Dhansar",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 589,
+                            "image_src": "../food_src/Chicken_Pizza_(large).webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 203,
+                            "name": "Chicken Pizza (large)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "39rZqtHADAgopbn4nGaQ": {
+        "total_cart_value": 288,
+        "created_at": "2026-11-13T12:20:53.790000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Ragadi",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Grilled_Paneer_Sandwitch.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 502,
+                            "name": "Grilled Paneer Sandwitch"
+                        }
+                    ],
+                    "name": "Sandwitch"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 104,
+                            "name": "Paneer Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "PV37XN9YVx8mB7wn7NfN": {
+        "total_cart_value": 258,
+        "created_at": "2026-11-13T11:36:29.508000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 189,
+                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 104,
+                            "name": "Paneer Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/Classic_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 301,
+                            "name": "Classic Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "tIpaq5Ao6U9ufwp6YmQA": {
+        "total_cart_value": 299,
+        "created_at": "2026-11-12T14:43:25.814000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Harirajpur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 299,
+                            "image_src": "../food_src/Paneer_Pizza_(medium).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 105,
+                            "name": "Paneer Pizza (medium)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "3NuE3RjbvHxFzlFgbEKc": {
+        "total_cart_value": 267,
+        "created_at": "2026-11-11T13:04:28.216000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Patapur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Grilled_Paneer_Sandwitch.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 502,
+                            "name": "Grilled Paneer Sandwitch"
+                        }
+                    ],
+                    "name": "Sandwitch"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 302,
+                            "name": "Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/French_Fries_(small).webp",
+                            "quantity": 1,
+                            "id": 601,
+                            "name": "French Fries (small)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "jf6WvWnIvMTIHovQp9wD": {
+        "total_cart_value": 218,
+        "created_at": "2026-11-11T12:30:44.403000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Sisua",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chocolate_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 801,
+                            "name": "Chocolate Milk Shake"
+                        },
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Butter_Scotch_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 802,
+                            "name": "Butter Scotch Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "SfCP0C1EVOHK3wBOKBH2": {
+        "total_cart_value": 159,
+        "created_at": "2026-11-11T12:19:42.335000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chicken_Cheese_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 402,
+                            "name": "Chicken Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Approved"
+    },
+    "ep7lqCyth6TD3FbkKrXB": {
+        "total_cart_value": 717,
+        "created_at": "2026-11-10T12:38:58.089000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Ragadi",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 519,
+                            "image_src": "../food_src/Paneer_Pizza_(large).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 106,
+                            "name": "Paneer Pizza (large)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 2,
+                            "id": 302,
+                            "name": "Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "MinQ0TuKnH3HINYyh0LI": {
+        "total_cart_value": 149,
+        "created_at": "2026-11-09T15:16:22.556000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Chicken_Classic_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 401,
+                            "name": "Chicken Classic Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
+    },
+    "ovhqGAw20GN22x4ct96k": {
+        "total_cart_value": 297,
+        "created_at": "2026-11-09T14:50:06.785000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "College Square",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 302,
+                            "name": "Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Grilled_Paneer_Sandwitch.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 502,
+                            "name": "Grilled Paneer Sandwitch"
+                        },
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Grilled_Mushroom_Sandwitch.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 503,
+                            "name": "Grilled Mushroom Sandwitch"
+                        }
+                    ],
+                    "name": "Sandwitch"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "4XbPP2C0CKyIz1o29KxF": {
+        "total_cart_value": 159,
+        "created_at": "2026-11-09T13:22:15.821000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chocolate_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 801,
+                            "name": "Chocolate Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
+    },
+    "TS6Op25mSJjKqI0SebLf": {
+        "total_cart_value": 288,
+        "created_at": "2026-11-09T11:22:51.779000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Khamaranga",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 179,
+                            "image_src": "../food_src/Mushroom_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 107,
+                            "name": "Mushroom Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Cold_Coffee.webp",
+                            "quantity": 1,
+                            "id": 901,
+                            "name": "Cold Coffee"
+                        }
+                    ],
+                    "name": "Coffe"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "3X1PVxIUrpYHNy6jslDK": {
+        "total_cart_value": 418,
+        "created_at": "2026-11-07T14:23:07.144000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 119,
+                            "image_src": "../food_src/French_Fries_(large).webp",
+                            "quantity": 1,
+                            "id": 602,
+                            "name": "French Fries (large)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 299,
+                            "image_src": "../food_src/Paneer_Pizza_(medium).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 105,
+                            "name": "Paneer Pizza (medium)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "sXVqC6l10fCq2ArCX5qT": {
+        "total_cart_value": 278,
+        "created_at": "2026-11-07T12:59:41.952000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 99,
+                            "image_src": "../food_src/Cheese_Burger.webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 302,
+                            "name": "Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 179,
+                            "image_src": "../food_src/Paneer_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 104,
+                            "name": "Paneer Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "LtSDgX8GbA7JYPswYvIx": {
+        "total_cart_value": 299,
+        "created_at": "2026-11-07T12:22:55.148000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 299,
+                            "image_src": "../food_src/Paneer_Pizza_(medium).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 105,
+                            "name": "Paneer Pizza (medium)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "UxTWu5qVMUGo8uqk8ysB": {
+        "total_cart_value": 159,
+        "created_at": "2026-11-06T13:12:10.127000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chicken_Cheese_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 402,
+                            "name": "Chicken Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Approved"
+    },
+    "DVxNV67dsroUmALDSecd": {
+        "total_cart_value": 159,
+        "created_at": "2026-11-06T11:52:47.339000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Chicken_Cheese_Burger.webp",
+                            "type": "NonVeg",
+                            "quantity": 1,
+                            "id": 402,
+                            "name": "Chicken Cheese Burger"
+                        }
+                    ],
+                    "name": "Burger"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Approved"
+    },
+    "SEymyOPI2NMhYA1I4HTM": {
+        "total_cart_value": 477,
+        "created_at": "2026-11-03T13:38:05.527000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Ranapur",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 299,
+                            "image_src": "../food_src/Paneer_Pizza_(medium).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 105,
+                            "name": "Paneer Pizza (medium)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 69,
+                            "image_src": "../food_src/French_Fries_(small).webp",
+                            "quantity": 1,
+                            "id": 601,
+                            "name": "French Fries (small)"
+                        }
+                    ],
+                    "name": "Fries"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 109,
+                            "image_src": "../food_src/Butter_Scotch_Milk_Shake.webp",
+                            "quantity": 1,
+                            "id": 802,
+                            "name": "Butter Scotch Milk Shake"
+                        }
+                    ],
+                    "name": "Milk Shake"
+                }
+            }
+        ],
+        "status": "Approved"
+    },
+    "FaBcigCNp7QVcDRM1d6y": {
+        "total_cart_value": 119,
+        "created_at": "2026-11-03T11:24:05.591000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Charchika",
         "order_details": [
             {
                 "category": {
@@ -858,17 +2319,29 @@
                     ],
                     "name": "Sandwitch"
                 }
-            },
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
+    },
+    "ZEcYYN2ClBcO8STnEEM5": {
+        "total_cart_value": 279,
+        "created_at": "2026-11-02T13:05:45.699000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
-                            "price": 229,
-                            "image_src": "../food_src/Chicken_Pizza_(small).webp",
-                            "type": "NonVeg",
-                            "quantity": 2,
-                            "id": 201,
-                            "name": "Chicken Pizza (small)"
+                            "price": 279,
+                            "image_src": "../food_src/Classic_Pizza_(medium).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 102,
+                            "name": "Classic Pizza (medium)"
                         }
                     ],
                     "name": "Pizza"
@@ -876,5 +2349,32 @@
             }
         ],
         "status": "Approved"
+    },
+    "LqXbbrtJ3OGxlxlfZAG3": {
+        "total_cart_value": 209,
+        "created_at": "2026-11-02T12:07:37.583000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 159,
+                            "image_src": "../food_src/Classic_Pizza_(small).webp",
+                            "type": "Veg",
+                            "quantity": 1,
+                            "id": 101,
+                            "name": "Classic Pizza (small)"
+                        }
+                    ],
+                    "name": "Pizza"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
     }
 }
