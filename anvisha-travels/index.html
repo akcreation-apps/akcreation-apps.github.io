@@ -6,12 +6,27 @@
   <title>Anvisha Travels — Premium Cab Service in Banki, Cuttack, Odisha</title>
   <meta name="description" content="Anvisha Travels: trusted cab & taxi service in Banki, Cuttack, Odisha 754008. Local rides, outstation trips, airport & railway transfers. Book via WhatsApp 24/7.">
   <meta name="keywords" content="cab service Banki, taxi Banki Cuttack, cab booking Banki Odisha, outstation cab Cuttack, taxi Banki 754008, airport transfer Bhubaneswar, Cuttack railway cab, Anvisha Travels, cab near Banki, local taxi Banki Cuttack">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="Anvisha Travels">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="author" content="AkCreation">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FFF8EE" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#100A08" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://akcreation-apps.com/anvisha-travels/">
+
+  <!-- Geo targeting — hyperlocal Banki, Cuttack, Odisha -->
+  <meta name="geo.region" content="IN-OR">
+  <meta name="geo.placename" content="Banki, Cuttack, Odisha">
+  <meta name="geo.position" content="20.3763;85.5339">
+  <meta name="ICBM" content="20.3763, 85.5339">
+
+  <link rel="alternate" hreflang="en-IN" href="https://akcreation-apps.com/anvisha-travels/">
+  <link rel="alternate" hreflang="x-default" href="https://akcreation-apps.com/anvisha-travels/">
+  <link rel="sitemap" type="application/xml" href="https://akcreation-apps.com/sitemap.xml">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Anvisha Travels">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
   <!-- OG / Social -->
   <meta property="og:type"        content="website">
@@ -893,11 +908,117 @@
         "priceRange": "₹₹"
       },
       {
+        "@type": "Organization",
+        "@id": "https://akcreation-apps.com/anvisha-travels/#org",
+        "name": "Anvisha Travels",
+        "legalName": "Anvisha Travels",
+        "alternateName": ["ଅନ୍ଭିଶା ଟ୍ରାଭେଲ୍ସ", "Anvisha Cabs", "Anvisha Taxi"],
+        "url": "https://akcreation-apps.com/anvisha-travels/",
+        "logo": "https://akcreation-apps.com/anvisha-travels/logo.webp",
+        "image": "https://akcreation-apps.com/anvisha-travels/banner.jpg",
+        "telephone": "+919658141900",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Banki",
+          "addressLocality": "Banki",
+          "addressRegion": "Odisha",
+          "postalCode": "754008",
+          "addressCountry": "IN"
+        },
+        "contactPoint": [{
+          "@type": "ContactPoint",
+          "telephone": "+919658141900",
+          "contactType": "customer service",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi", "Odia"]
+        }],
+        "sameAs": [
+          "https://wa.me/919658141900",
+          "https://akcreation-apps.com/services.html"
+        ]
+      },
+      {
         "@type": "WebSite",
         "@id": "https://akcreation-apps.com/anvisha-travels/#website",
         "url": "https://akcreation-apps.com/anvisha-travels/",
         "name": "Anvisha Travels — Cab Service in Banki, Cuttack, Odisha",
-        "publisher": { "@id": "https://akcreation-apps.com/anvisha-travels/#business" }
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://akcreation-apps.com/anvisha-travels/#business" },
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://akcreation-apps.com/anvisha-travels/#booking-form",
+            "inLanguage": "en-IN",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": {
+            "@type": "TaxiReservation",
+            "name": "Book a cab with Anvisha Travels"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "AkCreation", "item": "https://akcreation-apps.com/"},
+          {"@type": "ListItem", "position": 2, "name": "Anvisha Travels — Cab Service Banki", "item": "https://akcreation-apps.com/anvisha-travels/"}
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://akcreation-apps.com/anvisha-travels/#services",
+        "serviceType": "Cab and Taxi Service",
+        "provider": {"@id": "https://akcreation-apps.com/anvisha-travels/#business"},
+        "areaServed": [
+          {"@type": "City", "name": "Banki"},
+          {"@type": "City", "name": "Cuttack"},
+          {"@type": "City", "name": "Bhubaneswar"}
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Anvisha Travels — Cab Services",
+          "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Local cab ride in Banki"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Outstation taxi from Banki, Cuttack"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bhubaneswar airport transfer from Banki"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Cuttack railway station pickup / drop"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Event and wedding transport in Banki, Cuttack"}}
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I book a cab from Banki with Anvisha Travels?",
+            "acceptedAnswer": {"@type": "Answer", "text": "You can book a cab from Banki, Cuttack 24/7 by calling or messaging +91 96581 41900 on WhatsApp, or by filling the booking form on akcreation-apps.com/anvisha-travels/. We confirm your ride within minutes."}
+          },
+          {
+            "@type": "Question",
+            "name": "Does Anvisha Travels do Bhubaneswar airport transfers from Banki?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anvisha Travels runs airport transfers between Banki and Biju Patnaik International Airport, Bhubaneswar, as well as pickups from Cuttack railway station — one-way or round-trip, at any hour."}
+          },
+          {
+            "@type": "Question",
+            "name": "What areas does Anvisha Travels serve?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Anvisha Travels is based in Banki, Cuttack, Odisha 754008 and serves Banki, Cuttack, Bhubaneswar and outstation destinations across Odisha for local rides, outstation trips, airport and railway transfers, and event transport."}
+          },
+          {
+            "@type": "Question",
+            "name": "Is Anvisha Travels available 24/7?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes, Anvisha Travels operates 24 hours a day, 7 days a week. Early-morning airport drops and late-night pickups are our regular runs."}
+          },
+          {
+            "@type": "Question",
+            "name": "What vehicles does Anvisha Travels offer?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Anvisha Travels offers hatchbacks, sedans and SUVs for local rides and outstation trips. Share your route and passenger count on WhatsApp and we will suggest the right vehicle."}
+          }
+        ]
       }
     ]
   }
