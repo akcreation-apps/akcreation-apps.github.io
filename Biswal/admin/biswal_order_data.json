@@ -1,54 +1,74 @@
 {
-    "O809mD6XNDKJRPB3mdCR": {
-        "total_cart_value": 358,
-        "created_at": "2026-10-30T07:39:42.639000+00:00",
+    "JNVGob1kCCguJPS8PREB": {
+        "total_cart_value": 496,
+        "created_at": "2026-11-29T11:49:04.041000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Ranapur",
+        "tcd_place": "Banki",
         "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
-                            "price": 69,
-                            "image_src": "src/Party_Pop.webp",
+                            "image_src": "src/Choco_Nuts.webp",
+                            "type": "",
                             "quantity": 1,
-                            "id": 501,
-                            "name": "Party Pop"
+                            "id": 211,
+                            "size": 0.5,
+                            "price": 359,
+                            "flavour": "",
+                            "name": "Choco Nuts"
                         }
                     ],
-                    "name": "Party Spray N Banners"
+                    "name": "Shiny"
                 }
             },
             {
                 "category": {
                     "dish_details": [
                         {
-                            "image_src": "src/Cutty_Pink.webp",
-                            "type": "",
+                            "price": 19,
+                            "image_src": "src/Bend_Candle.webp",
                             "quantity": 1,
-                            "id": 102,
-                            "size": 0.5,
-                            "price": 239,
-                            "flavour": "Butter Scotch",
-                            "name": "Cutty Pink"
+                            "id": 402,
+                            "name": "Bend Candle"
+                        },
+                        {
+                            "price": 39,
+                            "image_src": "src/HBD_Printed_Balloon_(10pc).webp",
+                            "quantity": 1,
+                            "id": 404,
+                            "name": "HBD Printed Balloon (10pc)"
                         }
                     ],
-                    "name": "Creamy"
+                    "name": "Candles N Baloons"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 79,
+                            "image_src": "src/Happy_Birthday_Banner.webp",
+                            "quantity": 1,
+                            "id": 503,
+                            "name": "Happy Birthday Banner"
+                        }
+                    ],
+                    "name": "Party Spray N Banners"
                 }
             }
         ],
-        "delivery_charges": 50,
         "status": "Approved"
     },
-    "3UAxGgZMdMjakSc59JlJ": {
+    "3KzsEELQbIBQ9fEPYLAW": {
         "total_cart_value": 289,
-        "created_at": "2026-10-29T06:33:31.323000+00:00",
+        "created_at": "2026-11-28T06:31:11.722000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Harirajpur",
+        "tcd_place": "Ranapur",
         "order_details": [
             {
                 "category": {
@@ -60,7 +80,7 @@
                             "id": 109,
                             "size": 0.5,
                             "price": 239,
-                            "flavour": "Butter Scotch",
+                            "flavour": "BlueBerry",
                             "name": "Star Lilly"
                         }
                     ],
@@ -71,42 +91,69 @@
         "delivery_charges": 50,
         "status": "Rejected"
     },
-    "QWnTt3Oc50GbLLLOY5jE": {
-        "total_cart_value": 289,
-        "created_at": "2026-10-25T11:07:00.525000+00:00",
+    "UmQC3thbwszLN98le5ja": {
+        "total_cart_value": 417,
+        "created_at": "2026-11-27T13:26:41.234000+00:00",
         "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
+        "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Pathuripada",
+        "tcd_place": "Banki",
         "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
-                            "image_src": "src/Blue_Garden.webp",
+                            "image_src": "src/Melti_Choco.webp",
                             "type": "",
                             "quantity": 1,
-                            "id": 101,
+                            "id": 215,
                             "size": 0.5,
-                            "price": 239,
-                            "flavour": "BlueBerry",
-                            "name": "Blue Garden"
+                            "price": 359,
+                            "flavour": "",
+                            "name": "Melti Choco"
                         }
                     ],
-                    "name": "Creamy"
+                    "name": "Shiny"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 19,
+                            "image_src": "src/Bend_Candle.webp",
+                            "quantity": 1,
+                            "id": 402,
+                            "name": "Bend Candle"
+                        }
+                    ],
+                    "name": "Candles N Baloons"
+                }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 39,
+                            "image_src": "src/Party_Cap.webp",
+                            "quantity": 1,
+                            "id": 301,
+                            "name": "Party Cap"
+                        }
+                    ],
+                    "name": "Caps N Crowns"
                 }
             }
         ],
-        "delivery_charges": 50,
-        "status": "Rejected"
+        "status": "Approved"
     },
-    "G1H8y4a4pqWoA2OtDUUm": {
-        "total_cart_value": 479,
-        "created_at": "2026-10-24T06:37:11.525000+00:00",
+    "1e6sKFEMzZnE6JPIm3fZ": {
+        "total_cart_value": 528,
+        "created_at": "2026-11-24T14:24:00.692000+00:00",
         "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
+        "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Dhansara",
+        "tcd_place": "Sisua",
         "order_details": [
             {
                 "category": {
@@ -124,72 +171,6 @@
                     ],
                     "name": "Creamy"
                 }
-            }
-        ],
-        "status": "Approved"
-    },
-    "bs0aiOpCMbkOPuUUAIBR": {
-        "total_cart_value": 478,
-        "created_at": "2026-10-23T06:20:12.041000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Banki",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "image_src": "src/Star_Lilly.webp",
-                            "type": "",
-                            "quantity": 1,
-                            "id": 109,
-                            "size": 0.5,
-                            "price": 239,
-                            "flavour": "BlueBerry",
-                            "name": "Star Lilly"
-                        },
-                        {
-                            "image_src": "src/Sky_Fyy.webp",
-                            "type": "",
-                            "quantity": 1,
-                            "id": 108,
-                            "size": 0.5,
-                            "price": 239,
-                            "flavour": "BlueBerry",
-                            "name": "Sky Fyy"
-                        }
-                    ],
-                    "name": "Creamy"
-                }
-            }
-        ],
-        "status": "Approved"
-    },
-    "2rLHweJpRayisKeaAVzD": {
-        "total_cart_value": 767,
-        "created_at": "2026-10-20T06:10:48.411000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Bheda",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "image_src": "src/Purple_Lady.webp",
-                            "type": "",
-                            "quantity": 1,
-                            "id": 114,
-                            "size": 1.5,
-                            "price": 699,
-                            "flavour": "BlueBerry",
-                            "name": "Purple Lady"
-                        }
-                    ],
-                    "name": "Creamy"
-                }
             },
             {
                 "category": {
@@ -203,6 +184,63 @@
                         }
                     ],
                     "name": "Caps N Crowns"
+                }
+            }
+        ],
+        "status": "Rejected"
+    },
+    "AsoVAtOALZjuV9CQ1tAp": {
+        "total_cart_value": 289,
+        "created_at": "2026-11-20T07:47:31.753000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "image_src": "src/Blue_Garden.webp",
+                            "type": "",
+                            "quantity": 1,
+                            "id": 101,
+                            "size": 0.5,
+                            "price": 239,
+                            "flavour": "BlueBerry",
+                            "name": "Blue Garden"
+                        }
+                    ],
+                    "name": "Creamy"
+                }
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Rejected"
+    },
+    "vmfTJgcJ2rWgSyfRE4AS": {
+        "total_cart_value": 498,
+        "created_at": "2026-11-19T08:47:30.287000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Bankigada",
+        "order_details": [
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "image_src": "src/Matty_Brown.webp",
+                            "type": "",
+                            "quantity": 1,
+                            "id": 203,
+                            "size": 1,
+                            "price": 479,
+                            "flavour": "",
+                            "name": "Matty Brown"
+                        }
+                    ],
+                    "name": "Shiny"
                 }
             },
             {
@@ -222,56 +260,43 @@
         ],
         "status": "Approved"
     },
-    "qVKWADbdd0uAfzQnOdjc": {
-        "total_cart_value": 436,
-        "created_at": "2026-10-18T13:50:36.424000+00:00",
+    "YjCkanO7U4F2AWhQBpCD": {
+        "total_cart_value": 309,
+        "created_at": "2026-11-18T11:56:58.243000+00:00",
         "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
+        "tcd_place_custom": true,
         "table_no": "COD",
-        "tcd_place": "Ranapur",
+        "tcd_place": "Veda",
         "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
-                            "price": 29,
-                            "image_src": "src/Spark_Candle.webp",
+                            "image_src": "src/Choco_Oreo.webp",
+                            "type": "",
                             "quantity": 1,
-                            "id": 401,
-                            "name": "Spark Candle"
+                            "id": 213,
+                            "size": 0.5,
+                            "price": 259,
+                            "flavour": "",
+                            "name": "Choco Oreo"
                         }
                     ],
-                    "name": "Candles N Baloons"
+                    "name": "Shiny"
                 }
-            },
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 69,
-                            "image_src": "src/Party_Pop.webp",
-                            "quantity": 1,
-                            "id": 501,
-                            "name": "Party Pop"
-                        }
-                    ],
-                    "name": "Party Spray N Banners"
-                }
-            },
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 49,
-                            "image_src": "src/Queen_Crown.webp",
-                            "quantity": 1,
-                            "id": 303,
-                            "name": "Queen Crown"
-                        }
-                    ],
-                    "name": "Caps N Crowns"
-                }
-            },
+            }
+        ],
+        "delivery_charges": 50,
+        "status": "Approved"
+    },
+    "2LDMf6Pl66mOunkOULS8": {
+        "total_cart_value": 347,
+        "created_at": "2026-11-14T07:20:47.176000+00:00",
+        "triggered_to": "+919114191989",
+        "tcd_place_custom": false,
+        "table_no": "COD",
+        "tcd_place": "Banki",
+        "order_details": [
             {
                 "category": {
                     "dish_details": [
@@ -288,31 +313,52 @@
                     ],
                     "name": "Creamy"
                 }
+            },
+            {
+                "category": {
+                    "dish_details": [
+                        {
+                            "price": 39,
+                            "image_src": "src/HBD_Printed_Balloon_(10pc).webp",
+                            "quantity": 1,
+                            "id": 404,
+                            "name": "HBD Printed Balloon (10pc)"
+                        },
+                        {
+                            "price": 19,
+                            "image_src": "src/Bend_Candle.webp",
+                            "quantity": 1,
+                            "id": 402,
+                            "name": "Bend Candle"
+                        }
+                    ],
+                    "name": "Candles N Baloons"
+                }
             }
         ],
         "delivery_charges": 50,
         "status": "Approved"
     },
-    "cRcz4Pg0txwgZtvuvNJH": {
+    "wAr6MyOmcHIz8Sw5yUpg": {
         "total_cart_value": 289,
-        "created_at": "2026-10-18T12:09:42.752000+00:00",
+        "created_at": "2026-11-14T05:44:28.499000+00:00",
         "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
+        "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Jatamundia",
+        "tcd_place": "Patapur",
         "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
-                            "image_src": "src/Star_Lilly.webp",
+                            "image_src": "src/Rosy_White.webp",
                             "type": "",
                             "quantity": 1,
-                            "id": 109,
+                            "id": 107,
                             "size": 0.5,
                             "price": 239,
-                            "flavour": "BlueBerry",
-                            "name": "Star Lilly"
+                            "flavour": "Butter Scotch",
+                            "name": "Rosy White"
                         }
                     ],
                     "name": "Creamy"
@@ -320,19 +366,26 @@
             }
         ],
         "delivery_charges": 50,
-        "status": "Rejected"
+        "status": "Approved"
     },
-    "DbmjQIohU3bnvFTMpCdW": {
-        "total_cart_value": 417,
-        "created_at": "2026-10-17T12:12:56.734000+00:00",
+    "qx9HKCAtLrMxIr1C5Gf8": {
+        "total_cart_value": 407,
+        "created_at": "2026-11-12T15:12:46.830000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": true,
         "table_no": "COD",
-        "tcd_place": "Tulasipur",
+        "tcd_place": "Makundapur",
         "order_details": [
             {
                 "category": {
                     "dish_details": [
+                        {
+                            "price": 29,
+                            "image_src": "src/Spark_Candle.webp",
+                            "quantity": 1,
+                            "id": 401,
+                            "name": "Spark Candle"
+                        },
                         {
                             "price": 19,
                             "image_src": "src/Bend_Candle.webp",
@@ -360,209 +413,18 @@
                     ],
                     "name": "Shiny"
                 }
-            },
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 39,
-                            "image_src": "src/Party_Cap.webp",
-                            "quantity": 1,
-                            "id": 301,
-                            "name": "Party Cap"
-                        }
-                    ],
-                    "name": "Caps N Crowns"
-                }
             }
         ],
-        "status": "Approved"
-    },
-    "wqLdvXu2RgytoFE1c6N4": {
-        "total_cart_value": 289,
-        "created_at": "2026-10-15T12:41:30.456000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
-        "table_no": "COD",
-        "tcd_place": "Ragadi",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "image_src": "src/Violet_Creamy.webp",
-                            "type": "",
-                            "quantity": 1,
-                            "id": 207,
-                            "size": 0.5,
-                            "price": 239,
-                            "flavour": "BlueBerry",
-                            "name": "Violet Creamy"
-                        }
-                    ],
-                    "name": "Shiny"
-                }
-            }
-        ],
-        "delivery_charges": 50,
-        "status": "Approved"
-    },
-    "b8XHwf9RK1huO11PQBVp": {
-        "total_cart_value": 309,
-        "created_at": "2026-10-10T05:38:25.643000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "College Square",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "image_src": "src/Choco_Oreo.webp",
-                            "type": "",
-                            "quantity": 1,
-                            "id": 213,
-                            "size": 0.5,
-                            "price": 259,
-                            "flavour": "",
-                            "name": "Choco Oreo"
-                        }
-                    ],
-                    "name": "Shiny"
-                }
-            }
-        ],
-        "delivery_charges": 50,
         "status": "Rejected"
     },
-    "vJ9wBpINQUtvAOkBzT27": {
-        "total_cart_value": 654,
-        "created_at": "2026-10-09T08:09:47.259000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Charchika",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "image_src": "src/Sky_Fyy.webp",
-                            "type": "",
-                            "quantity": 1,
-                            "id": 108,
-                            "size": 1,
-                            "price": 479,
-                            "flavour": "BlueBerry",
-                            "name": "Sky Fyy"
-                        }
-                    ],
-                    "name": "Creamy"
-                }
-            },
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 49,
-                            "image_src": "src/Snow_Spray.webp",
-                            "quantity": 1,
-                            "id": 502,
-                            "name": "Snow Spray"
-                        }
-                    ],
-                    "name": "Party Spray N Banners"
-                }
-            },
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 29,
-                            "image_src": "src/Spark_Candle.webp",
-                            "quantity": 1,
-                            "id": 401,
-                            "name": "Spark Candle"
-                        },
-                        {
-                            "price": 19,
-                            "image_src": "src/Bend_Candle.webp",
-                            "quantity": 1,
-                            "id": 402,
-                            "name": "Bend Candle"
-                        },
-                        {
-                            "price": 39,
-                            "image_src": "src/HBD_Printed_Balloon_(10pc).webp",
-                            "quantity": 1,
-                            "id": 404,
-                            "name": "HBD Printed Balloon (10pc)"
-                        },
-                        {
-                            "price": 39,
-                            "image_src": "src/Balloon_(30pc).webp",
-                            "quantity": 1,
-                            "id": 403,
-                            "name": "Balloon (30pc)"
-                        }
-                    ],
-                    "name": "Candles N Baloons"
-                }
-            }
-        ],
-        "status": "Approved"
-    },
-    "51keusLcl0oUIB1zxZeV": {
-        "total_cart_value": 479,
-        "created_at": "2026-10-07T14:55:42.752000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": true,
-        "table_no": "COD",
-        "tcd_place": "Near pravu market , CT school road , Ragadi",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "image_src": "src/Sweet_Heart.webp",
-                            "type": "",
-                            "quantity": 1,
-                            "id": 110,
-                            "size": 1,
-                            "price": 479,
-                            "flavour": "Butter Scotch",
-                            "name": "Sweet Heart"
-                        }
-                    ],
-                    "name": "Creamy"
-                }
-            }
-        ],
-        "status": "Approved"
-    },
-    "mMcQ6dc1ANir10GHiBD5": {
-        "total_cart_value": 308,
-        "created_at": "2026-10-07T11:11:58.248000+00:00",
+    "akyPWx1gLygKoN2csYOr": {
+        "total_cart_value": 289,
+        "created_at": "2026-11-12T14:25:41.115000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
         "tcd_place": "Banki",
         "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "price": 19,
-                            "image_src": "src/Bend_Candle.webp",
-                            "quantity": 1,
-                            "id": 402,
-                            "name": "Bend Candle"
-                        }
-                    ],
-                    "name": "Candles N Baloons"
-                }
-            },
             {
                 "category": {
                     "dish_details": [
@@ -582,44 +444,15 @@
             }
         ],
         "delivery_charges": 50,
-        "status": "Approved"
-    },
-    "hYBSudreYY60Ps5PMXC2": {
-        "total_cart_value": 289,
-        "created_at": "2026-10-06T13:01:29.736000+00:00",
-        "triggered_to": "+919114191989",
-        "tcd_place_custom": false,
-        "table_no": "COD",
-        "tcd_place": "Banki",
-        "order_details": [
-            {
-                "category": {
-                    "dish_details": [
-                        {
-                            "image_src": "src/Matty_Brown.webp",
-                            "type": "",
-                            "quantity": 1,
-                            "id": 203,
-                            "size": 0.5,
-                            "price": 239,
-                            "flavour": "Chocolate",
-                            "name": "Matty Brown"
-                        }
-                    ],
-                    "name": "Shiny"
-                }
-            }
-        ],
-        "delivery_charges": 50,
         "status": "Rejected"
     },
-    "ZoXzXxVMHNKeE4liBPLd": {
+    "JbbIRnqbwIhYSEWDrLac": {
         "total_cart_value": 699,
-        "created_at": "2026-10-02T05:44:46.342000+00:00",
+        "created_at": "2026-11-07T12:10:33.254000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": true,
         "table_no": "COD",
-        "tcd_place": "Residence of SDJM, Banki (In front of PWD Bangalow)",
+        "tcd_place": "Bheda",
         "order_details": [
             {
                 "category": {
@@ -631,7 +464,7 @@
                             "id": 212,
                             "size": 1.5,
                             "price": 699,
-                            "flavour": "BlueBerry",
+                            "flavour": "Butter Scotch",
                             "name": "Choco Woco"
                         }
                     ],
@@ -639,35 +472,34 @@
                 }
             }
         ],
-        "status": "Approved"
+        "status": "Rejected"
     },
-    "oO2T6fgCIwkxRaVm8kE6": {
-        "total_cart_value": 289,
-        "created_at": "2026-10-01T11:43:36.688000+00:00",
+    "uDFVkud2C0bx9NhMmJwv": {
+        "total_cart_value": 479,
+        "created_at": "2026-11-07T08:36:40.808000+00:00",
         "triggered_to": "+919114191989",
         "tcd_place_custom": false,
         "table_no": "COD",
-        "tcd_place": "Banki",
+        "tcd_place": "Bheda",
         "order_details": [
             {
                 "category": {
                     "dish_details": [
                         {
-                            "image_src": "src/Sky_Fyy.webp",
+                            "image_src": "src/Pinky_Choco.webp",
                             "type": "",
                             "quantity": 1,
-                            "id": 108,
-                            "size": 0.5,
-                            "price": 239,
+                            "id": 104,
+                            "size": 1,
+                            "price": 479,
                             "flavour": "BlueBerry",
-                            "name": "Sky Fyy"
+                            "name": "Pinky Choco"
                         }
                     ],
                     "name": "Creamy"
                 }
             }
         ],
-        "delivery_charges": 50,
         "status": "Rejected"
     }
 }
