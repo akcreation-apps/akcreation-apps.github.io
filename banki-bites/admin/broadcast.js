@@ -4,7 +4,6 @@ import {
 } from 'https://www.gstatic.com/firebasejs/9.20.0/firebase-firestore.js';
 import { loadCustomers } from './customers.js';
 
-const OFFER_URL = 'https://akcreation-apps.com/banki-bites/offer.html';
 const FOOTER = 'ଏହିପରି message ଆଉ ପାଇବାକୁ ନ ଚାହିଁଲେ "Stop" reply କରନ୍ତୁ ।\n\n_Team BankiBites :)_';
 // Default body for the "Offer expiring" segment — auto-loaded when the
 // admin picks that segment and the composer is empty. Uses the {name},
@@ -269,13 +268,10 @@ export async function renderBroadcast(root, db) {
           </div>
 
           <div class="bb-bc__field">
-            <label for="bcImg">Offer image URL <span class="bb-bc__optional">optional</span></label>
+            <label for="bcImg">Preview image URL <span class="bb-bc__optional">optional</span></label>
             <div class="bb-bc__input-row">
               <input id="bcImg" class="bb-bc__input" type="url"
-                placeholder="https://akcreation-apps.com/banki-bites/offer.html">
-              <button type="button" class="bb-bc__btn bb-bc__btn--ghost" id="bcUseOffer">
-                <i class="fas fa-image"></i> Use offer.html
-              </button>
+                placeholder="https://akcreation-apps.com/banki-bites/banner.jpg">
             </div>
             <span class="bb-bc__hint">WhatsApp previews the URL — it can't attach images via a deep-link.</span>
           </div>
@@ -366,7 +362,6 @@ export async function renderBroadcast(root, db) {
 
   const msgEl    = root.querySelector('#bcMsg');
   const imgEl    = root.querySelector('#bcImg');
-  const useBtn   = root.querySelector('#bcUseOffer');
   const previewEl= root.querySelector('#bcPreview');
   const listEl   = root.querySelector('#bcList');
   const searchEl = root.querySelector('#bcSearch');
@@ -575,7 +570,6 @@ export async function renderBroadcast(root, db) {
   // won't overwrite or erase the admin's custom message.
   msgEl.addEventListener('input', () => { autoFilled = false; updatePreview(); });
   imgEl.addEventListener('input', updatePreview);
-  useBtn.addEventListener('click', () => { imgEl.value = OFFER_URL; updatePreview(); });
 
   insertNameBtn.addEventListener('click', () => {
     const start = msgEl.selectionStart ?? msgEl.value.length;

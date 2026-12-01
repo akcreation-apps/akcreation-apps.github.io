@@ -108,23 +108,30 @@
 
   <url>
     <loc>https://akcreation-apps.com/banki-bites/</loc>
-    <lastmod>2026-06-06</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <url>
     <loc>https://akcreation-apps.com/banki-bites/dashboard.html</loc>
-    <lastmod>2026-05-24</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://akcreation-apps.com/banki-bites/bulk-order.html</loc>
-    <lastmod>2026-09-05</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://akcreation-apps.com/banki-bites/sell.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 
   <url>
