@@ -1,5 +1,5 @@
 import { COL, invalidateCache } from '../firebase-config.js';
-import { initNotifySync, syncOrder, syncOrderDelete } from '../notify-sync.js';
+import { initNotifySync, syncOrder, syncOrderDelete, syncPartnerAvailabilityPing } from '../notify-sync.js';
 import { encodePayToken } from '../pay-token.js';
 import { invalidateCustomersCache } from './customers-tab.js';
 import { invalidateStaffPagedCache } from './staff.js';
@@ -664,6 +664,36 @@ export async function renderOrders(root, db) {
   );
   if (_ordersUnsub) { try { _ordersUnsub(); } catch {} _ordersUnsub = null; }
   const alertState = initNewOrderAlerts();
+
+  const REMINDER_COOLDOWN_MS = 15 * 60 * 1000;
+  const REMINDER_LS_KEY = 'bb_partner_avail_ping_sent_at';
+  function maybePingOfflinePartners(order) {
+    const adminUids = (window.__bbAdminUids instanceof Set)
+      ? window.__bbAdminUids
+      : new Set();
+    const nonAdminActive = staff.filter(s =>
+      s.is_active !== false && !adminUids.has(s.uid)
+    );
+    const anyOnline = nonAdminActive.some(s => s.is_online !== false);
+    if (anyOnline) return;
+    const toPing = nonAdminActive
+      .filter(s => s.is_online === false && s.phone)
+      .map(s => ({ uid: s.uid, name: s.name || '', phone: s.phone || '' }));
+    if (!toPing.length) return;
+    const now = Date.now();
+    let sentAt = {};
+    try { sentAt = JSON.parse(localStorage.getItem(REMINDER_LS_KEY) || '{}'); } catch {}
+    const fresh = toPing.filter(p => !sentAt[p.uid] || (now - sentAt[p.uid]) > REMINDER_COOLDOWN_MS);
+    if (!fresh.length) return;
+    fresh.forEach(p => { sentAt[p.uid] = now; });
+    try { localStorage.setItem(REMINDER_LS_KEY, JSON.stringify(sentAt)); } catch {}
+    syncPartnerAvailabilityPing(fresh, {
+      id: order.id,
+      short_id: order.short_id || order.id,
+      restaurant: order.restaurant_name || order.restaurant_id || order.restaurant || '',
+    });
+  }
+
   _ordersUnsub = onSnapshot(q, snap => {
     // Any order mutation (from this tab, another admin, or the delivery app)
     // fires this listener. Bust the shared caches so Dashboard / Staff /
@@ -700,6 +730,11 @@ export async function renderOrders(root, db) {
             const restPhone = partnerPhoneFor(orderForSync);
             if (restPhone) orderForSync.restaurant_phone = restPhone;
             syncOrder(orderForSync, null, 'admin');
+            try {
+              maybePingOfflinePartners({ id, ...data });
+            } catch (err) {
+              console.warn('[orders] partner-availability ping failed:', err.message);
+            }
           }
         } else if (ch.type === 'modified') {
           const prev = alertState.prevStatus.get(id);

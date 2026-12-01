@@ -134,3 +134,31 @@ export function syncOrder(order, partner, actor = 'admin') {
     })
     .catch(err => console.warn('[notify-sync] failed:', err.message));
 }
+
+/**
+ * Fire-and-forget: ask the notification server to WhatsApp each listed
+ * partner, nudging them to mark themselves Available because a new order
+ * just landed and no non-admin partner is currently online.
+ *
+ * @param {Array<{uid:string,name:string,phone:string}>} partners
+ * @param {{id:string,short_id?:string,restaurant?:string}} order
+ */
+export function syncPartnerAvailabilityPing(partners, order) {
+  if (!_cfg.server_url || !_cfg.notify_token) return;
+  if (!Array.isArray(partners) || !partners.length) return;
+  if (!order || !order.id) return;
+
+  fetch(`${_cfg.server_url}/bankibites/partner-availability-ping`, {
+    method:  'POST',
+    mode:    'cors',
+    headers: { 'Content-Type': 'application/json', 'X-Notify-Token': _cfg.notify_token },
+    body:    JSON.stringify({ partners, order }),
+    keepalive: true,
+  })
+    .then(r => r.json().catch(() => ({})))
+    .then(b => {
+      if (b && b.success === false) console.warn('[notify-sync/avail-ping]', b.message || b);
+      else if (b) console.log('[notify-sync/avail-ping] pinged=' + (b.pinged ?? '?'));
+    })
+    .catch(err => console.warn('[notify-sync/avail-ping] failed:', err.message));
+}

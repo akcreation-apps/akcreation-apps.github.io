@@ -190,6 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       const allowedUids = admins.exists() ? (admins.data().uids || []) : [];
+      window.__bbAdminUids = new Set(allowedUids);
       console.log('[admin] my uid:', user.uid, '| allowed uids:', allowedUids);
       if (!allowedUids.includes(user.uid)) {
         authError.innerHTML = `
