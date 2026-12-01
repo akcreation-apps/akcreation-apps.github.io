@@ -144,21 +144,42 @@ export function syncOrder(order, partner, actor = 'admin') {
  * @param {{id:string,short_id?:string,restaurant?:string}} order
  */
 export function syncPartnerAvailabilityPing(partners, order) {
-  if (!_cfg.server_url || !_cfg.notify_token) return;
-  if (!Array.isArray(partners) || !partners.length) return;
-  if (!order || !order.id) return;
+  if (!_cfg.server_url || !_cfg.notify_token) {
+    console.warn('[notify-sync/avail-ping] skipped: server_url or notify_token not configured');
+    return Promise.resolve({ success: false, message: 'not_configured' });
+  }
+  if (!Array.isArray(partners) || !partners.length) {
+    return Promise.resolve({ success: false, message: 'no_partners' });
+  }
+  if (!order || !order.id) {
+    return Promise.resolve({ success: false, message: 'no_order_id' });
+  }
 
-  fetch(`${_cfg.server_url}/bankibites/partner-availability-ping`, {
+  return fetch(`${_cfg.server_url}/bankibites/partner-availability-ping`, {
     method:  'POST',
     mode:    'cors',
     headers: { 'Content-Type': 'application/json', 'X-Notify-Token': _cfg.notify_token },
     body:    JSON.stringify({ partners, order }),
     keepalive: true,
   })
-    .then(r => r.json().catch(() => ({})))
-    .then(b => {
-      if (b && b.success === false) console.warn('[notify-sync/avail-ping]', b.message || b);
-      else if (b) console.log('[notify-sync/avail-ping] pinged=' + (b.pinged ?? '?'));
+    .then(async r => {
+      // fetch only rejects on network errors — HTTP 4xx/5xx still resolve.
+      // Treat any non-2xx as a hard failure so the caller can roll back the
+      // optimistic cooldown and the next new order retries.
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        console.warn('[notify-sync/avail-ping] HTTP', r.status, body && body.message);
+        return { success: false, message: `HTTP ${r.status}` };
+      }
+      if (body && body.success === false) {
+        console.warn('[notify-sync/avail-ping]', body.message || body);
+        return { success: false, message: body.message };
+      }
+      console.log('[notify-sync/avail-ping] pinged=' + (body.pinged ?? '?'));
+      return { success: true, pinged: body.pinged || 0 };
     })
-    .catch(err => console.warn('[notify-sync/avail-ping] failed:', err.message));
+    .catch(err => {
+      console.warn('[notify-sync/avail-ping] failed:', err && err.message);
+      return { success: false, message: (err && err.message) || 'network' };
+    });
 }

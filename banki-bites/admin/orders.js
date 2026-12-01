@@ -671,26 +671,63 @@ export async function renderOrders(root, db) {
     const adminUids = (window.__bbAdminUids instanceof Set)
       ? window.__bbAdminUids
       : new Set();
+    // Treat partner as "online" only when is_online === true. Legacy docs
+    // with the field missing DON'T count as online for this gate (we want to
+    // ping them if they haven't explicitly marked themselves Available).
     const nonAdminActive = staff.filter(s =>
       s.is_active !== false && !adminUids.has(s.uid)
     );
-    const anyOnline = nonAdminActive.some(s => s.is_online !== false);
-    if (anyOnline) return;
+    const onlineCount = nonAdminActive.filter(s => s.is_online === true).length;
+    console.log('[avail-ping] staff=' + staff.length,
+      'adminUids=' + adminUids.size,
+      'nonAdminActive=' + nonAdminActive.length,
+      'onlineNonAdmin=' + onlineCount);
+    if (onlineCount > 0) {
+      console.log('[avail-ping] skip: at least one non-admin partner is online');
+      return;
+    }
     const toPing = nonAdminActive
-      .filter(s => s.is_online === false && s.phone)
+      .filter(s => s.is_online !== true && s.phone)
       .map(s => ({ uid: s.uid, name: s.name || '', phone: s.phone || '' }));
-    if (!toPing.length) return;
+    if (!toPing.length) {
+      console.log('[avail-ping] skip: no offline non-admin partner with a phone');
+      return;
+    }
     const now = Date.now();
     let sentAt = {};
     try { sentAt = JSON.parse(localStorage.getItem(REMINDER_LS_KEY) || '{}'); } catch {}
     const fresh = toPing.filter(p => !sentAt[p.uid] || (now - sentAt[p.uid]) > REMINDER_COOLDOWN_MS);
-    if (!fresh.length) return;
+    if (!fresh.length) {
+      console.log('[avail-ping] skip: all offline partners within 15-min cooldown');
+      return;
+    }
+    console.log('[avail-ping] pinging', fresh.map(p => p.name || p.phone));
+    // Optimistically mark cooldown BEFORE the fetch so a burst of new orders
+    // (3 docs in the same snapshot, or 3 snapshots in <1s) doesn't call the
+    // server once per order and spam the same partner. Roll back the cooldown
+    // only on a hard server rejection or network error, so transient failures
+    // still allow a retry on the next new order.
     fresh.forEach(p => { sentAt[p.uid] = now; });
     try { localStorage.setItem(REMINDER_LS_KEY, JSON.stringify(sentAt)); } catch {}
+
     syncPartnerAvailabilityPing(fresh, {
       id: order.id,
       short_id: order.short_id || order.id,
       restaurant: order.restaurant_name || order.restaurant_id || order.restaurant || '',
+    }).then(res => {
+      if (!res || res.success === false) {
+        console.warn('[avail-ping] server did not accept — rolling back cooldown');
+        let map = {};
+        try { map = JSON.parse(localStorage.getItem(REMINDER_LS_KEY) || '{}'); } catch {}
+        fresh.forEach(p => { delete map[p.uid]; });
+        try { localStorage.setItem(REMINDER_LS_KEY, JSON.stringify(map)); } catch {}
+      }
+    }).catch(err => {
+      console.warn('[avail-ping] unexpected error — rolling back cooldown:', err && err.message);
+      let map = {};
+      try { map = JSON.parse(localStorage.getItem(REMINDER_LS_KEY) || '{}'); } catch {}
+      fresh.forEach(p => { delete map[p.uid]; });
+      try { localStorage.setItem(REMINDER_LS_KEY, JSON.stringify(map)); } catch {}
     });
   }
 
