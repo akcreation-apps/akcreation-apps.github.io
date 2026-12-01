@@ -10,7 +10,7 @@
       "prefix": "tcd",
       "encKey": "TCD-FOOD-CAFE",
       "whatsapp": "9114191989",
-      "is_active": true,
+      "is_active": false,
       "min_qty_per_item": 10,
       "lead_time_hours": 12,
       "notes": "",
