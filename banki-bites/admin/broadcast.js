@@ -206,6 +206,73 @@ async function loadLastOrderByPhone(db) {
   return out;
 }
 
+// Full-history scan with NO 60-day cutoff. Runs only when admin clicks the
+// "Lost 60d+" chip, so the default Broadcast load stays cheap. Returns a
+// Map<phone, lastOrderMs> for every non-cancelled / non-fake order on record.
+// Cache never auto-expires: hydrate on every Broadcast open, refresh only
+// when the admin explicitly clicks the "Lost 60d+" chip.
+const DEEP_CACHE_KEY = 'bb_bc_lost_deep_v1';
+
+function readDeepCache() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DEEP_CACHE_KEY) || 'null');
+    if (!raw || typeof raw.t !== 'number' || !raw.map) return null;
+    return { t: raw.t, map: new Map(Object.entries(raw.map).map(([p, ms]) => [p, Number(ms)])) };
+  } catch { return null; }
+}
+function writeDeepCache(map) {
+  try {
+    const obj = {};
+    map.forEach((ms, phone) => { obj[phone] = ms; });
+    localStorage.setItem(DEEP_CACHE_KEY, JSON.stringify({ t: Date.now(), map: obj }));
+  } catch (err) {
+    console.warn('[broadcast] deep-cache write failed:', err.message);
+  }
+}
+
+// Guard only against concurrent in-flight calls (rapid double-click on the
+// Lost chip). Cleared on both success and failure so the *next* click truly
+// refetches — the latch inside renderBroadcast handles single-render de-dup.
+let _lostDeepScanPromise = null;
+async function loadLastOrderByPhoneDeep(db) {
+  if (_lostDeepScanPromise) return _lostDeepScanPromise;
+  _lostDeepScanPromise = (async () => {
+    const PAGE_SIZE = 300;
+    const MAX_PAGES = 200;
+    const out = new Map();
+    let cursor = null;
+    for (let i = 0; i < MAX_PAGES; i++) {
+      const constraints = [orderBy('created_at', 'desc')];
+      if (cursor) constraints.push(startAfter(cursor));
+      constraints.push(limit(PAGE_SIZE));
+      const snap = await getDocs(query(collection(db, COL.ORDERS), ...constraints));
+      if (snap.empty) break;
+      snap.forEach(d => {
+        const o = d.data();
+        if (o.status === 'cancelled' || o.status === 'fake') return;
+        const phone = (o.customer && o.customer.phone) || '';
+        if (!phone) return;
+        const ms = o.created_at?.toMillis?.();
+        if (!ms) return;
+        const prev = out.get(phone);
+        if (!prev || ms > prev) out.set(phone, ms);
+      });
+      if (snap.size < PAGE_SIZE) break;
+      cursor = snap.docs[snap.docs.length - 1];
+    }
+    writeDeepCache(out);
+    return out;
+  })();
+  try {
+    const result = await _lostDeepScanPromise;
+    _lostDeepScanPromise = null;
+    return result;
+  } catch (err) {
+    _lostDeepScanPromise = null;
+    throw err;
+  }
+}
+
 export async function renderBroadcast(root, db) {
   root.innerHTML = `
     <section class="bb-bc">
@@ -331,6 +398,7 @@ export async function renderBroadcast(root, db) {
           <div class="bb-bc__list-head">
             <span id="bcRecCount" class="bb-bc__list-count"></span>
             <span id="bcSegHint" class="bb-bc__list-hint"></span>
+            <span id="bcDeepCacheStatus" class="bb-bc__list-hint" hidden></span>
           </div>
 
           <div id="bcList" class="bb-bc__list" role="list"></div>
@@ -359,6 +427,7 @@ export async function renderBroadcast(root, db) {
   const previewSrc   = root.querySelector('#bcPreviewSrc');
   const segmentsEl   = root.querySelector('#bcSegments');
   const segHint      = root.querySelector('#bcSegHint');
+  const deepStatusEl = root.querySelector('#bcDeepCacheStatus');
 
   const msgEl    = root.querySelector('#bcMsg');
   const imgEl    = root.querySelector('#bcImg');
@@ -379,6 +448,9 @@ export async function renderBroadcast(root, db) {
   // template (vs. typed by the admin). We only auto-load and auto-clear
   // when this flag matches — never clobber admin-typed content.
   let autoFilled = false;
+  // One-shot latch: full-history order scan for the "Lost 60d+" chip runs at
+  // most once per Broadcast open (see the segment click handler below).
+  let _lostDeepScanDone = false;
 
   function hasRealName(c) {
     // A "real" name is anything that survives the prettyName rule — i.e. not
@@ -446,6 +518,34 @@ export async function renderBroadcast(root, db) {
     if (daysAgo === 0) return 'Ordered today';
     if (daysAgo === 1) return 'Ordered yesterday';
     return `Ordered ${daysAgo}d ago`;
+  }
+  // Applies a {phone → lastOrderMs} map from the deep-history scan onto the
+  // in-memory customer list, filling real daysAgo for rows the 60d sweep
+  // left blank. Returns the count of rows updated.
+  function applyDeepMap(deepMap) {
+    let filled = 0;
+    for (const c of customers) {
+      if (c.daysAgo !== null) continue;
+      const ms = deepMap.get(c.phone);
+      if (!ms) continue;
+      c.lastOrderAt = ms;
+      c.daysAgo = calendarDaysAgo(ms);
+      filled += 1;
+    }
+    return filled;
+  }
+  // Renders the "Lost 60d+ data cached at HH:MM" pill shown next to the
+  // list header. Hidden until the deep scan has produced data.
+  function renderDeepCacheStatus(cachedAtMs) {
+    if (!deepStatusEl) return;
+    if (!cachedAtMs) { deepStatusEl.hidden = true; return; }
+    const t = new Date(cachedAtMs);
+    const hh = String(t.getHours()).padStart(2, '0');
+    const mm = String(t.getMinutes()).padStart(2, '0');
+    const dd = String(t.getDate()).padStart(2, '0');
+    const mo = String(t.getMonth() + 1).padStart(2, '0');
+    deepStatusEl.hidden = false;
+    deepStatusEl.innerHTML = `<i class="fas fa-database"></i> Lost 60d+ history cached • ${dd}/${mo} ${hh}:${mm}`;
   }
   function daysAgoIcon(daysAgo) {
     return ({
@@ -592,7 +692,7 @@ export async function renderBroadcast(root, db) {
     renderList(); updateSelInfo(); updatePreview();
   });
 
-  segmentsEl.addEventListener('click', e => {
+  segmentsEl.addEventListener('click', async e => {
     const btn = e.target.closest('.bb-bc__seg');
     if (!btn) return;
     const id = btn.dataset.seg;
@@ -617,6 +717,29 @@ export async function renderBroadcast(root, db) {
     updateSegments();
     renderList();
     updatePreview();
+    // "Lost 60d+" shows real "Ordered Nd ago" labels. The default load uses
+    // a cheap 60-day sweep so lost customers initially read "Never ordered";
+    // the full-history data is fetched only when the admin clicks this chip.
+    // Runs at most once per Broadcast open (latch) and persists the map to
+    // localStorage so future opens hydrate for free until the next click.
+    if (id === 'lost' && !_lostDeepScanDone) {
+      window.bbBusy('Fetching last-order dates…');
+      try {
+        const deepMap = await loadLastOrderByPhoneDeep(db);
+        applyDeepMap(deepMap);
+        _lostDeepScanDone = true;
+        // Fresh fetch → persist cache (loadLastOrderByPhoneDeep already wrote
+        // it; just read the stamp back so the badge shows the exact save time).
+        const fresh = readDeepCache();
+        renderDeepCacheStatus(fresh ? fresh.t : Date.now());
+        updateSegments();
+        renderList();
+      } catch (err) {
+        console.warn('[broadcast] deep lost-scan failed:', err.message);
+      } finally {
+        window.bbDone();
+      }
+    }
   });
   clearBtn.addEventListener('click', () => { selected.clear(); renderList(); updateSelInfo(); });
 
@@ -740,6 +863,16 @@ export async function renderBroadcast(root, db) {
     });
   } finally {
     window.bbDone();
+  }
+  // Hydrate from the persistent deep-history cache (if any) so "Lost 60d+"
+  // shows real "Ordered Nd ago" labels on every open without a click, and
+  // the status badge surfaces when the cache was last refreshed. The latch
+  // is deliberately left false here — the admin's next click on the "Lost
+  // 60d+" chip is the explicit signal to refresh the cache.
+  const hydrated = readDeepCache();
+  if (hydrated) {
+    applyDeepMap(hydrated.map);
+    renderDeepCacheStatus(hydrated.t);
   }
   updatePreview();
   updateSegments();
