@@ -723,6 +723,34 @@ export async function renderBroadcast(root, db) {
     // Runs at most once per Broadcast open (latch) and persists the map to
     // localStorage so future opens hydrate for free until the next click.
     if (id === 'lost' && !_lostDeepScanDone) {
+      // If a cache already exists, ask the admin whether to spend the reads
+      // on a fresh fetch or stick with cached data. First-time (no cache)
+      // goes straight to fetch — nothing to compare against.
+      const cached = readDeepCache();
+      let doFetch = true;
+      if (cached) {
+        const t = new Date(cached.t);
+        const stamp = `${String(t.getDate()).padStart(2,'0')}/${String(t.getMonth()+1).padStart(2,'0')} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
+        const choice = await Swal.fire({
+          title: 'Fetch latest or use cache?',
+          html: `Cached "Lost 60d+" history was last fetched on <strong>${stamp}</strong>.<br><br>Fetching fresh data runs a full orders scan (Firestore reads). Cached data is instant and free.`,
+          icon: 'question',
+          showDenyButton: true,
+          showCancelButton: true,
+          confirmButtonText: '<i class="fas fa-rotate"></i> Fetch latest',
+          denyButtonText: '<i class="fas fa-database"></i> Use cached',
+          cancelButtonText: 'Cancel',
+          reverseButtons: true,
+        });
+        if (choice.isDismissed) return;      // Cancel → don't latch, don't fetch
+        if (choice.isDenied) {               // Use cached → latch, no fetch
+          _lostDeepScanDone = true;
+          return;
+        }
+        // Confirmed → fall through to fetch
+        doFetch = true;
+      }
+      if (!doFetch) return;
       window.bbBusy('Fetching last-order dates…');
       try {
         const deepMap = await loadLastOrderByPhoneDeep(db);
