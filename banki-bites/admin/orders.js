@@ -668,25 +668,20 @@ export async function renderOrders(root, db) {
   const REMINDER_COOLDOWN_MS = 15 * 60 * 1000;
   const REMINDER_LS_KEY = 'bb_partner_avail_ping_sent_at';
   function maybePingOfflinePartners(order) {
-    const adminUids = (window.__bbAdminUids instanceof Set)
-      ? window.__bbAdminUids
-      : new Set();
-    // Treat partner as "online" only when is_online === true. Legacy docs
-    // with the field missing DON'T count as online for this gate (we want to
-    // ping them if they haven't explicitly marked themselves Available).
-    const nonAdminActive = staff.filter(s =>
-      s.is_active !== false && !adminUids.has(s.uid)
-    );
-    const onlineCount = nonAdminActive.filter(s => s.is_online === true).length;
+    // Simple gate: if 1 or fewer active partners are currently online,
+    // treat the situation as "nobody to deliver" and WA every other active
+    // partner who is NOT online, nudging them to flip Available.
+    // Admin-vs-non-admin distinction was unreliable — this just counts heads.
+    const active = staff.filter(s => s.is_active !== false);
+    const onlineCount = active.filter(s => s.is_online === true).length;
     console.log('[avail-ping] staff=' + staff.length,
-      'adminUids=' + adminUids.size,
-      'nonAdminActive=' + nonAdminActive.length,
-      'onlineNonAdmin=' + onlineCount);
-    if (onlineCount > 0) {
-      console.log('[avail-ping] skip: at least one non-admin partner is online');
+      'active=' + active.length,
+      'online=' + onlineCount);
+    if (onlineCount > 1) {
+      console.log('[avail-ping] skip: more than 1 partner is online');
       return;
     }
-    const toPing = nonAdminActive
+    const toPing = active
       .filter(s => s.is_online !== true && s.phone)
       .map(s => ({ uid: s.uid, name: s.name || '', phone: s.phone || '' }));
     if (!toPing.length) {
