@@ -430,6 +430,9 @@ async function renderEarnings(ctx) {
 function renderEarningsRow(b) {
   const status = b.status || 'new';
   const fare = b.fare ? `₹${b.fare}` : '<i class="text-muted-an">no fare</i>';
+  const customer = b.customer || {};
+  const parenMatch = (customer.name || '').match(/\(([^)]+)\)/);
+  const customerDisplayName = parenMatch ? parenMatch[1].trim() : (customer.name || '');
   const payChip = status === 'completed'
     ? (b.paid
         ? `<span class="chip completed"><i class="fas fa-circle-check" aria-hidden="true"></i> Paid</span>`
@@ -448,6 +451,8 @@ function renderEarningsRow(b) {
     <div class="row-meta">
       <div><b>Fare</b> ${fare}</div>
       <div><b>Passengers</b> ${escapeHtml(b.passengers || '?')}</div>
+      ${customerDisplayName ? `<div><b>Customer</b> ${escapeHtml(customerDisplayName)}</div>` : ''}
+      ${customer.phone ? `<div><b>Phone</b> <a href="tel:${escapeHtml(customer.phone)}">${escapeHtml(customer.phone)}</a></div>` : ''}
     </div>
   </div>
   `;

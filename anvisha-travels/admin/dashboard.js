@@ -280,13 +280,26 @@ export async function renderDashboard(ctx) {
     const trInRange = tripsV.filter(t => inRange(t, 'createdAt'));
     const exInRange = expensesV.filter(e => inRange(e, 'date'));
 
+    // Booking-first, trip-fallback for fuel so we never double-count when a
+    // trip is tied to a booking that already holds fuel data. Used by direct
+    // cost KPI, monthly P&L chart, and the fuel-type doughnut below.
+    const bookingByIdAll = new Map(bookingsV.map(b => [b.id, b]));
+    const linkedBookingHasFuel = t => {
+      if (!t.bookingId) return false;
+      const b = bookingByIdAll.get(t.bookingId);
+      return !!(b && b.fuel && b.fuel.cost != null);
+    };
+
     // ── Revenue: fare from completed bookings ──
     const completedBookings = bookingsV.filter(b => (b.status === 'completed') && (inRange(b, 'completedAt') || inRange(b, 'createdAt')));
     const revenue = completedBookings.reduce((a, b) => a + Number(b.fare || 0), 0);
 
-    // ── Direct costs: fuel from bookings + misc from trips ──
-    const fuelCost = bkInRange.reduce(
+    // ── Direct costs: fuel (booking-first, trip-fallback) + misc from trips ──
+    const fuelFromBookings = bkInRange.reduce(
       (a, b) => a + Number((b.fuel && b.fuel.cost) || 0), 0);
+    const fuelFromTrips = trInRange.reduce(
+      (a, t) => linkedBookingHasFuel(t) ? a : a + Number((t.fuel && t.fuel.cost) || 0), 0);
+    const fuelCost = fuelFromBookings + fuelFromTrips;
     const miscCost = trInRange.reduce(
       (a, t) => a + Number(t.miscCost || 0), 0);
     const direct = fuelCost + miscCost;
@@ -362,17 +375,23 @@ export async function renderDashboard(ctx) {
         }, 0)
       );
       const directByMonth = months.map(m => {
-        const fuelPart = bookingsV.reduce((a, b) => {
+        const fuelBookingPart = bookingsV.reduce((a, b) => {
           const d = toDateSafe(b.completedAt) || toDateSafe(b.createdAt) || (b.date && new Date(b.date));
           if (!inMonth(d, m)) return a;
           return a + Number((b.fuel && b.fuel.cost) || 0);
+        }, 0);
+        const fuelTripPart = tripsV.reduce((a, t) => {
+          const d = toDateSafe(t.createdAt) || (t.date && new Date(t.date));
+          if (!inMonth(d, m)) return a;
+          if (linkedBookingHasFuel(t)) return a;
+          return a + Number((t.fuel && t.fuel.cost) || 0);
         }, 0);
         const miscPart = tripsV.reduce((a, t) => {
           const d = toDateSafe(t.createdAt) || (t.date && new Date(t.date));
           if (!inMonth(d, m)) return a;
           return a + Number(t.miscCost || 0);
         }, 0);
-        return fuelPart + miscPart;
+        return fuelBookingPart + fuelTripPart + miscPart;
       });
       const opexByMonth = months.map(m =>
         expensesV.reduce((a, e) => {
@@ -492,13 +511,19 @@ export async function renderDashboard(ctx) {
       }));
     }
 
-    // ── Fuel breakdown (by fuel type, ₹ from bookings in range) ──
+    // ── Fuel breakdown (booking-first, trip-fallback, ₹ in range) ──
     {
       const byType = new Map();
       bkInRange.forEach(b => {
         if (!b.fuel || !b.fuel.cost) return;
         const k = (b.fuel.type || 'Unknown').trim() || 'Unknown';
         byType.set(k, (byType.get(k) || 0) + Number(b.fuel.cost || 0));
+      });
+      trInRange.forEach(t => {
+        if (!t.fuel || !t.fuel.cost) return;
+        if (linkedBookingHasFuel(t)) return;
+        const k = (t.fuel.type || 'Unknown').trim() || 'Unknown';
+        byType.set(k, (byType.get(k) || 0) + Number(t.fuel.cost || 0));
       });
       const labels = [...byType.keys()];
       const data   = labels.map(k => byType.get(k));

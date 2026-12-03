@@ -5,6 +5,8 @@ import {
 } from 'https://www.gstatic.com/firebasejs/9.20.0/firebase-firestore.js';
 import { fmtDate, fmtDateTime, fmtTimeLabel, toDateSafe, wirePhoneInput, wirePlaceAutocomplete } from './analytics.js';
 
+const FUEL_TYPES = ['CNG', 'Petrol', 'Diesel'];
+
 // Shared place registry — a single doc at anvisha_meta/places with a `list`
 // array. Both admin and driver write to it (arrayUnion) when saving a trip or
 // booking; both read from it. This way a place typed by the admin appears in
@@ -202,6 +204,23 @@ async function renderDriverForm(host, db, ctx) {
         <input id="dt-notes" type="text" class="f-input" placeholder="anything to flag for admin">
       </div>
     </div>
+    <div class="f-row cols-3">
+      <div class="f-group">
+        <label class="f-label" for="dt-ftype">Fuel type <span class="text-muted-an" style="font-weight:400;">— optional</span></label>
+        <select id="dt-ftype" class="f-select">
+          <option value="">—</option>
+          ${FUEL_TYPES.map(f => `<option value="${f}">${f}</option>`).join('')}
+        </select>
+      </div>
+      <div class="f-group">
+        <label class="f-label" for="dt-fcost">Fuel cost (₹) <span class="text-muted-an" style="font-weight:400;">— optional</span></label>
+        <input id="dt-fcost" type="number" class="f-input" min="0" step="1" inputmode="numeric" placeholder="e.g. 480">
+      </div>
+      <div class="f-group">
+        <label class="f-label" for="dt-fqty">Fuel qty (L / kg) <span class="text-muted-an" style="font-weight:400;">— optional</span></label>
+        <input id="dt-fqty" type="number" class="f-input" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 4.5">
+      </div>
+    </div>
     <button id="dt-save" class="btn-an btn-an-block mt-12"><i class="fas fa-check"></i> Save trip</button>
   `;
   // Source / destination autocomplete from known places.
@@ -229,7 +248,7 @@ async function renderDriverForm(host, db, ctx) {
       Swal.fire({ icon: 'success', title: 'Trip logged', timer: 1400, showConfirmButton: false });
       // Reset trip-specific fields but keep date AND source (drivers usually
       // depart from the same town all day — re-typing it is friction).
-      ['dt-km','dt-dst','dt-cust-name','dt-cust-phone','dt-misc','dt-notes'].forEach(id => host.querySelector('#' + id).value = '');
+      ['dt-km','dt-dst','dt-cust-name','dt-cust-phone','dt-misc','dt-notes','dt-ftype','dt-fcost','dt-fqty'].forEach(id => host.querySelector('#' + id).value = '');
     } catch (e) {
       window.avDone();
       Swal.fire('Save failed', e.message || String(e), 'error');
@@ -246,9 +265,22 @@ function collectDriverForm(host) {
   const notes    = host.querySelector('#dt-notes').value.trim();
   const custName  = host.querySelector('#dt-cust-name').value.trim();
   const custPhone = host.querySelector('#dt-cust-phone').value.replace(/\D/g, '').slice(-10);
+  const ftype    = host.querySelector('#dt-ftype').value;
+  const fcostRaw = host.querySelector('#dt-fcost').value;
+  const fqtyRaw  = host.querySelector('#dt-fqty').value;
+  const fcost    = fcostRaw === '' ? null : parseFloat(fcostRaw);
+  const fqty     = fqtyRaw === ''  ? null : parseFloat(fqtyRaw);
 
   if (!date || isNaN(km) || km <= 0 || !src || !dst) {
     Swal.fire('Missing fields', 'Please fill date, km and route.', 'warning');
+    return null;
+  }
+  if (fcost != null && isNaN(fcost)) {
+    Swal.fire('Invalid fuel cost', 'Fuel cost must be a number (or leave it empty).', 'warning');
+    return null;
+  }
+  if (fqty != null && isNaN(fqty)) {
+    Swal.fire('Invalid fuel qty', 'Fuel qty must be a number (or leave it empty).', 'warning');
     return null;
   }
   // Customer fields are a reference hint for admin — they never auto-create
@@ -256,12 +288,16 @@ function collectDriverForm(host) {
   const customerRef = (custName || custPhone)
     ? { name: custName || null, phone: custPhone || null }
     : null;
+  const fuel = (fcost == null && fqty == null && !ftype)
+    ? null
+    : { type: ftype || null, qty: fqty, cost: fcost };
   return {
     date, km,
     route: { source: src, destination: dst },
     miscCost: misc,
     notes: notes || null,
     customerRef,
+    fuel,
   };
 }
 
@@ -315,6 +351,7 @@ function renderRow(t, opts) {
       ${renderWhoLine(t)}
       <div><b>Distance</b> ${escapeHtml(String(t.km ?? 0))} km</div>
       <div><b>Misc</b> ₹${escapeHtml(String(t.miscCost ?? 0))}</div>
+      ${t.fuel ? `<div><b>Fuel</b> ${escapeHtml(t.fuel.type || '—')}${t.fuel.qty != null ? ' · ' + escapeHtml(String(t.fuel.qty)) : ''} · ₹${escapeHtml(String(t.fuel.cost ?? 0))}</div>` : ''}
       ${renderCustomerRef(t)}
       ${t.notes ? `<div><b>Notes</b> ${escapeHtml(t.notes)}</div>` : ''}
     </div>
@@ -432,6 +469,11 @@ async function openTripLogModal(db, ctx, isAdmin) {
           <div class="f-group"><label class="f-label" for="tlm-misc">Misc ₹</label><input id="tlm-misc" type="number" class="f-input" min="0" inputmode="numeric"></div>
           <div class="f-group"><label class="f-label" for="tlm-notes">Notes</label><input id="tlm-notes" type="text" class="f-input"></div>
         </div>
+        <div class="f-row cols-3">
+          <div class="f-group"><label class="f-label" for="tlm-ftype">Fuel type</label><select id="tlm-ftype" class="f-select"><option value="">—</option>${FUEL_TYPES.map(f => `<option value="${f}">${f}</option>`).join('')}</select></div>
+          <div class="f-group"><label class="f-label" for="tlm-fcost">Fuel cost ₹</label><input id="tlm-fcost" type="number" class="f-input" min="0" step="1" inputmode="numeric"></div>
+          <div class="f-group"><label class="f-label" for="tlm-fqty">Fuel qty (L/kg)</label><input id="tlm-fqty" type="number" class="f-input" min="0" step="0.1" inputmode="decimal"></div>
+        </div>
       </div>
     `,
     preConfirm: () => {
@@ -448,12 +490,21 @@ async function openTripLogModal(db, ctx, isAdmin) {
       const customerRef = (custName || custPhone)
         ? { name: custName || null, phone: custPhone || null }
         : null;
+      const ftype   = document.getElementById('tlm-ftype').value;
+      const fcostRaw = document.getElementById('tlm-fcost').value;
+      const fqtyRaw  = document.getElementById('tlm-fqty').value;
+      const fcost = fcostRaw === '' ? null : parseFloat(fcostRaw);
+      const fqty  = fqtyRaw === ''  ? null : parseFloat(fqtyRaw);
+      if (fcost != null && isNaN(fcost)) { Swal.showValidationMessage('Fuel cost must be a number'); return false; }
+      if (fqty  != null && isNaN(fqty))  { Swal.showValidationMessage('Fuel qty must be a number');  return false; }
+      const fuel = (fcost == null && fqty == null && !ftype) ? null : { type: ftype || null, qty: fqty, cost: fcost };
       return {
         date, km,
         route: { source: src, destination: dst },
         miscCost: parseFloat(document.getElementById('tlm-misc').value) || 0,
         notes: document.getElementById('tlm-notes').value.trim() || null,
         customerRef,
+        fuel,
       };
     },
   });
@@ -505,6 +556,11 @@ async function openTripEditModal(db, trip) {
           <div class="f-group"><label class="f-label" for="tem-misc">Misc ₹</label><input id="tem-misc" type="number" class="f-input" min="0" inputmode="numeric" value="${escapeAttr(trip.miscCost != null ? String(trip.miscCost) : '')}"></div>
           <div class="f-group"><label class="f-label" for="tem-notes">Notes</label><input id="tem-notes" type="text" class="f-input" value="${escapeAttr(trip.notes || '')}"></div>
         </div>
+        <div class="f-row cols-3">
+          <div class="f-group"><label class="f-label" for="tem-ftype">Fuel type</label><select id="tem-ftype" class="f-select"><option value="">—</option>${FUEL_TYPES.map(f => `<option value="${f}"${(trip.fuel && trip.fuel.type) === f ? ' selected' : ''}>${f}</option>`).join('')}</select></div>
+          <div class="f-group"><label class="f-label" for="tem-fcost">Fuel cost ₹</label><input id="tem-fcost" type="number" class="f-input" min="0" step="1" inputmode="numeric" value="${escapeAttr(trip.fuel && trip.fuel.cost != null ? String(trip.fuel.cost) : '')}"></div>
+          <div class="f-group"><label class="f-label" for="tem-fqty">Fuel qty (L/kg)</label><input id="tem-fqty" type="number" class="f-input" min="0" step="0.1" inputmode="decimal" value="${escapeAttr(trip.fuel && trip.fuel.qty != null ? String(trip.fuel.qty) : '')}"></div>
+        </div>
       </div>
     `,
     preConfirm: () => {
@@ -521,12 +577,21 @@ async function openTripEditModal(db, trip) {
       const customerRef = (custName || custPhone)
         ? { name: custName || null, phone: custPhone || null }
         : null;
+      const ftype   = document.getElementById('tem-ftype').value;
+      const fcostRaw = document.getElementById('tem-fcost').value;
+      const fqtyRaw  = document.getElementById('tem-fqty').value;
+      const fcost = fcostRaw === '' ? null : parseFloat(fcostRaw);
+      const fqty  = fqtyRaw === ''  ? null : parseFloat(fqtyRaw);
+      if (fcost != null && isNaN(fcost)) { Swal.showValidationMessage('Fuel cost must be a number'); return false; }
+      if (fqty  != null && isNaN(fqty))  { Swal.showValidationMessage('Fuel qty must be a number');  return false; }
+      const fuel = (fcost == null && fqty == null && !ftype) ? null : { type: ftype || null, qty: fqty, cost: fcost };
       return {
         date, km,
         route: { source: src, destination: dst },
         miscCost: parseFloat(document.getElementById('tem-misc').value) || 0,
         notes: document.getElementById('tem-notes').value.trim() || null,
         customerRef,
+        fuel,
       };
     },
   });
