@@ -55,6 +55,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -73,6 +74,16 @@ body {
 }
 #appShell > .content { flex: 1 0 auto; }
 #appShell > .admin-footer { flex-shrink: 0; margin-top: auto; }
+
+/* Managers see the approved sections only. Keep this in sync with the tab
+   allowlist in app.js. */
+body.manager-view .tab-btn:not([data-tab="orders"]):not([data-tab="partners"]):not([data-tab="report"]),
+body.manager-view .tab-panel:not(#tab-orders):not(#tab-partners):not(#tab-report),
+body.manager-view .admin-footer { display: none !important; }
+body.manager-view .tab-btn[data-tab="orders"],
+body.manager-view .tab-btn[data-tab="partners"],
+body.manager-view .tab-btn[data-tab="report"] { display: flex !important; }
+body.manager-view .sidebar-nav { padding-top: 12px; }
 
 /* Bootstrap overrides for dark surfaces */
 .form-control, .form-control:focus,

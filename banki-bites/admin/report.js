@@ -416,6 +416,7 @@ export async function renderReport(root, db) {
   let lastReport = null;
 
   runBtn.addEventListener('click', async () => {
+    const canReportGrocery = window.__bbAdminRole !== 'manager';
     const pick = await Swal.fire({
       title: 'Generate Report',
       html: `
@@ -424,10 +425,10 @@ export async function renderReport(root, db) {
             <input type="radio" name="bbReportType" value="food" checked>
             <span><strong>Food Orders</strong><br><small style="color:#64748b;">Delivered orders for the selected date</small></span>
           </label>
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          ${canReportGrocery ? `<label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
             <input type="radio" name="bbReportType" value="grocery">
             <span><strong>Grocery Orders</strong><br><small style="color:#64748b;">All orders in <code>order_confirmed</code> or <code>assigned</code> state</small></span>
-          </label>
+          </label>` : ''}
         </div>`,
       showCancelButton: true,
       confirmButtonText: 'Generate',

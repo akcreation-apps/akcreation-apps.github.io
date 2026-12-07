@@ -49,6 +49,11 @@ function isValidPhone(raw) {
 }
 
 export async function renderPartners(root, db) {
+  const canManagePartners = window.__bbAdminRole !== 'manager';
+  if (typeof root._maintenanceUnsub === 'function') {
+    try { root._maintenanceUnsub(); } catch {}
+    root._maintenanceUnsub = null;
+  }
   root.innerHTML = `
     <style>
       /* BankiMart storefront status card — sits at the top of the
@@ -139,11 +144,11 @@ export async function renderPartners(root, db) {
     </details>
 
     <div class="section-header section-header--compact section-header--end">
-      <button id="addPartnerBtn" class="btn btn-sm btn-primary"><i class="fas fa-plus mr-1"></i> Add partner</button>
+      ${canManagePartners ? '<button id="addPartnerBtn" class="btn btn-sm btn-primary"><i class="fas fa-plus mr-1"></i> Add partner</button>' : ''}
     </div>
     <div id="partnersList" class="card-list"><div class="bb-loader-block">Loading restaurants…</div></div>
   `;
-  document.getElementById('addPartnerBtn').addEventListener('click', () => openEditor(db, null, root));
+  if (canManagePartners) document.getElementById('addPartnerBtn').addEventListener('click', () => openEditor(db, null, root));
   wireStorefrontToggle(root, db);
   try { await whenChartReady(); } catch (e) { console.warn('[partners] Chart.js unavailable:', e.message); }
   wireStatsBlockResize(root.querySelector('.stats-block'));
@@ -162,6 +167,8 @@ function wireStorefrontToggle(root, db) {
   const btnLabel = root.querySelector('#bmStoreBtnLabel');
   const title = root.querySelector('#bmStoreTitle');
   if (!card || !btn) return;
+  const canManagePartners = window.__bbAdminRole !== 'manager';
+  if (!canManagePartners) btn.hidden = true;
 
   const paint = (enabled) => {
     card.hidden = false;
@@ -174,13 +181,15 @@ function wireStorefrontToggle(root, db) {
 
   // Live-subscribe so the card reflects a change made from another tab.
   const ref = doc(db, COL.META, 'bankimart_maintenance');
-  onSnapshot(ref, snap => {
+  root._maintenanceUnsub = onSnapshot(ref, snap => {
     const enabled = snap.exists() && snap.data().enabled === true;
     paint(enabled);
   }, err => {
     console.warn('[partners] maintenance flag listener failed:', err.message);
     paint(false);
   });
+
+  if (!canManagePartners) return;
 
   btn.addEventListener('click', async () => {
     const currentlyOffline = card.classList.contains('bm-store--offline');
@@ -268,9 +277,26 @@ async function renderPartnerCharts(db) {
     putDashboardDataIntoCache(source, { partners, ordersAll: orders });
     analyticsFetchedAt = Date.now();
   }
+  const managerView = window.__bbAdminRole === 'manager';
+  const removedPartnerKeys = new Set();
+  if (managerView) {
+    partners.filter(partner => partner.is_removed === true).forEach(partner => {
+      const urlPath = String(partner.url || '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+      [partner.id, partner.name, urlPath.split('/').pop()].forEach(value => {
+        const key = String(value || '').trim().toLowerCase();
+        if (key) removedPartnerKeys.add(key);
+      });
+    });
+    partners = partners.filter(partner => partner.is_removed !== true);
+  }
   paintLastFetchedInto(document.getElementById('partnersLastFetched'), analyticsFetchedAt);
 
-  const g = groupBy(orders.filter(isDelivered), o => o.restaurant_name || o.restaurant_id || 'Unknown');
+  const visibleDeliveredOrders = orders.filter(isDelivered).filter(order => {
+    if (!managerView) return true;
+    return ![order.restaurant_name, order.restaurant_id, order.restaurant_folder]
+      .some(value => removedPartnerKeys.has(String(value || '').trim().toLowerCase()));
+  });
+  const g = groupBy(visibleDeliveredOrders, o => o.restaurant_name || o.restaurant_id || 'Unknown');
   const top = topN(g, 8);
   const topNames = top.map(([k]) => k);
 
@@ -293,11 +319,18 @@ async function renderPartnerCharts(db) {
   const removed = partners.filter(x => x.is_removed === true).length;
   const activeVisible = partners.filter(x => x.is_active !== false && x.is_removed !== true).length;
   const closedVisible = partners.length - removed - activeVisible;
+  const partnerStatusLabels = managerView ? ['Active', 'Closed'] : ['Active', 'Closed', 'Removed'];
+  const partnerStatusValues = managerView
+    ? [activeVisible, closedVisible]
+    : [activeVisible, closedVisible, removed];
+  const partnerStatusColors = managerView
+    ? [p.status.delivered, p.status.pending || p.muted]
+    : [p.status.delivered, p.status.pending || p.muted, p.muted];
   mountPartnerChart('partnersActive', {
     type: 'doughnut',
     data: {
-      labels: ['Active', 'Closed', 'Removed'],
-      datasets: [{ data: [activeVisible, closedVisible, removed], backgroundColor: [p.status.delivered, p.status.pending || p.muted, p.muted], borderWidth: 0 }],
+      labels: partnerStatusLabels,
+      datasets: [{ data: partnerStatusValues, backgroundColor: partnerStatusColors, borderWidth: 0 }],
     },
     options: { plugins: { legend: { position: 'bottom' } }, cutout: '60%' },
   });
@@ -339,6 +372,9 @@ async function loadPartners(db, root, { force = false } = {}) {
     snap.forEach(d => partners.push({ id: d.id, ...d.data() }));
     if (partners.length) putDashboardDataIntoCache(source, { partners });
   }
+  if (window.__bbAdminRole === 'manager') {
+    partners = partners.filter(partner => partner.is_removed !== true);
+  }
   if (!partners.length) {
     list.innerHTML = `<div class="empty-state"><i class="fas fa-store"></i><p>No partners yet.</p></div>`;
     return;
@@ -348,6 +384,7 @@ async function loadPartners(db, root, { force = false } = {}) {
 }
 
 function renderCard(db, root, id, p) {
+  const canManagePartners = window.__bbAdminRole !== 'manager';
   const el = document.createElement('div');
   el.className = 'entity-card partner-card';
   const closeIcon = p.is_active ? 'fa-store-slash' : 'fa-store';
@@ -388,23 +425,23 @@ function renderCard(db, root, id, p) {
         <div class="ec-meta">${(p.services || []).join(' · ')} · ★ ${p.rating} · ${p.opening_hour}–${p.closing_hour}${p.eta_minutes !== '' && p.eta_minutes != null ? ` · <i class="fas fa-clock"></i> ${escapeHtml(String(p.eta_minutes))} min` : ''}</div>
         ${p.point_of_contact ? `<div class="ec-meta"><i class="fas fa-user-tie"></i> ${escapeHtml(p.point_of_contact)}</div>` : ''}
       </div>
-      <button class="icon-btn icon-btn--secondary" data-act="edit" title="Edit" aria-label="Edit ${escapeAttr(p.name)}">
+      ${canManagePartners ? `<button class="icon-btn icon-btn--secondary" data-act="edit" title="Edit" aria-label="Edit ${escapeAttr(p.name)}">
         <i class="fas fa-pen"></i>
-      </button>
+      </button>` : ''}
     </div>
     <div class="ec-actions ec-actions--bottom">
-      <button class="icon-btn ${closeBtnClass}" data-act="toggle" title="${closeLabel}" aria-label="${closeLabel} ${escapeAttr(p.name)}">
+      ${canManagePartners ? `<button class="icon-btn ${closeBtnClass}" data-act="toggle" title="${closeLabel}" aria-label="${closeLabel} ${escapeAttr(p.name)}">
         <i class="fas ${closeIcon}"></i>
-      </button>
+      </button>` : ''}
       ${callBtn}
       ${menuBtn}
-      <button class="icon-btn icon-btn--danger" data-act="del" title="Delete" aria-label="Delete ${escapeAttr(p.name)}">
+      ${canManagePartners ? `<button class="icon-btn icon-btn--danger" data-act="del" title="Delete" aria-label="Delete ${escapeAttr(p.name)}">
         <i class="fas fa-trash"></i>
-      </button>
+      </button>` : ''}
     </div>
   `;
-  el.querySelector('[data-act="edit"]').addEventListener('click', () => openEditor(db, { id, ...p }, root));
-  el.querySelector('[data-act="toggle"]').addEventListener('click', async () => {
+  if (canManagePartners) el.querySelector('[data-act="edit"]').addEventListener('click', () => openEditor(db, { id, ...p }, root));
+  if (canManagePartners) el.querySelector('[data-act="toggle"]').addEventListener('click', async () => {
     const action = p.is_active ? 'Close' : 'Open';
     const ok = await Swal.fire({
       title: `${action} ${p.name}?`,
@@ -430,7 +467,7 @@ function renderCard(db, root, id, p) {
       Swal.fire({ icon: 'error', title: 'Update failed', text: err.message });
     }
   });
-  el.querySelector('[data-act="del"]').addEventListener('click', async () => {
+  if (canManagePartners) el.querySelector('[data-act="del"]').addEventListener('click', async () => {
     const ok = await Swal.fire({
       title: `Delete ${p.name}?`,
       text: 'This action cannot be undone.',

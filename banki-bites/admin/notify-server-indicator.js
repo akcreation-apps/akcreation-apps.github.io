@@ -40,7 +40,13 @@ export function initNotifyServerIndicator() {
   async function ping() {
     const { server_url, notify_token } = cfg();
     if (!server_url || !notify_token) {
-      set('unknown', 'Notification server not configured', { reason: 'missing_config' }, server_url || '');
+      const managerView = window.__bbAdminRole === 'manager';
+      set(
+        'unknown',
+        managerView ? 'Notification server status unavailable' : 'Notification server not configured',
+        { reason: managerView ? 'manager_config_unavailable' : 'missing_config' },
+        server_url || '',
+      );
       return;
     }
     const controller = new AbortController();
@@ -131,8 +137,15 @@ export function initNotifyServerIndicator() {
         </div>`;
     } else {
       icon = 'info';
-      title = 'Notification server NOT CONFIGURED';
-      html = `
+      const managerView = window.__bbAdminRole === 'manager';
+      title = managerView ? 'Notification server status unavailable' : 'Notification server NOT CONFIGURED';
+      html = managerView ? `
+        <div style="text-align:left;font-size:13px;">
+          <div style="margin-bottom:6px;color:#6b7280;">
+            This account cannot access the server check configuration, so the live status could not be checked.
+          </div>
+          <div style="color:#6b7280;font-size:12px;">Ask an admin to enable a status-only check for managers.</div>
+        </div>` : `
         <div style="text-align:left;font-size:13px;">
           <div style="margin-bottom:6px;color:#6b7280;">
             Server URL and token haven't been saved yet.

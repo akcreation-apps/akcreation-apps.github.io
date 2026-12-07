@@ -879,6 +879,8 @@ function renderOrdersStats(all, filtered) {
 }
 
 function renderOrderCard(db, o, staff, customers, feeRules, suggestedName = '') {
+  const canDeleteOrder = window.__bbAdminRole !== 'manager';
+  const canGeneratePayLink = window.__bbAdminRole !== 'manager';
   const isFake = o.status === 'fake' || o.is_fake === true;
   const card = document.createElement('details');
   card.className = `entity-card order-card${isFake ? ' order-card--fake' : ''}`;
@@ -1223,7 +1225,7 @@ function renderOrderCard(db, o, staff, customers, feeRules, suggestedName = '') 
       <button class="btn btn-sm btn-outline-primary mr-auto" data-act="notifyEta" title="Send ETA greeting on WhatsApp">
         <i class="fab fa-whatsapp mr-1"></i> Notify ETA
       </button>` : ''}
-      ${!paymentCollected && !isFake && status !== 'cancelled' ? `
+      ${canGeneratePayLink && !paymentCollected && !isFake && status !== 'cancelled' ? `
       <button class="btn btn-sm btn-outline-primary" data-act="generatePayLink" title="Generate a 5-min UPI payment link and send on WhatsApp" ${isValidPhone(cust.phone) ? '' : 'hidden'}>
         <i class="fas fa-link mr-1"></i> Pay link
       </button>` : ''}
@@ -1231,9 +1233,9 @@ function renderOrderCard(db, o, staff, customers, feeRules, suggestedName = '') 
       <button class="btn btn-sm btn-outline-success mr-auto" data-act="thankYou" title="Send thank-you coupon on WhatsApp">
         <i class="fab fa-whatsapp mr-1"></i> Thank You
       </button>` : ''}
-      <button class="btn btn-sm btn-outline-danger" data-act="deleteOrder" title="Delete order permanently">
+      ${canDeleteOrder ? `<button class="btn btn-sm btn-outline-danger" data-act="deleteOrder" title="Delete order permanently">
         <i class="fas fa-trash-alt mr-1"></i> Delete
-      </button>
+      </button>` : ''}
       <button class="btn btn-sm ${isFake ? 'btn-warning' : 'btn-outline-danger'}" data-act="toggleFake">
         <i class="fas fa-triangle-exclamation mr-1"></i>${isFake ? 'Unmark fake' : 'Flag as fake'}
       </button>
@@ -2484,7 +2486,7 @@ function renderOrderCard(db, o, staff, customers, feeRules, suggestedName = '') 
     }
   });
 
-  card.querySelector('[data-act="deleteOrder"]').addEventListener('click', async () => {
+  if (canDeleteOrder) card.querySelector('[data-act="deleteOrder"]').addEventListener('click', async () => {
     const confirmed = await Swal.fire({
       icon: 'warning',
       title: 'Delete this order?',

@@ -6,7 +6,7 @@ const getAuthInstance = () => getAuthBase(APP_NAME);
 import {
   GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
 } from 'https://www.gstatic.com/firebasejs/9.20.0/firebase-auth.js';
-import { doc, getDoc, collection, query, where, limit, getDocs } from 'https://www.gstatic.com/firebasejs/9.20.0/firebase-firestore.js';
+import { doc, getDoc, collection, query, where, limit, getDocs, getDocsFromServer } from 'https://www.gstatic.com/firebasejs/9.20.0/firebase-firestore.js';
 
 import { renderPartners } from './partners.js';
 import { renderOrders }   from './orders.js';
@@ -69,6 +69,7 @@ function showShell() {
 }
 
 let currentUser = null;
+let currentRole = null;
 let renderedTabs = {};
 
 // ── BankiMart grocery maintenance flag ───────────────────────────────
@@ -177,22 +178,69 @@ document.addEventListener('DOMContentLoaded', () => {
         showSignIn();
         return;
       }
-      let admins;
+      let isManager = false;
       try {
-        const db = await getDb();
-        admins = await getDoc(doc(db, COL.META, 'admins'));
+        const token = await user.getIdTokenResult(true);
+        isManager = token.claims.manager === true || token.claims.role === 'manager';
       } catch (err) {
-        console.error('[admin] admins doc fetch failed', err);
-        authError.innerHTML = `Lookup failed: <code>${err.code || ''}</code> ${err.message}<br><small>UID: <code>${user.uid}</code></small>`;
-        authError.hidden = false;
-        showSignIn();
-        await signOut(auth);
-        return;
+        console.warn('[admin] manager role claim lookup failed', err);
       }
-      const allowedUids = admins.exists() ? (admins.data().uids || []) : [];
+
+      // Check the manager UID registry first. Some rules intentionally let
+      // managers use the registry only inside other rules, not read it directly.
+      let managerRegistryReadFailed = false;
+      if (!isManager) {
+        try {
+          const managerDoc = await getDoc(doc(await getDb(), COL.META, 'managers'));
+          const managerUids = managerDoc.exists() ? (managerDoc.data().uids || []) : [];
+          isManager = managerUids.includes(user.uid);
+        } catch (err) {
+          managerRegistryReadFailed = true;
+          console.warn('[admin] manager UID lookup unavailable', err);
+        }
+      }
+
+      let admins;
+      let allowedUids = [];
+      let isAdmin = false;
+      if (!isManager) {
+        try {
+          admins = await getDoc(doc(await getDb(), COL.META, 'admins'));
+          allowedUids = admins.exists() ? (admins.data().uids || []) : [];
+          isAdmin = allowedUids.includes(user.uid);
+        } catch (err) {
+          console.error('[admin] admins doc fetch failed', err);
+          // Firestore rules can allow all managers to read Orders without
+          // granting them direct reads of either role registry document.
+          try {
+            await getDocsFromServer(query(collection(await getDb(), COL.ORDERS), limit(1)));
+            isManager = true;
+          } catch (probeErr) {
+            console.warn('[admin] manager Orders access probe failed', probeErr);
+          }
+          if (!isManager) {
+            authError.textContent = `Access check failed (${err.code || 'permission-denied'}). Give managers a Firebase manager custom claim, or allow them to read bankibites_meta/managers or query bankibites_orders under the manager rule.`;
+            authError.hidden = false;
+            showSignIn();
+            await signOut(auth);
+            return;
+          }
+        }
+      }
+      // When the admin registry is readable but this UID is not an admin,
+      // the allowed Orders query can identify managers whose registry is
+      // intentionally unreadable to clients.
+      if (!isAdmin && !isManager && managerRegistryReadFailed) {
+        try {
+          await getDocsFromServer(query(collection(await getDb(), COL.ORDERS), limit(1)));
+          isManager = true;
+        } catch (err) {
+          console.warn('[admin] manager Orders access probe failed', err);
+        }
+      }
       window.__bbAdminUids = new Set(allowedUids);
-      console.log('[admin] my uid:', user.uid, '| allowed uids:', allowedUids);
-      if (!allowedUids.includes(user.uid)) {
+      console.log('[admin] my uid:', user.uid, '| role:', isAdmin ? 'admin' : isManager ? 'manager' : 'unauthorised');
+      if (!isAdmin && !isManager) {
         authError.innerHTML = `
           Account <strong>${user.email}</strong> is not authorised.<br>
           <small>Your UID: <code>${user.uid}</code></small><br>
@@ -204,6 +252,11 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       currentUser = user;
+      currentRole = isAdmin ? 'admin' : 'manager';
+      window.__bbAdminRole = currentRole;
+      document.body.classList.toggle('manager-view', !isAdmin);
+      const roleLabel = document.getElementById('topbarRoleLabel');
+      if (roleLabel) roleLabel.textContent = isAdmin ? 'Admin' : 'Manager';
       // Keep the full email in the hidden span for a11y + anything that reads
       // it programmatically; show just the first letter in the avatar + full
       // email on hover and in the account popup.
@@ -237,6 +290,14 @@ document.addEventListener('DOMContentLoaded', () => {
         };
       }
       showShell();
+      if (!isAdmin) {
+        // Managers can see the status indicator, but its config read remains
+        // governed by Firestore rules and may be unavailable on their device.
+        try { initNotifySync(await getDb()); } catch {}
+        initNotifyServerIndicator();
+        activateTab('orders');
+        return;
+      }
       // Start pulling the notification-server config from Firestore so the
       // top-bar status indicator has credentials to ping with. The orders.js
       // tab also calls initNotifySync when it mounts, but we start it here
@@ -287,6 +348,7 @@ async function pickLandingTab(db) {
 }
 
 async function activateTab(name) {
+  if (currentRole === 'manager' && !['orders', 'partners', 'report'].includes(name)) name = 'orders';
   document.querySelectorAll('.tab-btn').forEach(b => {
     const isActive = b.dataset.tab === name;
     b.classList.toggle('active', isActive);
@@ -296,14 +358,29 @@ async function activateTab(name) {
   const panel = document.getElementById(`tab-${name}`);
   if (renderedTabs[name]) return;
   renderedTabs[name] = true;
-  const db = await getDb();
-  if (name === 'dashboard') await renderDashboard(panel, db, APP_NAME);
-  if (name === 'orders')    await renderOrders(panel, db, APP_NAME);
-  if (name === 'partners')  await renderPartners(panel, db, APP_NAME);
-  if (name === 'staff')     await renderStaff(panel, db, APP_NAME);
-  if (name === 'customers') await renderCustomers(panel, db, APP_NAME);
-  if (name === 'broadcast') await renderBroadcast(panel, db, APP_NAME);
-  if (name === 'report')    await renderReport(panel, db, APP_NAME);
-  if (name === 'grocery')   await renderGrocery(panel, db, APP_NAME);
-  if (name === 'settings')  await renderSettings(panel, db, APP_NAME);
+  try {
+    const db = await getDb();
+    if (name === 'dashboard') await renderDashboard(panel, db, APP_NAME);
+    if (name === 'orders')    await renderOrders(panel, db, APP_NAME);
+    if (name === 'partners')  await renderPartners(panel, db, APP_NAME);
+    if (name === 'staff')     await renderStaff(panel, db, APP_NAME);
+    if (name === 'customers') await renderCustomers(panel, db, APP_NAME);
+    if (name === 'broadcast') await renderBroadcast(panel, db, APP_NAME);
+    if (name === 'report')    await renderReport(panel, db, APP_NAME);
+    if (name === 'grocery')   await renderGrocery(panel, db, APP_NAME);
+    if (name === 'settings')  await renderSettings(panel, db, APP_NAME);
+  } catch (err) {
+    renderedTabs[name] = false;
+    console.error(`[admin] ${name} tab failed to load`, err);
+    const message = document.createElement('p');
+    message.className = 'alert alert-danger';
+    message.setAttribute('role', 'alert');
+    message.textContent = `Couldn't load ${name}: ${err.message || 'Unknown error'}`;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn btn-sm btn-outline-primary';
+    retry.textContent = 'Retry';
+    retry.addEventListener('click', () => activateTab(name));
+    panel.replaceChildren(message, retry);
+  }
 }
