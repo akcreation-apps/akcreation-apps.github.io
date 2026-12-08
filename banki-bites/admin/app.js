@@ -12,7 +12,7 @@ import { renderPartners } from './partners.js';
 import { renderOrders }   from './orders.js';
 import { renderStaff }    from './staff.js';
 import { renderDashboard } from './dashboard.js';
-import { renderBroadcast } from './broadcast.js';
+import { renderBroadcast, hasPendingBroadcast } from './broadcast.js';
 import { renderCustomers } from './customers-tab.js';
 import { renderReport }    from './report.js';
 import { renderGrocery }   from './grocery.js';
@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // governed by Firestore rules and may be unavailable on their device.
         try { initNotifySync(await getDb()); } catch {}
         initNotifyServerIndicator();
-        activateTab('orders');
+        activateTab(hasPendingBroadcast() ? 'broadcast' : 'orders');
         return;
       }
       // Start pulling the notification-server config from Firestore so the
@@ -316,7 +316,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       // Land on Orders when there are active deliveries to triage; otherwise
       // open the Dashboard for a high-level read of the business.
-      const landing = await pickLandingTab(await getDb());
+      const landing = hasPendingBroadcast()
+        ? 'broadcast'
+        : await pickLandingTab(await getDb());
       activateTab(landing);
     });
 

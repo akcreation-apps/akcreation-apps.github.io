@@ -180,6 +180,9 @@ function loadQueue() {
     return q;
   } catch { return null; }
 }
+export function hasPendingBroadcast() {
+  return !!loadQueue();
+}
 function saveQueue(q) { sessionStorage.setItem(queueStorageKey(), JSON.stringify(q)); }
 function clearQueue() { sessionStorage.removeItem(queueStorageKey()); }
 

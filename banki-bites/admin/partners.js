@@ -385,6 +385,7 @@ async function loadPartners(db, root, { force = false } = {}) {
 
 function renderCard(db, root, id, p) {
   const canManagePartners = window.__bbAdminRole !== 'manager';
+  const canTogglePartner = canManagePartners || !p.is_removed;
   const el = document.createElement('div');
   el.className = 'entity-card partner-card';
   const closeIcon = p.is_active ? 'fa-store-slash' : 'fa-store';
@@ -430,7 +431,7 @@ function renderCard(db, root, id, p) {
       </button>` : ''}
     </div>
     <div class="ec-actions ec-actions--bottom">
-      ${canManagePartners ? `<button class="icon-btn ${closeBtnClass}" data-act="toggle" title="${closeLabel}" aria-label="${closeLabel} ${escapeAttr(p.name)}">
+      ${canTogglePartner ? `<button class="icon-btn ${closeBtnClass}" data-act="toggle" title="${closeLabel}" aria-label="${closeLabel} ${escapeAttr(p.name)}">
         <i class="fas ${closeIcon}"></i>
       </button>` : ''}
       ${callBtn}
@@ -441,7 +442,7 @@ function renderCard(db, root, id, p) {
     </div>
   `;
   if (canManagePartners) el.querySelector('[data-act="edit"]').addEventListener('click', () => openEditor(db, { id, ...p }, root));
-  if (canManagePartners) el.querySelector('[data-act="toggle"]').addEventListener('click', async () => {
+  if (canTogglePartner) el.querySelector('[data-act="toggle"]').addEventListener('click', async () => {
     const action = p.is_active ? 'Close' : 'Open';
     const ok = await Swal.fire({
       title: `${action} ${p.name}?`,
