@@ -77,13 +77,20 @@ body {
 
 /* Managers see the approved sections only. Keep this in sync with the tab
    allowlist in app.js. */
-body.manager-view .tab-btn:not([data-tab="orders"]):not([data-tab="partners"]):not([data-tab="report"]),
-body.manager-view .tab-panel:not(#tab-orders):not(#tab-partners):not(#tab-report),
+body.manager-view .tab-btn:not([data-tab="orders"]):not([data-tab="partners"]):not([data-tab="report"]):not([data-tab="broadcast"]),
+body.manager-view .tab-panel:not(#tab-orders):not(#tab-partners):not(#tab-report):not(#tab-broadcast),
 body.manager-view .admin-footer { display: none !important; }
 body.manager-view .tab-btn[data-tab="orders"],
 body.manager-view .tab-btn[data-tab="partners"],
-body.manager-view .tab-btn[data-tab="report"] { display: flex !important; }
+body.manager-view .tab-btn[data-tab="report"],
+body.manager-view .tab-btn[data-tab="broadcast"] { display: flex !important; }
 body.manager-view .sidebar-nav { padding-top: 12px; }
+
+/* Managers use only the fixed Offer Expiring campaign in Broadcast. */
+.bb-bc--manager .bb-bc__stats,
+.bb-bc--manager .bb-bc__composer { display: none !important; }
+.bb-bc--manager .bb-bc__grid { grid-template-columns: minmax(0, 1fr); }
+.bb-bc--manager .bb-bc__card-head .bb-bc__badge { display: none; }
 
 /* Bootstrap overrides for dark surfaces */
 .form-control, .form-control:focus,

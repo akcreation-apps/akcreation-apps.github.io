@@ -348,7 +348,7 @@ async function pickLandingTab(db) {
 }
 
 async function activateTab(name) {
-  if (currentRole === 'manager' && !['orders', 'partners', 'report'].includes(name)) name = 'orders';
+  if (currentRole === 'manager' && !['orders', 'partners', 'report', 'broadcast'].includes(name)) name = 'orders';
   document.querySelectorAll('.tab-btn').forEach(b => {
     const isActive = b.dataset.tab === name;
     b.classList.toggle('active', isActive);

@@ -12,6 +12,10 @@ const EXPIRING_TEMPLATE = 'ନମସ୍କାର {name} !\n\nଆପଣଙ୍କ 
 const QUEUE_KEY = 'bb_broadcast_queue_v1';
 const NAME_FALLBACK = 'Dear';
 
+function queueStorageKey() {
+  return window.__bbAdminRole === 'manager' ? `${QUEUE_KEY}_manager` : QUEUE_KEY;
+}
+
 // Guard-rails to avoid tripping WhatsApp's bulk/velocity spam heuristics —
 // the kind of thing that gets a Business-app number blocked for 24h after
 // rapid identical sends. See the 2026-01 incident notes.
@@ -87,6 +91,25 @@ function hasExpiringOffer(c) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(until)) return false;
   return until === todayStr() || until === tomorrowStr();
 }
+async function loadExpiringOfferCustomers(db) {
+  const snap = await getDocs(query(
+    collection(db, COL.CUSTOMERS),
+    where('active_offer_amount', '>', 0),
+  ));
+  const map = new Map();
+  snap.forEach(d => {
+    const data = d.data();
+    const customer = {
+      phone: d.id,
+      name: data.name || '',
+      not_interested: !!data.not_interested,
+      active_offer_amount: data.active_offer_amount,
+      active_offer_valid_until: data.active_offer_valid_until,
+    };
+    if (hasExpiringOffer(customer)) map.set(d.id, customer);
+  });
+  return map;
+}
 function formatExpiry(until) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(until || ''))) return '';
   const d = new Date(until + 'T00:00:00');
@@ -145,7 +168,7 @@ function buildMessage(body, imageUrl, recipient) {
 
 function loadQueue() {
   try {
-    const raw = sessionStorage.getItem(QUEUE_KEY);
+    const raw = sessionStorage.getItem(queueStorageKey());
     if (!raw) return null;
     const q = JSON.parse(raw);
     if (!q || !Array.isArray(q.recipients)) return null;
@@ -157,8 +180,8 @@ function loadQueue() {
     return q;
   } catch { return null; }
 }
-function saveQueue(q) { sessionStorage.setItem(QUEUE_KEY, JSON.stringify(q)); }
-function clearQueue() { sessionStorage.removeItem(QUEUE_KEY); }
+function saveQueue(q) { sessionStorage.setItem(queueStorageKey(), JSON.stringify(q)); }
+function clearQueue() { sessionStorage.removeItem(queueStorageKey()); }
 
 // For each customer phone, returns the millisecond timestamp of their most
 // recent delivered order in the last ORDER_LOOKBACK_DAYS. Customers without
@@ -274,8 +297,11 @@ async function loadLastOrderByPhoneDeep(db) {
 }
 
 export async function renderBroadcast(root, db) {
+  const isManager = window.__bbAdminRole === 'manager';
+  const initialSegment = isManager ? 'expiring' : 'all';
+  const visibleSegments = isManager ? SEGMENTS.filter(s => s.id === 'expiring') : SEGMENTS;
   root.innerHTML = `
-    <section class="bb-bc">
+    <section class="bb-bc ${isManager ? 'bb-bc--manager' : ''}">
       <div class="bb-bc__stats">
         <div class="bb-bc__stat">
           <div class="bb-bc__stat-icon bb-bc__stat-icon--total"><i class="fas fa-users"></i></div>
@@ -309,7 +335,7 @@ export async function renderBroadcast(root, db) {
 
       <div class="bb-bc__grid">
         <!-- Composer card -->
-        <article class="bb-bc__card">
+        <article class="bb-bc__card bb-bc__composer">
           <div class="bb-bc__card-head">
             <h3><i class="fas fa-pen-to-square"></i> Compose message</h3>
             <span class="bb-bc__badge bb-bc__badge--soft">Step 1</span>
@@ -363,16 +389,16 @@ export async function renderBroadcast(root, db) {
         <article class="bb-bc__card">
           <div class="bb-bc__card-head">
             <h3><i class="fas fa-address-book"></i> Recipients</h3>
-            <span class="bb-bc__badge bb-bc__badge--soft">Step 2</span>
+            ${isManager ? '' : '<span class="bb-bc__badge bb-bc__badge--soft">Step 2</span>'}
           </div>
 
           <div class="bb-bc__segments" id="bcSegments" role="tablist" aria-label="Customer segments">
-            ${SEGMENTS.map(s => `
+            ${visibleSegments.map(s => `
               <button type="button"
-                      class="bb-bc__seg ${s.id === 'all' ? 'is-active' : ''}"
+                      class="bb-bc__seg ${s.id === initialSegment ? 'is-active' : ''}"
                       data-seg="${s.id}"
                       role="tab"
-                      aria-selected="${s.id === 'all' ? 'true' : 'false'}">
+                      aria-selected="${s.id === initialSegment ? 'true' : 'false'}">
                 <i class="fas ${s.icon}"></i>
                 <span class="bb-bc__seg-label">${s.label}</span>
                 <span class="bb-bc__seg-count" data-seg-count="${s.id}">0</span>
@@ -383,7 +409,7 @@ export async function renderBroadcast(root, db) {
           <div class="bb-bc__toolbar">
             <div class="bb-bc__search">
               <i class="fas fa-search"></i>
-              <input id="bcSearch" type="search" placeholder="Search name, phone or address…">
+              <input id="bcSearch" type="search" placeholder="${isManager ? 'Search name or phone…' : 'Search name, phone or address…'}">
             </div>
             <div class="bb-bc__toolbar-actions">
               <button type="button" class="bb-bc__btn bb-bc__btn--ghost" id="bcSelectAll">
@@ -443,11 +469,12 @@ export async function renderBroadcast(root, db) {
   const selected = new Set();
   let customers = []; // [{phone, name, address, not_interested, lastOrderAt, daysAgo, active_offer_amount, active_offer_valid_until}]
   let term = '';
-  let activeSeg = 'all';
+  let activeSeg = initialSegment;
   // Tracks whether the current composer body was auto-loaded from a segment
   // template (vs. typed by the admin). We only auto-load and auto-clear
   // when this flag matches — never clobber admin-typed content.
-  let autoFilled = false;
+  let autoFilled = isManager;
+  if (isManager) msgEl.value = EXPIRING_TEMPLATE;
   // One-shot latch: full-history order scan for the "Lost 60d+" chip runs at
   // most once per Broadcast open (see the segment click handler below).
   let _lostDeepScanDone = false;
@@ -590,7 +617,7 @@ export async function renderBroadcast(root, db) {
     const t = term.toLowerCase();
     return (c.name || '').toLowerCase().includes(t)
       || (c.phone || '').includes(t)
-      || (c.address || '').toLowerCase().includes(t);
+      || (!isManager && (c.address || '').toLowerCase().includes(t));
   }
 
   function renderList() {
@@ -633,18 +660,18 @@ export async function renderBroadcast(root, db) {
             </div>
             <div class="bb-bc__meta">
               <span class="bb-bc__meta-item"><i class="fas fa-phone"></i> ${escapeHtml(c.phone)}</span>
-              <span class="bb-bc__meta-item bb-bc__life bb-bc__life--${segmentOf(c.daysAgo)}">
+              ${isManager ? '' : `<span class="bb-bc__meta-item bb-bc__life bb-bc__life--${segmentOf(c.daysAgo)}">
                 <i class="fas ${daysAgoIcon(c.daysAgo)}"></i> ${escapeHtml(daysAgoLabel(c.daysAgo))}
-              </span>
-              ${c.address ? `<span class="bb-bc__meta-item bb-bc__addr"><i class="fas fa-location-dot"></i> ${escapeHtml(c.address)}</span>` : ''}
+              </span>`}
+              ${!isManager && c.address ? `<span class="bb-bc__meta-item bb-bc__addr"><i class="fas fa-location-dot"></i> ${escapeHtml(c.address)}</span>` : ''}
             </div>
           </div>
-          <button type="button" class="bb-bc__btn bb-bc__btn--toggle ${opted ? 'is-restore' : ''}"
+          ${isManager ? '' : `<button type="button" class="bb-bc__btn bb-bc__btn--toggle ${opted ? 'is-restore' : ''}"
                   data-phone="${escapeHtml(c.phone)}" data-opt="${opted ? '1' : '0'}"
                   title="${opted ? 'Restore' : 'Mark not interested'}">
             <i class="fas ${opted ? 'fa-rotate-left' : 'fa-ban'}"></i>
             <span>${opted ? 'Restore' : 'Mark not interested'}</span>
-          </button>
+          </button>`}
         </label>
       `;
     }).join('');
@@ -696,6 +723,7 @@ export async function renderBroadcast(root, db) {
     const btn = e.target.closest('.bb-bc__seg');
     if (!btn) return;
     const id = btn.dataset.seg;
+    if (isManager && id !== 'expiring') return;
     if (id === activeSeg) return;
     activeSeg = id;
     segmentsEl.querySelectorAll('.bb-bc__seg').forEach(b => {
@@ -791,8 +819,9 @@ export async function renderBroadcast(root, db) {
 
   startBtn.addEventListener('click', async () => {
     if (!selected.size) return;
-    const body = msgEl.value || '';
-    const imageUrl = imgEl.value || '';
+    const segment = isManager ? 'expiring' : activeSeg;
+    const body = isManager ? EXPIRING_TEMPLATE : (msgEl.value || '');
+    const imageUrl = isManager ? '' : (imgEl.value || '');
     // Validate using a fallback name so empty bodies with only a placeholder
     // don't slip past as "non-empty".
     const sample = buildMessage(body, imageUrl, { name: NAME_FALLBACK });
@@ -818,7 +847,7 @@ export async function renderBroadcast(root, db) {
     // active offer they engaged with). Lower spam risk — gets the lighter
     // guard set (5s cooldown, 50/day soft cap with override). Everything
     // else keeps the strict 20s / 25/day hard cap.
-    const isUtility = (activeSeg === 'expiring');
+    const isUtility = (segment === 'expiring');
     const capLimit = isUtility ? UTILITY_DAILY_CAP : DAILY_CAP;
     const capKey = isUtility ? UTILITY_CAP_KEY : CAP_KEY;
     const cooldownMs = isUtility ? UTILITY_COOLDOWN_MS : COOLDOWN_MS;
@@ -864,7 +893,7 @@ export async function renderBroadcast(root, db) {
     if (!confirm.isConfirmed) return;
     // No pre-truncation — the per-iteration cap check in runNextInQueue
     // stops cleanly once actual sends reach the daily cap.
-    saveQueue({ body, imageUrl, recipients, index: 0, segment: activeSeg });
+    saveQueue({ body, imageUrl, recipients, index: 0, segment });
     runNextInQueue();
   });
 
@@ -872,8 +901,8 @@ export async function renderBroadcast(root, db) {
   window.bbBusy('Loading customers…');
   try {
     const [map, lastOrderByPhone] = await Promise.all([
-      loadCustomers(db),
-      loadLastOrderByPhone(db),
+      isManager ? loadExpiringOfferCustomers(db) : loadCustomers(db),
+      isManager ? Promise.resolve(new Map()) : loadLastOrderByPhone(db),
     ]);
     customers = Array.from(map.values()).map(c => {
       const lastMs = lastOrderByPhone.get(c.phone) ?? null;
