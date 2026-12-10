@@ -51,6 +51,10 @@ let _staffDb = null;
 export async function refreshStaffData(db) {
   const targetDb = db || _staffDb;
   if (!targetDb) return;
+  if (window.__bbAdminRole === 'manager') {
+    if (_staffRoot) await loadManagerDirectory(targetDb, _staffRoot, { force: true });
+    return;
+  }
   _staffFeeRules = await loadFeeRules(targetDb, { force: true });
   await refreshStaffOrders(targetDb, { force: true });
   if (_staffRoot) {
@@ -62,6 +66,11 @@ export async function refreshStaffData(db) {
 export async function renderStaff(root, db) {
   _staffRoot = root;
   _staffDb = db;
+  if (window.__bbAdminRole === 'manager') {
+    root.innerHTML = '<div id="staffList" class="card-list manager-delivery-list"></div>';
+    await loadManagerDirectory(db, root);
+    return;
+  }
   root.innerHTML = `
     <details class="stats-block">
       <summary class="stats-block-head"><i class="fas fa-chart-simple"></i> Delivery partner insights</summary>
@@ -460,6 +469,10 @@ function renderStaffCharts() {
 }
 
 async function loadStaff(db, root, { force = false } = {}) {
+  if (window.__bbAdminRole === 'manager') {
+    await loadManagerDirectory(db, root, { force });
+    return;
+  }
   const list = root.querySelector('#staffList');
   list.innerHTML = '<div class="bb-loader-block">Loading delivery partners…</div>';
   // Reuse the dashboard's cached staff list when available. On miss or on
@@ -490,6 +503,38 @@ async function loadStaff(db, root, { force = false } = {}) {
   }
   list.innerHTML = '';
   staff.forEach(s => list.appendChild(renderCard(db, root, s.id, s)));
+}
+
+async function loadManagerDirectory(db, root, { force = false } = {}) {
+  const list = root.querySelector('#staffList');
+  if (!list) return;
+  list.innerHTML = '<div class="bb-loader-block" aria-label="Loading"></div>';
+  try {
+    const staff = await cachedGetDocs(
+      'staff:all',
+      () => collection(db, COL.STAFF),
+      { ttlMs: 10 * 60_000, force },
+    );
+    const activeStaff = staff.filter(person => person.is_active !== false);
+    if (!activeStaff.length) {
+      list.innerHTML = '<div class="empty-state"><i class="fas fa-motorcycle" aria-hidden="true"></i></div>';
+      return;
+    }
+    list.innerHTML = '';
+    activeStaff.forEach(person => {
+      const card = document.createElement('div');
+      card.className = 'entity-card manager-delivery-card';
+      const phone = String(person.phone || '').replace(/[^\d+]/g, '');
+      const callable = /^\+?\d{10,12}$/.test(phone);
+      const action = callable
+        ? `<a class="icon-btn icon-btn--success" href="tel:${escapeAttr(phone)}" title="Call" aria-label="Call ${escapeAttr(person.name || 'delivery partner')}"><i class="fas fa-phone" aria-hidden="true"></i></a>`
+        : '<button class="icon-btn icon-btn--secondary" type="button" disabled aria-label="Call unavailable"><i class="fas fa-phone" aria-hidden="true"></i></button>';
+      card.innerHTML = `<span class="manager-delivery-name">${escapeHtml(person.name || '')}</span>${action}`;
+      list.appendChild(card);
+    });
+  } catch (err) {
+    list.innerHTML = `<div class="alert alert-danger" role="alert">Couldn’t load delivery partners: ${escapeHtml(err.message || 'Please try again.')}</div>`;
+  }
 }
 
 // Build the current-month ETA (on-time %) ranking for every delivery partner

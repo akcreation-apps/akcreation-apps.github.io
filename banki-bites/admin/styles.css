@@ -77,14 +77,74 @@ body {
 
 /* Managers see the approved sections only. Keep this in sync with the tab
    allowlist in app.js. */
-body.manager-view .tab-btn:not([data-tab="orders"]):not([data-tab="partners"]):not([data-tab="report"]):not([data-tab="broadcast"]),
-body.manager-view .tab-panel:not(#tab-orders):not(#tab-partners):not(#tab-report):not(#tab-broadcast),
+body.manager-view .tab-btn:not([data-tab="orders"]):not([data-tab="partners"]):not([data-tab="staff"]):not([data-tab="report"]):not([data-tab="broadcast"]),
+body.manager-view .tab-panel:not(#tab-orders):not(#tab-partners):not(#tab-staff):not(#tab-report):not(#tab-broadcast),
 body.manager-view .admin-footer { display: none !important; }
 body.manager-view .tab-btn[data-tab="orders"],
 body.manager-view .tab-btn[data-tab="partners"],
+body.manager-view .tab-btn[data-tab="staff"],
 body.manager-view .tab-btn[data-tab="report"],
 body.manager-view .tab-btn[data-tab="broadcast"] { display: flex !important; }
 body.manager-view .sidebar-nav { padding-top: 12px; }
+body.manager-view.manager-delivery-active #appShell > .content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-top: 22px;
+}
+body.manager-view #tab-staff .manager-delivery-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  justify-items: stretch;
+  align-items: stretch;
+  min-width: 0;
+  width: 100%;
+  margin-inline: 0;
+}
+body.manager-view #tab-staff .manager-delivery-card {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  flex-direction: row;
+  gap: 12px;
+  justify-content: space-between;
+  min-height: 66px;
+  min-width: 0;
+  padding: 10px 14px;
+  transition: border-color .15s, box-shadow .15s;
+  width: 100%;
+}
+body.manager-view #tab-staff .manager-delivery-card:hover {
+  border-color: rgba(255, 107, 53, .35);
+  box-shadow: var(--shadow-md);
+}
+body.manager-view .manager-delivery-name {
+  color: var(--text-strong);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+body.manager-view #tab-staff .manager-delivery-card .icon-btn {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+@media (min-width: 768px) {
+  body.manager-view #tab-staff .manager-delivery-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 899.98px) {
+  body.manager-view.manager-delivery-active #appShell > .content {
+    padding-inline: 8px;
+    padding-top: 16px;
+  }
+}
 
 /* Managers use only the fixed Offer Expiring campaign in Broadcast. */
 .bb-bc--manager .bb-bc__stats,
