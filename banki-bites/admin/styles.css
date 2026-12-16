@@ -77,14 +77,15 @@ body {
 
 /* Managers see the approved sections only. Keep this in sync with the tab
    allowlist in app.js. */
-body.manager-view .tab-btn:not([data-tab="orders"]):not([data-tab="partners"]):not([data-tab="staff"]):not([data-tab="report"]):not([data-tab="broadcast"]),
-body.manager-view .tab-panel:not(#tab-orders):not(#tab-partners):not(#tab-staff):not(#tab-report):not(#tab-broadcast),
+body.manager-view .tab-btn:not([data-tab="orders"]):not([data-tab="partners"]):not([data-tab="staff"]):not([data-tab="report"]):not([data-tab="broadcast"]):not([data-tab="settings"]),
+body.manager-view .tab-panel:not(#tab-orders):not(#tab-partners):not(#tab-staff):not(#tab-report):not(#tab-broadcast):not(#tab-settings),
 body.manager-view .admin-footer { display: none !important; }
 body.manager-view .tab-btn[data-tab="orders"],
 body.manager-view .tab-btn[data-tab="partners"],
 body.manager-view .tab-btn[data-tab="staff"],
 body.manager-view .tab-btn[data-tab="report"],
 body.manager-view .tab-btn[data-tab="broadcast"] { display: flex !important; }
+body.manager-view .tab-btn[data-tab="settings"] { display: flex !important; }
 body.manager-view .sidebar-nav { padding-top: 12px; }
 body.manager-view.manager-delivery-active #appShell > .content {
   width: 100%;

@@ -286,6 +286,14 @@ export async function renderSettings(root, db) {
     </div>
   `;
 
+  // Managers need the one-off payment link and discount threshold tools, but
+  // the remaining configuration in this tab stays admin-only.
+  if (window.__bbAdminRole === 'manager') {
+    root.querySelectorAll('.settings-card').forEach((card, index) => {
+      if (index > 1) card.hidden = true;
+    });
+  }
+
   // Point the "payment page" demo link at a freshly-minted token so it decodes
   // cleanly on pay.html instead of hitting the expired-state fallback. 10-year
   // expiry is fine — this link only ever opens in a new admin tab for preview.
@@ -299,6 +307,8 @@ export async function renderSettings(root, db) {
     demoLink.href = `/banki-bites/pay.html?t=${demoToken}`;
   }
 
+  const isManager = window.__bbAdminRole === 'manager';
+  if (!isManager) {
   const vpaInput = root.querySelector('#upiVpa');
   const nameInput = root.querySelector('#upiName');
   const supportInput = root.querySelector('#upiSupport');
@@ -407,6 +417,7 @@ export async function renderSettings(root, db) {
       });
     }
   });
+  }
 
   // ── Discount threshold card ────────────────────────────────────────────
   const minOrderInput = root.querySelector('#minOrder');
@@ -620,6 +631,10 @@ export async function renderSettings(root, db) {
       });
     }
   });
+
+  // Manager settings stop here; do not load notification credentials or
+  // tracker data into a manager session.
+  if (isManager) return;
 
   // ── Server & notifications card ───────────────────────────────────────
   const notifyServerInput = root.querySelector('#notifyServer');
