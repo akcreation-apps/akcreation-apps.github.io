@@ -966,27 +966,34 @@
       saveQrIcon.className = isIOS ? 'fas fa-share-square' : 'fas fa-download';
     }
 
-    // Convert the rendered QR (canvas or <img>) into a File so iOS's Web Share
-    // sheet can save it straight to Photos / forward it to a UPI app in one tap.
+    // Export the QR with a white quiet zone. The on-page frame supplies this
+    // margin visually, but exporting only the QR canvas removes it; some
+    // Android UPI gallery scanners then fail to find the code boundary.
     async function qrAsFile() {
       const canvas = qrFrame.querySelector('canvas');
       const img = qrFrame.querySelector('img');
       const filename = 'bankibites-upi-' + txnRef + '.png';
       const toFile = (blob) => new File([blob], filename, { type: 'image/png' });
+      const source = canvas || img;
+      const sourceSize = canvas?.width || img?.naturalWidth;
+      if (!source || !sourceSize) return null;
 
-      if (canvas) {
-        return await new Promise((resolve) => {
-          canvas.toBlob((blob) => resolve(blob ? toFile(blob) : null), 'image/png');
-        });
-      }
-      if (img && img.src) {
-        try {
-          const r = await fetch(img.src);
-          const blob = await r.blob();
-          return toFile(blob);
-        } catch (e) { return null; }
-      }
-      return null;
+      const scale = 2;
+      const quietZone = 40;
+      const qrSize = sourceSize * scale;
+      const output = document.createElement('canvas');
+      output.width = qrSize + quietZone * 2;
+      output.height = qrSize + quietZone * 2;
+      const context = output.getContext('2d');
+      if (!context) return null;
+      context.fillStyle = '#FFFFFF';
+      context.fillRect(0, 0, output.width, output.height);
+      context.imageSmoothingEnabled = false;
+      context.drawImage(source, quietZone, quietZone, qrSize, qrSize);
+
+      return await new Promise((resolve) => {
+        output.toBlob((blob) => resolve(blob ? toFile(blob) : null), 'image/png');
+      });
     }
 
     saveQrBtn.addEventListener('click', async () => {
