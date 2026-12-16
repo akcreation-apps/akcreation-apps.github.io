@@ -880,7 +880,9 @@ function renderOrdersStats(all, filtered) {
 
 function renderOrderCard(db, o, staff, customers, feeRules, suggestedName = '') {
   const canDeleteOrder = window.__bbAdminRole !== 'manager';
-  const canGeneratePayLink = window.__bbAdminRole !== 'manager';
+  // Managers handle live orders too, so they need the same customer payment
+  // link action as admins.
+  const canGeneratePayLink = true;
   const isFake = o.status === 'fake' || o.is_fake === true;
   const card = document.createElement('details');
   card.className = `entity-card order-card${isFake ? ' order-card--fake' : ''}`;

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
   <title>BankiBites – Pay via UPI</title>
-  <meta name="description" content="Secure UPI payment page for BankiBites orders. Pay by tapping the button on Android or scan the QR from any device.">
+  <meta name="description" content="Secure UPI payment page for BankiBites orders. Scan the QR or copy the UPI ID to pay.">
 
   <meta name="theme-color" content="#FF6B35" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F0E15" media="(prefers-color-scheme: dark)">
@@ -19,19 +19,19 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BankiBites">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="Pay BankiBites Securely via UPI — Tap to Open Your UPI App">
-  <meta property="og:description" content="Tap to pay your BankiBites order securely via UPI in seconds. Works with GPay, PhonePe, Paytm &amp; BHIM. Link valid for 5 minutes.">
+  <meta property="og:title" content="Pay BankiBites Securely via UPI">
+  <meta property="og:description" content="Scan the QR or copy the UPI ID to pay your BankiBites order. Link valid for 5 minutes.">
   <meta property="og:url" content="https://akcreation-apps.com/banki-bites/pay.html">
   <meta property="og:image" content="https://akcreation-apps.com/banki-bites/pay-og.jpg?v=3">
   <meta property="og:image:secure_url" content="https://akcreation-apps.com/banki-bites/pay-og.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pay BankiBites securely via UPI — tap to open GPay, PhonePe, Paytm or BHIM">
+  <meta property="og:image:alt" content="Pay BankiBites securely via UPI QR code">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pay BankiBites Securely via UPI — Tap to Open Your UPI App">
-  <meta name="twitter:description" content="Tap to pay your BankiBites order securely via UPI. Works with GPay, PhonePe, Paytm &amp; BHIM.">
+  <meta name="twitter:title" content="Pay BankiBites Securely via UPI">
+  <meta name="twitter:description" content="Scan the QR or copy the UPI ID to pay your BankiBites order.">
   <meta name="twitter:image" content="https://akcreation-apps.com/banki-bites/pay-og.jpg?v=3">
   <meta name="twitter:image:alt" content="Pay BankiBites securely via UPI">
 
@@ -690,13 +690,6 @@
         </div>
       </details>
 
-      <div id="androidPay" hidden>
-        <button class="btn-pay" id="pay">
-          <i class="fas fa-mobile-alt"></i>
-          <span>Pay with UPI App</span>
-        </button>
-      </div>
-
       <!-- iOS-only quick launchers — tap-to-open UPI apps with amount pre-filled.
            Safari silently does nothing if the app isn't installed, so we also
            listen for visibility change after tap to detect that case and prompt
@@ -736,9 +729,9 @@
         </div>
       </div>
 
-      <details id="otherMethods" class="other-methods">
+      <details id="otherMethods" class="other-methods" open>
         <summary class="other-methods-summary" id="otherMethodsSummary" hidden>
-          <span>Other ways to pay — QR or copy UPI ID</span>
+          <span>QR or copy UPI ID</span>
           <i class="fas fa-chevron-down chev"></i>
         </summary>
         <div class="other-methods-body">
@@ -874,9 +867,7 @@
     const amountEl = document.getElementById('amount');
     const orderChip = document.getElementById('orderChip');
     const txnRefEl = document.getElementById('txnRef');
-    const payBtn = document.getElementById('pay');
     const qrFrame = document.getElementById('qrFrame');
-    const androidPay = document.getElementById('androidPay');
     const scanPay = document.getElementById('scanPay');
     const saveQrBtn = document.getElementById('saveQr');
     const iosHint = document.getElementById('iosHint');
@@ -884,28 +875,16 @@
     const countdownText = document.getElementById('countdownText');
 
     const ua = navigator.userAgent;
-    const isAndroid = /Android/i.test(ua);
     const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
                   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-    // Android — primary CTA is the Pay button; QR + Copy live inside a
-    // collapsed "Other ways to pay" accordion so they don't compete for
-    // attention. iOS / desktop keep the inline flow (no accordion summary).
     const otherMethods = document.getElementById('otherMethods');
-    const otherMethodsSummary = document.getElementById('otherMethodsSummary');
-    if (isAndroid) {
-      androidPay.hidden = false;
-      otherMethods.removeAttribute('open');
-      otherMethodsSummary.hidden = false;
-    } else {
-      scanPay.hidden = false;
-      if (isIOS) iosHint.hidden = false;
-      otherMethods.setAttribute('open', '');
-      otherMethodsSummary.hidden = true;
-    }
-    // Save/Share QR is useful on every non-Pay-button platform, including
-    // Android when the user has expanded "Other ways to pay" — so expose it
-    // universally rather than only on iOS / desktop.
+    scanPay.hidden = false;
+    if (isIOS) iosHint.hidden = false;
+    otherMethods.setAttribute('open', '');
+    document.getElementById('otherMethodsSummary').hidden = true;
+
+    // Save/Share QR is available alongside the QR and copy option.
     saveQrBtn.hidden = false;
 
     const txnRef = 'BB' + (order || 'ORDER').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20);
@@ -1107,12 +1086,6 @@
     });
 
     document.getElementById('copyUpiBig').addEventListener('click', copyVpaToClipboard);
-
-    if (payBtn) {
-      payBtn.addEventListener('click', () => {
-        window.location.href = upiUrl;
-      });
-    }
 
     // Label/icon the Save-QR button according to its real behaviour: on iOS it
     // opens the native share sheet (one tap → "Save Image" → QR lands in
