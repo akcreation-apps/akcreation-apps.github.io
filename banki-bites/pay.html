@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
   <title>BankiBites – Pay via UPI</title>
-  <meta name="description" content="Secure UPI payment page for BankiBites orders. Scan the payment QR with your UPI app.">
+  <meta name="description" content="Secure UPI payment page for BankiBites orders. Scan the QR with your UPI app to pay.">
 
   <meta name="theme-color" content="#FF6B35" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0F0E15" media="(prefers-color-scheme: dark)">
@@ -20,7 +20,7 @@
   <meta property="og:site_name" content="BankiBites">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="Pay BankiBites Securely via UPI">
-  <meta property="og:description" content="Scan the payment QR with your UPI app to pay your BankiBites order. Link valid for 5 minutes.">
+  <meta property="og:description" content="Scan the QR with your UPI app to pay your BankiBites order. Link valid for 5 minutes.">
   <meta property="og:url" content="https://akcreation-apps.com/banki-bites/pay.html">
   <meta property="og:image" content="https://akcreation-apps.com/banki-bites/pay-og.jpg?v=3">
   <meta property="og:image:secure_url" content="https://akcreation-apps.com/banki-bites/pay-og.jpg?v=3">
@@ -31,7 +31,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pay BankiBites Securely via UPI">
-  <meta name="twitter:description" content="Scan the payment QR with your UPI app to pay your BankiBites order.">
+  <meta name="twitter:description" content="Scan the QR with your UPI app to pay your BankiBites order.">
   <meta name="twitter:image" content="https://akcreation-apps.com/banki-bites/pay-og.jpg?v=3">
   <meta name="twitter:image:alt" content="Pay BankiBites securely via UPI">
 
@@ -250,12 +250,6 @@
     .qr-wrap {
       display: flex; flex-direction: column; align-items: center;
     }
-    .qr-only {
-      display: grid; place-items: center;
-      width: 100%; max-width: none; min-height: 100vh;
-      padding: 12px; border: 0; border-radius: 0;
-      background: transparent; box-shadow: none;
-    }
     .qr-frame {
       background: #FFFFFF;
       padding: 14px;
@@ -265,7 +259,7 @@
       line-height: 0;
     }
     .qr-frame img, .qr-frame canvas {
-      display: block; width: min(280px, 76vw); height: min(280px, 76vw);
+      display: block; width: 200px; height: 200px;
     }
     .qr-help {
       font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center;
@@ -293,8 +287,7 @@
     .btn-save:hover { background: var(--brand-soft); }
     .btn-save:active { transform: scale(.99); }
 
-    /* Prominent "Copy UPI ID" action, offered next to Save-QR so the customer
-       can choose: scan, download the QR, or copy the id into their UPI app. */
+    /* QR save action, offered alongside the payment QR. */
     .alt-actions {
       display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
       margin-top: 16px;
@@ -589,10 +582,7 @@
       line-height: 1.5;
     }
 
-    /* "Other ways to pay" collapse — shown on Android to hide the QR and
-       Copy-UPI by default so the big Pay button is the obvious primary action.
-       On iOS / desktop the summary is hidden via JS and the details element
-       stays open, so the QR flow renders inline exactly like before. */
+    /* Keep the QR section open inline on every device. */
     .other-methods {
       margin-top: 18px;
     }
@@ -619,15 +609,29 @@
 
     @media (min-width: 768px) {
       main { padding-top: 40px; }
-      .qr-frame img, .qr-frame canvas { width: 280px; height: 280px; }
+      .card-pay { padding: 28px 26px; border-radius: 24px; }
+      .amount-value { font-size: 52px; }
+      .qr-frame img, .qr-frame canvas { width: 220px; height: 220px; }
     }
   </style>
 </head>
 
 <body>
 
+<header class="topbar">
+  <div class="logo">B</div>
+  <div class="topbar-brand">
+    <div class="brand-name">BankiBites</div>
+    <div class="brand-sub"><i class="fas fa-lock"></i> Secure UPI Payment</div>
+  </div>
+  <div class="countdown-top" id="countdown" hidden aria-live="polite" aria-label="Payment link expiry countdown">
+    <i class="fas fa-clock" aria-hidden="true"></i>
+    <span id="countdownText">5:00</span>
+  </div>
+</header>
+
 <main>
-  <section class="card-pay qr-only" aria-label="UPI payment QR code">
+  <section class="card-pay" aria-label="UPI payment card">
 
     <!-- EXPIRED STATE -->
     <div id="expiredView" hidden>
@@ -639,19 +643,107 @@
     </div>
 
     <!-- ACTIVE STATE -->
-    <div id="activeView" class="qr-wrap">
-      <div class="qr-frame" id="qrFrame" aria-label="Scan this QR to pay">
-        <div class="empty-qr">Preparing QR…</div>
+    <div id="activeView">
+      <div class="merchant">
+        <div class="m-logo"><i class="fas fa-utensils"></i></div>
+        <div style="flex:1;">
+          <div class="m-name">BankiBites</div>
+          <div class="m-vpa">
+            <span id="vpa-text">20261033297374-iservuqrsbrp@cbin</span>
+          </div>
+        </div>
       </div>
+
+      <div class="amount-block">
+        <div class="amount-label">Amount payable</div>
+        <div class="amount-value">
+          <span id="amountStrike" class="strike" hidden></span>
+          <span class="rupee">₹</span><span id="amount">—</span>
+        </div>
+        <div id="appliedChipWrap" hidden>
+          <span class="applied-chip"><i class="fas fa-check-circle"></i> <span id="appliedChipText">Offer applied</span></span>
+        </div>
+        <div>
+          <span class="chip" id="orderChip">Order: —</span>
+        </div>
+        <div class="txn-ref" id="txnRef">Ref: —</div>
+      </div>
+
+      <details class="offers" id="offersBox" hidden>
+        <summary>
+          <i class="fas fa-ticket tag"></i>
+          <span class="lead">Redeem offer</span>
+          <i class="fas fa-chevron-down chev"></i>
+        </summary>
+        <div class="offers-body">
+          <div class="offer-row">
+            <div class="amt" id="offerAmt">−₹0 off</div>
+            <button type="button" class="btn-apply" id="applyOfferBtn">Apply</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- iOS-only quick launchers — tap-to-open UPI apps with amount pre-filled.
+           Safari silently does nothing if the app isn't installed, so we also
+           listen for visibility change after tap to detect that case and prompt
+           the customer to pick a different app. -->
+      <div id="scanPay" hidden>
+        <div class="scan-lead" id="scanLead">
+          <i class="fas fa-qrcode"></i> Scan this QR from your phone's UPI app to pay
+        </div>
+      </div>
+
+      <details id="otherMethods" class="other-methods" open>
+        <summary class="other-methods-summary" id="otherMethodsSummary" hidden>
+          <span>Scan QR to pay</span>
+          <i class="fas fa-chevron-down chev"></i>
+        </summary>
+        <div class="other-methods-body">
+          <div class="qr-wrap">
+            <div class="qr-frame" id="qrFrame">
+              <div class="empty-qr">Preparing QR…</div>
+            </div>
+            <div class="qr-help">
+              Scan with <strong>GPay</strong> · <strong>PhonePe</strong> · <strong>Paytm</strong> · <strong>BHIM</strong>
+            </div>
+            <div class="alt-actions">
+              <button class="btn-save" id="saveQr" hidden>
+                <i class="fas fa-share-square" id="saveQrIcon"></i>
+                <span id="saveQrLabel">Save QR</span>
+              </button>
+            </div>
+            <ol class="ios-guide" id="iosHint" hidden>
+              <li>Tap <strong>Share QR</strong> → <strong>Save Image</strong> to add the QR to your Photos.</li>
+              <li>Open <strong>GPay, PhonePe, Paytm</strong> or <strong>BHIM</strong>.</li>
+              <li>Tap the <strong>Scan</strong> icon → <strong>Scan from Gallery</strong> → pick the QR.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
     </div>
 
   </section>
 </main>
 
+<div class="toast-pop" id="toast" role="status" aria-live="polite"></div>
+
+<a href="#" id="supportFab" class="support-fab" hidden
+   aria-label="Chat with BankiBites support on WhatsApp"
+   target="_blank" rel="noopener">
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  <span class="support-fab-label">Need help?</span>
+</a>
+
+<footer>
+  <p>&copy; <span id="footer-year"></span> <a href="https://akcreation-apps.com/services.html">AK Creation</a>. All rights reserved. &nbsp;|&nbsp; Made in Odisha ❤️</p>
+</footer>
+
 <script type="module">
   import { getDb, COL } from './firebase-config.js';
   import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.20.0/firebase-firestore.js';
-  import { decodePayToken } from './pay-token.js';
+  import { encodePayToken, decodePayToken } from './pay-token.js';
+
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
 
   const params = new URLSearchParams(location.search);
   const token = (params.get('t') || '').trim();
@@ -675,20 +767,10 @@
     activeView.hidden = true;
   }
 
-  function enforceExpiry() {
-    const remainingMs = expSec * 1000 - Date.now();
-    if (remainingMs <= 0) {
-      showExpired();
-      return;
-    }
-    setTimeout(enforceExpiry, Math.min(remainingMs, 2147483647));
-  }
-
   // Hard-stop up front: no amount, no exp param, or already past expiry.
   if (!Number.isFinite(amountNum) || !expValid || Date.now() / 1000 > expSec) {
     showExpired();
   } else {
-    enforceExpiry();
     bootActive();
   }
 
@@ -698,6 +780,7 @@
   // doesn't block payment or hide the support button.
   const FALLBACK_VPA = '20261033297374-iservuqrsbrp@cbin';
   const FALLBACK_PAYEE = 'Ak Creation';
+  const FALLBACK_SUPPORT = '7749984274'; // canonical BankiBites WhatsApp
 
   async function loadMerchantConfig() {
     try {
@@ -705,37 +788,132 @@
       const snap = await getDoc(doc(db, COL.META, 'upi_config'));
       if (snap.exists()) {
         const d = snap.data() || {};
+        const supportRaw = String(d.support_whatsapp || '').replace(/\D/g, '');
+        const support = /^\d{10}$/.test(supportRaw) ? supportRaw : FALLBACK_SUPPORT;
         return {
           vpa: (d.merchant_vpa || FALLBACK_VPA).trim(),
           payee: (d.merchant_name || FALLBACK_PAYEE).trim(),
+          support,
         };
       }
     } catch (e) {
       console.warn('[pay] UPI config fetch failed, using fallback:', e.message);
     }
-    return { vpa: FALLBACK_VPA, payee: FALLBACK_PAYEE };
+    return { vpa: FALLBACK_VPA, payee: FALLBACK_PAYEE, support: FALLBACK_SUPPORT };
   }
 
   async function bootActive() {
-    const { vpa: VPA, payee: PAYEE } = await loadMerchantConfig();
-    if (Date.now() / 1000 >= expSec) {
-      showExpired();
-      return;
+    const { vpa: VPA, payee: PAYEE, support: SUPPORT_PHONE } = await loadMerchantConfig();
+
+    // Floating WhatsApp support button — rendered only when the admin has
+    // saved a support number in Settings. Pre-fills a message with the order
+    // id and amount so the manager has context the moment they open the chat.
+    if (SUPPORT_PHONE) {
+      const supportFab = document.getElementById('supportFab');
+      if (supportFab) {
+        const supportText = [
+          'ନମସ୍କାର BankiBites team,',
+          'ମୋ payment regarding help ଦରକାର ।',
+          order ? `Order: ${order}` : null,
+        ].filter(Boolean).join('\n');
+        supportFab.href = 'https://wa.me/91' + SUPPORT_PHONE + '?text=' + encodeURIComponent(supportText);
+        supportFab.hidden = false;
+      }
     }
+
+    const amountEl = document.getElementById('amount');
+    const orderChip = document.getElementById('orderChip');
+    const txnRefEl = document.getElementById('txnRef');
     const qrFrame = document.getElementById('qrFrame');
+    const scanPay = document.getElementById('scanPay');
+    const saveQrBtn = document.getElementById('saveQr');
+    const iosHint = document.getElementById('iosHint');
+    const countdownWrap = document.getElementById('countdown');
+    const countdownText = document.getElementById('countdownText');
+
+    const ua = navigator.userAgent;
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    const otherMethods = document.getElementById('otherMethods');
+    scanPay.hidden = false;
+    if (isIOS) iosHint.hidden = false;
+    otherMethods.setAttribute('open', '');
+    document.getElementById('otherMethodsSummary').hidden = true;
+
+    // Allow customers to save/share the QR image.
+    saveQrBtn.hidden = false;
+
     const txnRef = 'BB' + (order || 'ORDER').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20);
-    // Apply opt-in offers directly because this page only displays the QR.
-    // amountNum already includes an offer when appliedFromToken is present.
-    const paymentAmount = discountNum > 0 && discountNum < amountNum && !appliedFromToken
-      ? +(amountNum - discountNum).toFixed(2)
-      : amountNum;
+
+    // Reflect the configured VPA on the merchant row.
+    const vpaTextEl = document.getElementById('vpa-text');
+    if (vpaTextEl) vpaTextEl.textContent = VPA;
+
+    amountEl.textContent = amountNum.toFixed(2).replace(/\.00$/, '');
+
+    orderChip.textContent = 'Order: ' + (order ? order.slice(0, 10) : '—');
+    txnRefEl.textContent = 'Ref: ' + txnRef;
+
+    // Offers — a discount (passed in via ?discount=<rupees>) is presented as a
+    // collapsed coupon the customer can opt into. Applying reloads the page
+    // with amount = amount − discount and no discount param, so the UPI intent
+    // and QR reflect the lower total.
+    if (discountNum > 0 && discountNum < amountNum) {
+      const offersBox = document.getElementById('offersBox');
+      const offerAmt  = document.getElementById('offerAmt');
+      const applyBtn  = document.getElementById('applyOfferBtn');
+      offersBox.hidden = false;
+      const discountLabel = Number.isInteger(discountNum) ? String(discountNum) : discountNum.toFixed(2);
+      offerAmt.textContent = '−₹' + discountLabel + ' off';
+      applyBtn.addEventListener('click', () => {
+        const newAmount = +(amountNum - discountNum).toFixed(2);
+        // Re-encode the token so the URL stays opaque after Apply — new amount,
+        // discount dropped, `f` carries the applied value so we can show the
+        // strike-through chip once the page reloads.
+        const newToken = encodePayToken({
+          o: order,
+          a: newAmount,
+          e: expSec,
+          f: discountNum,
+        });
+        location.replace(location.pathname + '?t=' + newToken);
+      });
+    }
+
+    // After an offer is applied we land back here with the token's `f` field
+    // populated. Show the original (pre-discount) amount as a strike-through
+    // alongside the new amount so the customer sees the saving confirmed.
+    const appliedNum = appliedFromToken;
+    if (appliedNum > 0) {
+      const strikeEl = document.getElementById('amountStrike');
+      const chipWrap = document.getElementById('appliedChipWrap');
+      const chipText = document.getElementById('appliedChipText');
+      const originalAmount = amountNum + appliedNum;
+      const origLabel = Number.isInteger(originalAmount) ? String(originalAmount) : originalAmount.toFixed(2);
+      const savedLabel = Number.isInteger(appliedNum) ? String(appliedNum) : appliedNum.toFixed(2);
+      strikeEl.textContent = '₹' + origLabel;
+      strikeEl.hidden = false;
+      chipText.textContent = `Offer applied · You saved ₹${savedLabel}`;
+      chipWrap.hidden = false;
+    }
+
     const upiSafe = (s) => encodeURIComponent(s)
       .replace(/%40/g, '@')
       .replace(/%20/g, '+');
+
+    // IMPORTANT — the VPA (`merchant_vpa` in Firestore `bankibites_meta/upi_config`)
+    // must be a standard personal / P2PM handle (e.g. `@pnb`, `@okicici`, `@ybl`,
+    // `@paytm`). Bank-issued dynamic merchant QR sub-VPAs — notably Central Bank
+    // of India's iServe pattern `<digits>-iservuqr...@cbin` — are flagged by
+    // NPCI as scan-only and reject externally-dispatched `upi://pay` intents
+    // with "This receiver is not accepting payments on this UPI ID", even
+    // though manual entry and QR scanning of the same URL work. If a merchant
+    // QR VPA is ever set here, customers will have to scan the on-page QR.
     const upiUrl = 'upi://pay' +
       '?pa=' + upiSafe(VPA) +
       '&pn=' + upiSafe(PAYEE) +
-      '&am=' + paymentAmount.toFixed(2) +
+      '&am=' + amountNum.toFixed(2) +
       '&cu=INR' +
       '&tr=' + upiSafe(txnRef) +
       '&tn=' + upiSafe(PAYEE + ' Order ' + (order || txnRef));
@@ -743,13 +921,113 @@
     qrFrame.innerHTML = '';
     new QRCode(qrFrame, {
       text: upiUrl,
-      width: 280,
-      height: 280,
+      width: 220,
+      height: 220,
       colorDark: '#1F1B16',
       colorLight: '#FFFFFF',
-      correctLevel: QRCode.CorrectLevel.M,
+      correctLevel: QRCode.CorrectLevel.M
     });
 
+    // Countdown — updates every second, swaps to expired state at 0 without
+    // reload. Flips to the urgent state under 60 s so the pill pulses red.
+    countdownWrap.hidden = false;
+    function tick() {
+      const left = Math.floor(expSec - Date.now() / 1000);
+      if (left <= 0) {
+        countdownText.textContent = '0:00';
+        countdownWrap.classList.remove('is-urgent');
+        showExpired();
+        clearInterval(timerId);
+        return;
+      }
+      const m = Math.floor(left / 60);
+      const s = left % 60;
+      countdownText.textContent = m + ':' + (s < 10 ? '0' + s : s);
+      countdownWrap.classList.toggle('is-urgent', left <= 60);
+    }
+    tick();
+    const timerId = setInterval(tick, 1000);
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // Label/icon the Save-QR button according to its real behaviour: on iOS it
+    // opens the native share sheet (one tap → "Save Image" → QR lands in
+    // Photos); on desktop it triggers a plain download.
+    const saveQrLabel = document.getElementById('saveQrLabel');
+    const saveQrIcon = document.getElementById('saveQrIcon');
+    if (saveQrLabel) saveQrLabel.textContent = isIOS ? 'Share QR' : 'Save QR';
+    if (saveQrIcon) {
+      saveQrIcon.className = isIOS ? 'fas fa-share-square' : 'fas fa-download';
+    }
+
+    // Convert the rendered QR (canvas or <img>) into a File so iOS's Web Share
+    // sheet can save it straight to Photos / forward it to a UPI app in one tap.
+    async function qrAsFile() {
+      const canvas = qrFrame.querySelector('canvas');
+      const img = qrFrame.querySelector('img');
+      const filename = 'bankibites-upi-' + txnRef + '.png';
+      const toFile = (blob) => new File([blob], filename, { type: 'image/png' });
+
+      if (canvas) {
+        return await new Promise((resolve) => {
+          canvas.toBlob((blob) => resolve(blob ? toFile(blob) : null), 'image/png');
+        });
+      }
+      if (img && img.src) {
+        try {
+          const r = await fetch(img.src);
+          const blob = await r.blob();
+          return toFile(blob);
+        } catch (e) { return null; }
+      }
+      return null;
+    }
+
+    saveQrBtn.addEventListener('click', async () => {
+      const file = await qrAsFile();
+      if (!file) { showToast('QR not ready yet'); return; }
+
+      // iOS 15+ / modern Safari — use the native share sheet so the user can
+      // tap "Save Image" once, bypassing the long-press-image fallback.
+      if (isIOS && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'BankiBites UPI QR',
+            text: 'Scan from your UPI app to pay',
+          });
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return; // user cancelled — don't fall through
+          // Any other failure falls through to the download/window.open path.
+        }
+      }
+
+      // Everywhere else — regular download. On iOS without file-share support,
+      // also open the image in a new tab as a last-resort long-press target.
+      const url = URL.createObjectURL(file);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = file.name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      if (isIOS) {
+        const w = window.open();
+        if (w) w.document.write('<title>' + file.name + '</title><img src="' + url + '" style="width:100%">');
+        showToast('Long-press the image → Save to Photos');
+      } else {
+        showToast('QR saved to your device');
+      }
+    });
   }
 </script>
 
