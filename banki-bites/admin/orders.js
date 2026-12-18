@@ -2333,6 +2333,9 @@ function renderOrderCard(db, o, staff, customers, feeRules, suggestedName = '') 
         const partner = assignedStaff
           ? { name: assignedStaff.name || '', phone: assignedStaff.phone || '' }
           : null;
+        // The notification server accepts the established `admin` actor for
+        // all admin-console writes, including manager assignments. Keep the
+        // protocol value stable so the server's actor validation accepts it.
         syncOrder(mergedOrder, partner, 'admin');
       }
       if (phone) {

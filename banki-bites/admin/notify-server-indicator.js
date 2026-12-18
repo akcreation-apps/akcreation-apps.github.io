@@ -1,8 +1,8 @@
 // Top-bar indicator for the local_machine notification server's reachability.
 //
-// Pulls `server_url` + `notify_token` from the live notify-sync cache (which
-// in turn subscribes to bankibites_meta/notification_config via onSnapshot),
-// so admin edits to the server URL propagate without a page refresh.
+// Pulls the notification endpoint from the live notify-sync cache (which
+// subscribes to bankibites_meta/notification_config), so edits propagate
+// without a page refresh. Managers need this read permission in Firestore.
 //
 // Ping frequency: every 20 s when the tab is visible. Paused when hidden.
 
@@ -142,9 +142,8 @@ export function initNotifyServerIndicator() {
       html = managerView ? `
         <div style="text-align:left;font-size:13px;">
           <div style="margin-bottom:6px;color:#6b7280;">
-            This account cannot access the server check configuration, so the live status could not be checked.
+            The notification server configuration is unavailable. Check the manager read rule for <code>bankibites_meta/notification_config</code>.
           </div>
-          <div style="color:#6b7280;font-size:12px;">Ask an admin to enable a status-only check for managers.</div>
         </div>` : `
         <div style="text-align:left;font-size:13px;">
           <div style="margin-bottom:6px;color:#6b7280;">
