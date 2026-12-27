@@ -63,6 +63,7 @@ export async function renderBookings(ctx) {
   const count = panel.querySelector('#bk-count');
   let activeFilter = 'all';
   let bookings = [];
+  let tripsById = {};
 
   filterSelect.value = activeFilter;
   filterSelect.addEventListener('change', () => {
@@ -79,6 +80,15 @@ export async function renderBookings(ctx) {
     list.innerHTML = `<div class="empty"><i class="fas fa-triangle-exclamation"></i> ${err.message}</div>`;
   });
 
+  // Fuel is recorded on the trip document. Keep a live lookup so a tied
+  // booking can show those details without leaving the bookings section.
+  onSnapshot(collection(db, COL.TRIPS), snap => {
+    tripsById = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+    render();
+  }, err => {
+    console.error('Could not load trip fuel details for bookings:', err);
+  });
+
   panel.querySelector('#bk-new').addEventListener('click', () => openBookingModal(db, null));
 
   function render() {
@@ -89,7 +99,7 @@ export async function renderBookings(ctx) {
       list.innerHTML = `<div class="empty"><i class="far fa-calendar"></i> No bookings in this view.</div>`;
       return;
     }
-    list.innerHTML = rows.map(renderRow).join('');
+    list.innerHTML = rows.map(b => renderRow(b, tripsById)).join('');
     list.querySelectorAll('[data-action]').forEach(el => {
       el.addEventListener('click', () => handleAction(db, el.dataset.action, el.dataset.id, bookings));
     });
@@ -114,7 +124,7 @@ function byBookingDateDesc(a, b) {
   return bc - ac;
 }
 
-function renderRow(b) {
+function renderRow(b, tripsById = {}) {
   const status = b.status || 'new';
   const customer = b.customer || {};
   const dest = b.destination ? `→ ${escapeHtml(b.destination)}` : '';
@@ -122,6 +132,12 @@ function renderRow(b) {
     ? `<div><b>Driver</b> ${escapeHtml(b.allocatedDriver.name)}${b.allocatedDriver.phone ? ' · ' + escapeHtml(b.allocatedDriver.phone) : ''}</div>` : '';
   const vehicleLine = b.allocatedVehicle && b.allocatedVehicle.number
     ? `<div><b>Vehicle</b> ${escapeHtml(b.allocatedVehicle.number)}${b.allocatedVehicle.model ? ' · ' + escapeHtml(b.allocatedVehicle.model) : ''}</div>` : '';
+  const trip = b.tripId ? tripsById[b.tripId] : null;
+  const fuelLine = b.tripId
+    ? `<div><b>Fuel</b> ${trip && trip.fuel
+      ? `${escapeHtml(trip.fuel.type || 'Type not recorded')} · ${trip.fuel.cost != null ? `₹${escapeHtml(String(trip.fuel.cost))}` : 'Cost not recorded'}`
+      : 'Not recorded'}</div>`
+    : '';
 
   // Customer-gated actions: Confirm + Allocate only appear once a phone is on file.
   const hasCustomer = !!(customer.phone);
@@ -149,6 +165,7 @@ function renderRow(b) {
       <div><b>Customer</b> ${customer.name ? escapeHtml(customer.name) : '<i class="text-muted-an">unidentified</i>'}${customer.phone ? ' · ' + escapeHtml(customer.phone) : ''}</div>
       ${allocated}
       ${vehicleLine}
+      ${fuelLine}
       ${b.fare ? `<div><b>Fare</b> ₹${escapeHtml(String(b.fare))}${fareSuffix(b)}</div>` : ''}
       ${b.referral ? `<div><b>Referral</b> ${escapeHtml(b.referral)}</div>` : ''}
       <div><b>Source</b> ${escapeHtml(b.source || 'web')}</div>
