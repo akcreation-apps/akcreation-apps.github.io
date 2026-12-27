@@ -5,7 +5,7 @@ import {
 import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/9.20.0/firebase-firestore.js';
 
 import { renderDashboard } from './dashboard.js';
-import { renderBookings }  from './bookings.js';
+import { renderBookings, openBookingModal }  from './bookings.js';
 import { renderTrips }     from './trips.js';
 import { renderCustomers } from './customers.js';
 import { renderDrivers }   from './drivers.js';
@@ -168,6 +168,7 @@ async function activateTab(key) {
     role: 'admin',
     appName: APP_NAME,
     activateTab,
+    openBookingForm: booking => openBookingModal(db, booking),
     invalidate: tabKey => { if (tabKey) delete renderedTabs[tabKey]; },
   };
   const def = ADMIN_TABS.find(t => t.key === key);

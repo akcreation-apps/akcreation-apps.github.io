@@ -374,9 +374,14 @@ async function handle(db, ctx, action, id, trips) {
     if (action === 'edit-trip' && t)   return openTripEditModal(db, t);
     if (action === 'delete-trip' && t) return deleteTrip(db, t);
     if (action === 'open-booking') {
-      ctx.invalidate && ctx.invalidate('bookings');
-      ctx.activateTab && ctx.activateTab('bookings');
-      return;
+      const bookingSnap = await getDoc(doc(db, COL.BOOKINGS, id));
+      if (!bookingSnap.exists()) {
+        Swal.fire('Booking unavailable', 'The linked booking could not be found.', 'info');
+        return;
+      }
+      return ctx.openBookingForm
+        ? ctx.openBookingForm({ id, ...bookingSnap.data() })
+        : undefined;
     }
     if (action === 'log')              return openTripLogModal(db, ctx, true);
   } catch (e) {
@@ -526,7 +531,7 @@ async function openTripLogModal(db, ctx, isAdmin) {
   window.avDone();
 }
 
-async function openTripEditModal(db, trip) {
+export async function openTripEditModal(db, trip) {
   const places = await loadKnownPlaces(db).catch(() => []);
   const route = trip.route || {};
   const r = await Swal.fire({

@@ -6,6 +6,7 @@ import {
 import {
   fmtDate, fmtDateTime, fmtTimeLabel, normalisePhone, buildWaUrl, toDateSafe, displayName, wirePhoneInput, wirePlaceAutocomplete,
 } from './analytics.js';
+import { openTripEditModal } from './trips.js';
 
 // Filter dropdown. Each option matches against the booking's status (+ paid for
 // the payment-specific options). Default is "New" — that's the inbox-style
@@ -101,7 +102,7 @@ export async function renderBookings(ctx) {
     }
     list.innerHTML = rows.map(b => renderRow(b, tripsById)).join('');
     list.querySelectorAll('[data-action]').forEach(el => {
-      el.addEventListener('click', () => handleAction(db, el.dataset.action, el.dataset.id, bookings));
+      el.addEventListener('click', () => handleAction(db, el.dataset.action, el.dataset.id, bookings, tripsById));
     });
   }
 }
@@ -157,6 +158,7 @@ function renderRow(b, tripsById = {}) {
       </div>
       <div class="flex-row" style="gap:6px;">
         <span class="chip ${status}">${labelFor(status)}</span>
+        ${b.tripId ? `<button type="button" class="chip chip-button in_progress" data-action="open-trip" data-id="${escapeAttr(b.tripId)}" title="Tied trip — click to edit" aria-label="Tied trip, click to edit"><i class="fas fa-link" aria-hidden="true"></i></button>` : `<span class="chip cancelled" title="No trip is tied to this booking" aria-label="No trip tied"><i class="fas fa-link-slash" aria-hidden="true"></i></span>`}
         ${status === 'completed' ? paymentChip(b) : ''}
       </div>
     </div>
@@ -212,7 +214,15 @@ function fareSuffix(b) {
   return '';
 }
 
-async function handleAction(db, action, id, bookings) {
+async function handleAction(db, action, id, bookings, tripsById = {}) {
+  if (action === 'open-trip') {
+    const trip = tripsById[id];
+    if (!trip) {
+      Swal.fire('Trip unavailable', 'The linked trip could not be found.', 'info');
+      return;
+    }
+    return openTripEditModal(db, { id, ...trip });
+  }
   const b = bookings.find(x => x.id === id);
   if (!b) return;
   try {

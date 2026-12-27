@@ -440,6 +440,7 @@ a:hover { text-decoration: underline; }
   color: var(--text-2);
   border: 1px solid var(--border-hi);
 }
+.chip-button { font: inherit; cursor: pointer; }
 .chip.new          { background: rgba(234,179,8,0.10);  color: #fde047; border-color: rgba(234,179,8,0.35); }
 .chip.confirmed    { background: rgba(59,130,246,0.10); color: #93c5fd; border-color: rgba(59,130,246,0.35); }
 .chip.allocated    { background: rgba(168,85,247,0.10); color: #d8b4fe; border-color: rgba(168,85,247,0.35); }
