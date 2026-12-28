@@ -548,6 +548,49 @@
             transition: transform 0.35s ease;
         }
         .dish-card:hover .dish-img { transform: scale(1.04); }
+        .cake-design-image { cursor: zoom-in; }
+        .cake-design-trigger {
+            cursor: zoom-in;
+            pointer-events: auto;
+        }
+
+        /* Full cake design viewer */
+        .cake-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(0, 0, 0, 0.88);
+        }
+        .cake-lightbox.is-open { display: flex; }
+        .cake-lightbox img {
+            display: block;
+            max-width: min(94vw, 900px);
+            max-height: 88vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+        }
+        .cake-lightbox-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .cake-lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
 
         /* ── FSSAI veg / non-veg badge (top-left of card) ── */
         .diet-badge {
@@ -1745,6 +1788,42 @@
 
     <script>
         document.getElementById('footer-year').textContent = new Date().getFullYear();
+    </script>
+    <div class="cake-lightbox" id="cakeLightbox" role="dialog" aria-modal="true" aria-label="Full cake design" aria-hidden="true">
+        <button class="cake-lightbox-close" type="button" aria-label="Close full cake image">&times;</button>
+        <img id="cakeLightboxImage" alt="">
+    </div>
+    <script>
+    (function () {
+        var lightbox = document.getElementById('cakeLightbox');
+        var lightboxImage = document.getElementById('cakeLightboxImage');
+        var closeButton = lightbox.querySelector('.cake-lightbox-close');
+        function closeCakeImage() {
+            lightbox.classList.remove('is-open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            lightboxImage.removeAttribute('src');
+            document.body.style.overflow = '';
+            if (previousFocus) previousFocus.focus();
+        }
+
+        document.addEventListener('click', function (event) {
+            if (event.target === lightbox || event.target === closeButton) {
+                closeCakeImage();
+            }
+        });
+        document.addEventListener('keydown', function (event) {
+            if (!lightbox.classList.contains('is-open')) return;
+            if (event.key === 'Escape') closeCakeImage();
+        });
+        window.openCakeLightbox = function (imageUrl, altText) {
+            lightboxImage.src = imageUrl;
+            lightboxImage.alt = (altText || 'Cake') + ' — full design';
+            lightbox.classList.add('is-open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            closeButton.focus();
+        };
+    }());
     </script>
     <script>
     (function () {

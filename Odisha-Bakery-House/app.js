@@ -361,6 +361,7 @@ document.addEventListener('DOMContentLoaded', async() => {
             `${dish.name} — ${subcategory.type === 'NonVeg' ? 'Non-vegetarian' : 'Vegetarian'}, ₹${dish.price}`);
         const url = get_dish_url(dish.name);
         const isNonVeg = subcategory.type === 'NonVeg';
+        const isCake = subcategory.name.trim().toLowerCase() === 'cake';
 
         const hasOffer = dish.is_offer === true && typeof dish.offer_price === 'number' && dish.offer_price > dish.price;
         if (dish.is_offer && !hasOffer) {
@@ -377,13 +378,13 @@ document.addEventListener('DOMContentLoaded', async() => {
         menuItem.innerHTML = `
           <div class="menu-item-container">
                 <div class="dish-card">
-                    <img src="${url}" alt="${dish.name}" class="dish-img">
+                    <img src="${url}" alt="${dish.name}" class="dish-img${isCake ? ' cake-design-image' : ''}"${isCake ? ' tabindex="0" role="button" aria-label="View full cake design for ' + dish.name + '"' : ''}>
                     <div class="diet-badge ${isNonVeg ? 'nonveg' : 'veg'}" aria-label="${isNonVeg ? 'Non-vegetarian' : 'Vegetarian'}"></div>
                     ${hasOffer ? `<span class="offer-badge">${pct}% OFF</span>` : ''}
                     ${bestsellerNames.has(dish.name) ? '<span class="bestseller-badge">🔥 Bestseller</span>' : ''}
                     <div class="dish-overlay">
-                        <h5 class="dish-name">${dish.name}</h5>
-                        ${priceHtml}
+                        <h5 class="dish-name${isCake ? ' cake-design-trigger' : ''}"${isCake ? ' tabindex="0" role="button" aria-label="View full cake design for ' + dish.name + '"' : ''}>${dish.name}</h5>
+                        ${isCake ? priceHtml.replace('class="price"', 'class="price cake-design-trigger" tabindex="0" role="button" aria-label="View full cake design for ' + dish.name + '"') : priceHtml}
                     </div>
                     <div class="item-control"></div>
                 </div>
@@ -392,6 +393,23 @@ document.addEventListener('DOMContentLoaded', async() => {
         const dishControl = menuItem.querySelector('.item-control');
         dishControl.dataset.cartKey = `${subcategory.name}||${dish.id}`;
         renderControl(dishControl, subcategory, dish, false, unavailableNote);
+        if (isCake) {
+            const dishCard = menuItem.querySelector('.dish-card');
+            const openDesign = event => {
+                if (event.target.closest('.item-control')) return;
+                const touchPoint = event.target.closest('.cake-design-image, .cake-design-trigger');
+                if (!touchPoint) return;
+                event.preventDefault();
+                event.stopPropagation();
+                window.openCakeLightbox(url, dish.name);
+            };
+            dishCard.addEventListener('click', openDesign);
+            dishCard.addEventListener('keydown', event => {
+                if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.cake-design-image, .cake-design-trigger')) {
+                    openDesign(event);
+                }
+            });
+        }
         return menuItem;
     };
 
