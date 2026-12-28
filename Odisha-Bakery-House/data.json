@@ -10,6 +10,7 @@
       "subcategories": [
         {
           "name": "Cake",
+          "type": "Veg",
           "dishes": [
             {
               "id": 101,
