@@ -1798,6 +1798,7 @@
         var lightbox = document.getElementById('cakeLightbox');
         var lightboxImage = document.getElementById('cakeLightboxImage');
         var closeButton = lightbox.querySelector('.cake-lightbox-close');
+        var previousFocus = null;
         function closeCakeImage() {
             lightbox.classList.remove('is-open');
             lightbox.setAttribute('aria-hidden', 'true');
@@ -1815,7 +1816,8 @@
             if (!lightbox.classList.contains('is-open')) return;
             if (event.key === 'Escape') closeCakeImage();
         });
-        window.openCakeLightbox = function (imageUrl, altText) {
+        window.openCakeLightbox = function (imageUrl, altText, trigger) {
+            previousFocus = trigger || null;
             lightboxImage.src = imageUrl;
             lightboxImage.alt = (altText || 'Cake') + ' — full design';
             lightbox.classList.add('is-open');

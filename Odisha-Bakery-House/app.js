@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', async() => {
                 if (!touchPoint) return;
                 event.preventDefault();
                 event.stopPropagation();
-                window.openCakeLightbox(url, dish.name);
+                window.openCakeLightbox(url, dish.name, touchPoint);
             };
             dishCard.addEventListener('click', openDesign);
             dishCard.addEventListener('keydown', event => {
