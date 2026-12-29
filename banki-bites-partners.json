@@ -70,10 +70,21 @@
       "logo": "https://akcreation-apps.com/Biswal/biswal-bakery-logo.png",
       "url": "https://akcreation-apps.com/Biswal/index.html?table=COD",
       "services": ["Cakes", "Party Accessories"],
-      "opening_hour": "11",
+      "opening_hour": "10",
       "closing_hour": "21",
       "address": "Banki Rd, Banki, Odisha 754008",
       "eta_minutes": 120,
+      "is_active": true
+    },
+    {
+      "name": "Odisha Bakery House",
+      "logo": "https://akcreation-apps.com/Odisha-Bakery-House/odisha-bakery-house-logo.png",
+      "url": "https://akcreation-apps.com/Odisha-Bakery-House/index.html?table=COD",
+      "services": ["Cakes", "Party Accessories"],
+      "opening_hour": "10",
+      "closing_hour": "21",
+      "address": "College Road, Banki, Odisha 754008",
+      "eta_minutes": 45,
       "is_active": true
     }
   ]
