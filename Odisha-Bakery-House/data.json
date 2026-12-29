@@ -16,7 +16,7 @@
               "id": 101,
               "name": "Strawberry Junior",
               "price": 299,
-              "vendor_price": 241.8,
+              "vendor_price": 226.2,
               "available_time": "",
               "not_available_time": ""
             },
@@ -24,7 +24,7 @@
               "id": 102,
               "name": "Blueberry Junior",
               "price": 299,
-              "vendor_price": 241.8,
+              "vendor_price": 226.2,
               "available_time": "",
               "not_available_time": ""
             },
@@ -32,23 +32,23 @@
               "id": 103,
               "name": "Pineapple Paradise Junior",
               "price": 299,
-              "vendor_price": 241.8,
+              "vendor_price": 226.2,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 104,
               "name": "Choco Oreo Junior",
-              "price": 339,
-              "vendor_price": 279,
+              "price": 299,
+              "vendor_price": 226.2,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 105,
               "name": "Black Forest Junior",
-              "price": 339,
-              "vendor_price": 279,
+              "price": 299,
+              "vendor_price": 226.2,
               "available_time": "",
               "not_available_time": ""
             },
@@ -56,71 +56,71 @@
               "id": 106,
               "name": "Vanila Junior",
               "price": 299,
-              "vendor_price": 241.8,
+              "vendor_price": 226.2,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 107,
               "name": "Rasmalai Junior",
-              "price": 339,
-              "vendor_price": 279,
+              "price": 299,
+              "vendor_price": 226.2,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 108,
               "name": "Chocolate Junior",
-              "price": 339,
-              "vendor_price": 279,
+              "price": 299,
+              "vendor_price": 226.2,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 109,
               "name": "Crunchy Chocolate Medium",
-              "price": 499,
-              "vendor_price": 418.5,
+              "price": 439,
+              "vendor_price": 348,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 110,
               "name": "Kulfi Cake Medium",
-              "price": 499,
-              "vendor_price": 418.5,
+              "price": 439,
+              "vendor_price": 348,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 111,
               "name": "Kitkat Chocolate Medium",
-              "price": 499,
-              "vendor_price": 418.5,
+              "price": 439,
+              "vendor_price": 348,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 112,
               "name": "Black Forest Medium",
-              "price": 499,
-              "vendor_price": 418.5,
+              "price": 439,
+              "vendor_price": 348,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 113,
               "name": "Rasmalai Fudge Medium",
-              "price": 499,
-              "vendor_price": 418.5,
+              "price": 439,
+              "vendor_price": 348,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 114,
               "name": "Blueberry Chocolate Medium",
-              "price": 419,
-              "vendor_price": 348.75,
+              "price": 439,
+              "vendor_price": 348,
               "available_time": "",
               "not_available_time": ""
             },
@@ -128,15 +128,15 @@
               "id": 115,
               "name": "Classic Redvelvet Medium",
               "price": 439,
-              "vendor_price": 372,
+              "vendor_price": 348,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 116,
               "name": "Fluffy Vanila Medium",
-              "price": 419,
-              "vendor_price": 348.75,
+              "price": 439,
+              "vendor_price": 348,
               "available_time": "",
               "not_available_time": ""
             },
@@ -144,7 +144,7 @@
               "id": 117,
               "name": "Delicious Butterscotch Medium",
               "price": 439,
-              "vendor_price": 372,
+              "vendor_price": 348,
               "available_time": "",
               "not_available_time": ""
             }
