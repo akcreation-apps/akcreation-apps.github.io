@@ -39,7 +39,7 @@
             {
               "id": 604,
               "name": "Garlic Paneer Sub",
-              "price": 49,
+              "price": 59,
               "vendor_price": 41.85,
               "available_time": "",
               "not_available_time": 14
@@ -47,7 +47,7 @@
             {
               "id": 605,
               "name": "Cheese Bread Roll",
-              "price": 49,
+              "price": 59,
               "vendor_price": 41.85,
               "available_time": "",
               "not_available_time": 14
@@ -65,6 +65,8 @@
               "name": "Paneer 65",
               "price": 59,
               "vendor_price": 46.5,
+              "offer_price": 69,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -97,6 +99,8 @@
               "name": "Paneer Club Sandwitch",
               "price": 59,
               "vendor_price": 46.5,
+              "offer_price": 69,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -105,6 +109,8 @@
               "name": "Tandoori Paneer Pizza",
               "price": 59,
               "vendor_price": 46.5,
+              "offer_price": 69,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -129,6 +135,8 @@
               "name": "Punjabi Samosa",
               "price": 29,
               "vendor_price": 23.25,
+              "offer_price": 39,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -145,6 +153,8 @@
               "name": "Cheese Corn Sandwitch",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -153,6 +163,8 @@
               "name": "Veg Puff",
               "price": 29,
               "vendor_price": 23.25,
+              "offer_price": 39,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -169,6 +181,8 @@
               "name": "Mushroom Puff",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             }
@@ -183,6 +197,8 @@
               "name": "Chicken Samosa",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -191,6 +207,8 @@
               "name": "Chicken Puff",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -199,6 +217,8 @@
               "name": "Chicken Cutlet",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -215,6 +235,8 @@
               "name": "Chilly Chicken Crosaint",
               "price": 59,
               "vendor_price": 46.5,
+              "offer_price": 69,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -238,7 +260,7 @@
               "id": 708,
               "name": "Arabic Chicken Pizza",
               "price": 69,
-              "vendor_price": 64.17,
+              "vendor_price": 55.8,
               "available_time": "",
               "not_available_time": 14
             },
@@ -247,6 +269,8 @@
               "name": "Punjabi Chicken Samosa",
               "price": 29,
               "vendor_price": 23.25,
+              "offer_price": 39,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -279,6 +303,8 @@
               "name": "Chicken Internet",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -287,6 +313,8 @@
               "name": "Chicken Tikka Sandwitch",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
@@ -402,6 +430,8 @@
               "name": "Choco Bar",
               "price": 29,
               "vendor_price": 23.25,
+              "offer_price": 39,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": ""
             },
@@ -410,6 +440,8 @@
               "name": "Chocolate Mousse",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": ""
             },
@@ -426,6 +458,8 @@
               "name": "Fruit Custard",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": ""
             },
@@ -434,6 +468,8 @@
               "name": "Triamisu Custard",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": ""
             },
@@ -450,6 +486,8 @@
               "name": "Choco Brownie",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": ""
             },
@@ -458,6 +496,8 @@
               "name": "Choco Lava",
               "price": 39,
               "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
               "available_time": "",
               "not_available_time": 14
             },
