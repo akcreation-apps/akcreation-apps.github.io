@@ -6,15 +6,494 @@
   ],
   "menu": [
     {
+      "category": "Snacks",
+      "subcategories": [
+        {
+          "name": "Snacks",
+          "type": "Veg",
+          "dishes": [
+            {
+              "id": 601,
+              "name": "Chhena Kakara",
+              "price": 29,
+              "vendor_price": 18.6,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 602,
+              "name": "Chowmein Samosa",
+              "price": 39,
+              "vendor_price": 27.9,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 603,
+              "name": "Mushroom Triangle",
+              "price": 49,
+              "vendor_price": 37.2,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 604,
+              "name": "Garlic Paneer Sub",
+              "price": 49,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 605,
+              "name": "Cheese Bread Roll",
+              "price": 49,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 606,
+              "name": "Paneer Big Pizza",
+              "price": 179,
+              "vendor_price": 139.5,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 607,
+              "name": "Paneer 65",
+              "price": 59,
+              "vendor_price": 46.5,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 608,
+              "name": "Lachha Paneer Roll (Atta)",
+              "price": 69,
+              "vendor_price": 51.15,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 609,
+              "name": "Paneer Crosaint",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 610,
+              "name": "Paneer Spring Roll",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 611,
+              "name": "Paneer Club Sandwitch",
+              "price": 59,
+              "vendor_price": 46.5,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 612,
+              "name": "Tandoori Paneer Pizza",
+              "price": 59,
+              "vendor_price": 46.5,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 613,
+              "name": "Arabic Veg Burger",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 614,
+              "name": "Paneer Roll",
+              "price": 49,
+              "vendor_price": 37.2,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 615,
+              "name": "Punjabi Samosa",
+              "price": 29,
+              "vendor_price": 23.25,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 616,
+              "name": "Veg Cutlet",
+              "price": 29,
+              "vendor_price": 18.6,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 617,
+              "name": "Cheese Corn Sandwitch",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 618,
+              "name": "Veg Puff",
+              "price": 29,
+              "vendor_price": 23.25,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 619,
+              "name": "Paneer Puff",
+              "price": 39,
+              "vendor_price": 27.9,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 620,
+              "name": "Mushroom Puff",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": 14
+            }
+          ]
+        },
+        {
+          "name": "Snacks",
+          "type": "NonVeg",
+          "dishes": [
+            {
+              "id": 701,
+              "name": "Chicken Samosa",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 702,
+              "name": "Chicken Puff",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 703,
+              "name": "Chicken Cutlet",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 704,
+              "name": "Lachha Chicken Roll (Atta)",
+              "price": 69,
+              "vendor_price": 51.15,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 705,
+              "name": "Chilly Chicken Crosaint",
+              "price": 59,
+              "vendor_price": 46.5,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 706,
+              "name": "Chicken Roll",
+              "price": 49,
+              "vendor_price": 37.2,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 707,
+              "name": "Tandoori Chicken Burger",
+              "price": 59,
+              "vendor_price": 46.5,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 708,
+              "name": "Arabic Chicken Pizza",
+              "price": 69,
+              "vendor_price": 64.17,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 709,
+              "name": "Punjabi Chicken Samosa",
+              "price": 29,
+              "vendor_price": 23.25,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 710,
+              "name": "Cheese Chicken Sikh Kabab",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 711,
+              "name": "Tandoori Chicken",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 712,
+              "name": "Chicken Spring Roll",
+              "price": 59,
+              "vendor_price": 46.5,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 713,
+              "name": "Chicken Internet",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 714,
+              "name": "Chicken Tikka Sandwitch",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 715,
+              "name": "Arabic Chicken Big Pizza",
+              "price": 179,
+              "vendor_price": 139.5,
+              "available_time": "",
+              "not_available_time": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
       "category": "Cake",
       "subcategories": [
+        {
+          "name": "Pastry",
+          "type": "Veg",
+          "dishes": [
+            {
+              "id": 501,
+              "name": "Butterscotch Pastry",
+              "price": 49,
+              "vendor_price": 37.2,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 502,
+              "name": "Blueberry Pastry",
+              "price": 49,
+              "vendor_price": 37.2,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 503,
+              "name": "Chocolate Pastry",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 504,
+              "name": "Red Valvate Pastry",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 505,
+              "name": "Black Forest Pastry",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 506,
+              "name": "Rasmalai Pastry",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 507,
+              "name": "Crunchy Choco Pastry",
+              "price": 59,
+              "vendor_price": 46.5,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 508,
+              "name": "Cappuccino Pastry",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 509,
+              "name": "Strawbery Doughnut",
+              "price": 39,
+              "vendor_price": 27.9,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 510,
+              "name": "Choco Doughnut",
+              "price": 39,
+              "vendor_price": 27.9,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 511,
+              "name": "Choco Ball",
+              "price": 29,
+              "vendor_price": 18.6,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 512,
+              "name": "Choco Bar",
+              "price": 29,
+              "vendor_price": 23.25,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 513,
+              "name": "Chocolate Mousse",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 514,
+              "name": "Butterscotch Caramel Mousse",
+              "price": 39,
+              "vendor_price": 27.9,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 515,
+              "name": "Fruit Custard",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 516,
+              "name": "Triamisu Custard",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 517,
+              "name": "Classic Tres Leches",
+              "price": 49,
+              "vendor_price": 37.2,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 518,
+              "name": "Choco Brownie",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 519,
+              "name": "Choco Lava",
+              "price": 39,
+              "vendor_price": 32.55,
+              "available_time": "",
+              "not_available_time": 14
+            },
+            {
+              "id": 520,
+              "name": "Chocolate Pudding",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 521,
+              "name": "Vanilla Pudding",
+              "price": 49,
+              "vendor_price": 37.2,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 522,
+              "name": "Choco Fantasy Pastry",
+              "price": 69,
+              "vendor_price": 51.15,
+              "available_time": "",
+              "not_available_time": ""
+            }
+          ]
+        },
         {
           "name": "Cake",
           "type": "Veg",
           "dishes": [
             {
               "id": 101,
-              "name": "Strawberry Junior",
+              "name": "Strawberry Junior Cake",
               "price": 299,
               "vendor_price": 226.2,
               "available_time": "",
@@ -22,7 +501,7 @@
             },
             {
               "id": 102,
-              "name": "Blueberry Junior",
+              "name": "Blueberry Junior Cake",
               "price": 299,
               "vendor_price": 226.2,
               "available_time": "",
@@ -30,7 +509,7 @@
             },
             {
               "id": 103,
-              "name": "Pineapple Paradise Junior",
+              "name": "Pineapple Paradise Junior Cake",
               "price": 299,
               "vendor_price": 226.2,
               "available_time": "",
@@ -38,7 +517,7 @@
             },
             {
               "id": 104,
-              "name": "Choco Oreo Junior",
+              "name": "Choco Oreo Junior Cake",
               "price": 299,
               "vendor_price": 226.2,
               "available_time": "",
@@ -46,7 +525,7 @@
             },
             {
               "id": 105,
-              "name": "Black Forest Junior",
+              "name": "Black Forest Junior Cake",
               "price": 299,
               "vendor_price": 226.2,
               "available_time": "",
@@ -54,7 +533,7 @@
             },
             {
               "id": 106,
-              "name": "Vanila Junior",
+              "name": "Vanila Junior Cake",
               "price": 299,
               "vendor_price": 226.2,
               "available_time": "",
@@ -62,7 +541,7 @@
             },
             {
               "id": 107,
-              "name": "Rasmalai Junior",
+              "name": "Rasmalai Junior Cake",
               "price": 299,
               "vendor_price": 226.2,
               "available_time": "",
@@ -70,7 +549,7 @@
             },
             {
               "id": 108,
-              "name": "Chocolate Junior",
+              "name": "Chocolate Junior Cake",
               "price": 299,
               "vendor_price": 226.2,
               "available_time": "",
@@ -78,7 +557,7 @@
             },
             {
               "id": 109,
-              "name": "Crunchy Chocolate Medium",
+              "name": "Crunchy Chocolate Medium Cake",
               "price": 439,
               "vendor_price": 348,
               "available_time": "",
@@ -86,7 +565,7 @@
             },
             {
               "id": 110,
-              "name": "Kulfi Cake Medium",
+              "name": "Kulfi Cake Medium Cake",
               "price": 439,
               "vendor_price": 348,
               "available_time": "",
@@ -94,7 +573,7 @@
             },
             {
               "id": 111,
-              "name": "Kitkat Chocolate Medium",
+              "name": "Kitkat Chocolate Medium Cake",
               "price": 439,
               "vendor_price": 348,
               "available_time": "",
@@ -102,7 +581,7 @@
             },
             {
               "id": 112,
-              "name": "Black Forest Medium",
+              "name": "Black Forest Medium Cake",
               "price": 439,
               "vendor_price": 348,
               "available_time": "",
@@ -110,7 +589,7 @@
             },
             {
               "id": 113,
-              "name": "Rasmalai Fudge Medium",
+              "name": "Rasmalai Fudge Medium Cake",
               "price": 439,
               "vendor_price": 348,
               "available_time": "",
@@ -118,7 +597,7 @@
             },
             {
               "id": 114,
-              "name": "Blueberry Chocolate Medium",
+              "name": "Blueberry Chocolate Medium Cake",
               "price": 439,
               "vendor_price": 348,
               "available_time": "",
@@ -126,7 +605,7 @@
             },
             {
               "id": 115,
-              "name": "Classic Redvelvet Medium",
+              "name": "Classic Redvelvet Medium Cake",
               "price": 439,
               "vendor_price": 348,
               "available_time": "",
@@ -134,7 +613,7 @@
             },
             {
               "id": 116,
-              "name": "Fluffy Vanila Medium",
+              "name": "Fluffy Vanila Medium Cake",
               "price": 439,
               "vendor_price": 348,
               "available_time": "",
@@ -142,7 +621,7 @@
             },
             {
               "id": 117,
-              "name": "Delicious Butterscotch Medium",
+              "name": "Delicious Butterscotch Medium Cake",
               "price": 439,
               "vendor_price": 348,
               "available_time": "",
@@ -162,7 +641,7 @@
               "id": 201,
               "name": "Queen Crown",
               "price": 39,
-              "vendor_price": 27.9,
+              "vendor_price": 26.1,
               "available_time": "",
               "not_available_time": ""
             },
@@ -170,7 +649,7 @@
               "id": 202,
               "name": "Party Cap",
               "price": 19,
-              "vendor_price": 9.3,
+              "vendor_price": 8.7,
               "available_time": "",
               "not_available_time": ""
             },
@@ -178,7 +657,7 @@
               "id": 203,
               "name": "Premium Party Cap",
               "price": 39,
-              "vendor_price": 27.9,
+              "vendor_price": 26.1,
               "available_time": "",
               "not_available_time": ""
             }
@@ -191,7 +670,7 @@
               "id": 301,
               "name": "Candle",
               "price": 19,
-              "vendor_price": 9.3,
+              "vendor_price": 8.7,
               "available_time": "",
               "not_available_time": ""
             },
@@ -199,7 +678,7 @@
               "id": 302,
               "name": "HBD Printed Balloon (1pc)",
               "price": 29,
-              "vendor_price": 18.6,
+              "vendor_price": 17.4,
               "available_time": "",
               "not_available_time": ""
             },
@@ -207,7 +686,7 @@
               "id": 303,
               "name": "Spark Candle",
               "price": 29,
-              "vendor_price": 18.6,
+              "vendor_price": 17.4,
               "available_time": "",
               "not_available_time": ""
             },
@@ -215,7 +694,7 @@
               "id": 304,
               "name": "Bend Candle",
               "price": 19,
-              "vendor_price": 9.3,
+              "vendor_price": 8.7,
               "available_time": "",
               "not_available_time": ""
             }
@@ -228,7 +707,7 @@
               "id": 401,
               "name": "Party Foil Door (Jhaleri)",
               "price": 49,
-              "vendor_price": 37.2,
+              "vendor_price": 34.8,
               "available_time": "",
               "not_available_time": ""
             },
@@ -236,7 +715,7 @@
               "id": 402,
               "name": "Party Pop",
               "price": 49,
-              "vendor_price": 37.2,
+              "vendor_price": 34.8,
               "available_time": "",
               "not_available_time": ""
             },
@@ -244,7 +723,7 @@
               "id": 403,
               "name": "Premium Party Pop",
               "price": 59,
-              "vendor_price": 46.5,
+              "vendor_price": 43.5,
               "available_time": "",
               "not_available_time": ""
             },
@@ -252,7 +731,7 @@
               "id": 404,
               "name": "Snow Spray",
               "price": 49,
-              "vendor_price": 37.2,
+              "vendor_price": 34.8,
               "available_time": "",
               "not_available_time": ""
             },
@@ -260,7 +739,7 @@
               "id": 405,
               "name": "Ribbon Spray",
               "price": 69,
-              "vendor_price": 55.8,
+              "vendor_price": 52.2,
               "available_time": "",
               "not_available_time": ""
             },
@@ -268,7 +747,7 @@
               "id": 406,
               "name": "Happy Birthday Banner",
               "price": 59,
-              "vendor_price": 46.5,
+              "vendor_price": 43.5,
               "available_time": "",
               "not_available_time": ""
             },
@@ -276,7 +755,7 @@
               "id": 407,
               "name": "Premium Happy Birthday Banner",
               "price": 99,
-              "vendor_price": 74.4,
+              "vendor_price": 69.6,
               "available_time": "",
               "not_available_time": ""
             }

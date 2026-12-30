@@ -3,7 +3,7 @@ import pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FOOD_SRC = ROOT / 'food_src'
+FOOD_SRC = ROOT / 'Odisha-Bakery-House/src'
 
 
 def convert(png_path: pathlib.Path, force: bool = False, dry_run: bool = False) -> None:
@@ -28,7 +28,7 @@ def main() -> None:
     ap.add_argument('--dry-run', action='store_true', help='preview without writing')
     args = ap.parse_args()
 
-    pngs = sorted(FOOD_SRC.glob('*.png'))
+    pngs = sorted(FOOD_SRC.glob('*.jpeg'))
     if not pngs:
         print('no .png files in food_src/')
         return
