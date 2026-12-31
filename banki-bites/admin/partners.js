@@ -54,6 +54,10 @@ export async function renderPartners(root, db) {
     try { root._maintenanceUnsub(); } catch {}
     root._maintenanceUnsub = null;
   }
+  if (typeof root._partnersUnsub === 'function') {
+    try { root._partnersUnsub(); } catch {}
+    root._partnersUnsub = null;
+  }
   root.innerHTML = `
     <style>
       /* BankiMart storefront status card — sits at the top of the
@@ -353,34 +357,27 @@ async function renderPartnerCharts(db) {
   });
 }
 
-async function loadPartners(db, root, { force = false } = {}) {
+function loadPartners(db, root) {
   const list = root.querySelector('#partnersList');
   list.innerHTML = '<div class="bb-loader-block">Loading restaurants…</div>';
-  // Reuse the dashboard's cached partners list when it's already been
-  // fetched. Cache miss or force → one Firestore read, then backfill so
-  // sibling tabs don't repeat it. `force` is passed by mutation paths
-  // (toggle active, delete) so the UI reflects the write immediately.
   const source = getDashboardSource();
-  const cached = !force ? getCachedDashboardData(source) : null;
-  let partners;
-  if (cached && Array.isArray(cached.partners) && cached.partners.length) {
-    partners = [...cached.partners].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-  } else {
-    const q = query(collection(db, COL.PARTNERS), orderBy('sort_order'));
-    const snap = await getDocs(q);
-    partners = [];
-    snap.forEach(d => partners.push({ id: d.id, ...d.data() }));
-    if (partners.length) putDashboardDataIntoCache(source, { partners });
-  }
-  if (window.__bbAdminRole === 'manager') {
-    partners = partners.filter(partner => partner.is_removed !== true);
-  }
-  if (!partners.length) {
-    list.innerHTML = `<div class="empty-state"><i class="fas fa-store"></i><p>No partners yet.</p></div>`;
-    return;
-  }
-  list.innerHTML = '';
-  partners.forEach(p => list.appendChild(renderCard(db, root, p.id, p)));
+  const q = query(collection(db, COL.PARTNERS), orderBy('sort_order'));
+  root._partnersUnsub = onSnapshot(q, snap => {
+    const allPartners = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    putDashboardDataIntoCache(source, { partners: allPartners });
+    const partners = window.__bbAdminRole === 'manager'
+      ? allPartners.filter(partner => partner.is_removed !== true)
+      : allPartners;
+    if (!partners.length) {
+      list.innerHTML = `<div class="empty-state"><i class="fas fa-store"></i><p>No partners yet.</p></div>`;
+      return;
+    }
+    list.innerHTML = '';
+    partners.forEach(p => list.appendChild(renderCard(db, root, p.id, p)));
+  }, err => {
+    console.error('[partners] Live partner load failed:', err);
+    list.innerHTML = '<div class="empty-state"><i class="fas fa-triangle-exclamation"></i><p>Could not load partners.</p></div>';
+  });
 }
 
 function renderCard(db, root, id, p) {
