@@ -558,16 +558,16 @@
             {
               "id": 104,
               "name": "Choco Oreo Junior Cake",
-              "price": 299,
-              "vendor_price": 226.2,
+              "price": 339,
+              "vendor_price": 261,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 105,
               "name": "Black Forest Junior Cake",
-              "price": 299,
-              "vendor_price": 226.2,
+              "price": 339,
+              "vendor_price": 261,
               "available_time": "",
               "not_available_time": ""
             },
@@ -590,16 +590,16 @@
             {
               "id": 108,
               "name": "Chocolate Junior Cake",
-              "price": 299,
-              "vendor_price": 226.2,
+              "price": 339,
+              "vendor_price": 261,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 109,
               "name": "Crunchy Chocolate Medium Cake",
-              "price": 439,
-              "vendor_price": 348,
+              "price": 499,
+              "vendor_price": 391.5,
               "available_time": "",
               "not_available_time": ""
             },
@@ -614,16 +614,16 @@
             {
               "id": 111,
               "name": "Kitkat Chocolate Medium Cake",
-              "price": 439,
-              "vendor_price": 348,
+              "price": 499,
+              "vendor_price": 391.5,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 112,
               "name": "Black Forest Medium Cake",
-              "price": 439,
-              "vendor_price": 348,
+              "price": 499,
+              "vendor_price": 391.5,
               "available_time": "",
               "not_available_time": ""
             },
