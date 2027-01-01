@@ -6,7 +6,7 @@ const RESTAURANT = {
     mapsUrl:        "https://maps.app.goo.gl/2Ewkw9Fe19gFGps26",
     wpFallback:     "7749984274",
     minOrder:       400,
-    deliveryCharge: 50,
+    deliveryCharge: 30,
     etaMinutes:     120
 };
 

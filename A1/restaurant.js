@@ -5,8 +5,8 @@ const RESTAURANT = {
     logo:           "a1-logo.png",
     mapsUrl:        "https://maps.app.goo.gl/MRgifLEvf6UAxRp68",
     wpFallback:     "+917749984274",
-    minOrder:       250,
-    deliveryCharge: 50,
+    minOrder:       200,
+    deliveryCharge: 30,
     etaMinutes:     45
 };
 
