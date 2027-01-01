@@ -558,22 +558,22 @@
             {
               "id": 104,
               "name": "Choco Oreo Junior Cake",
-              "price": 339,
-              "vendor_price": 261,
+              "price": 319,
+              "vendor_price": 243.6,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 105,
               "name": "Black Forest Junior Cake",
-              "price": 339,
-              "vendor_price": 261,
+              "price": 319,
+              "vendor_price": 243.6,
               "available_time": "",
               "not_available_time": ""
             },
             {
               "id": 106,
-              "name": "Vanila Junior Cake",
+              "name": "Delicious Butterscotch Junior Cake",
               "price": 299,
               "vendor_price": 226.2,
               "available_time": "",
@@ -590,8 +590,8 @@
             {
               "id": 108,
               "name": "Chocolate Junior Cake",
-              "price": 339,
-              "vendor_price": 261,
+              "price": 319,
+              "vendor_price": 243.6,
               "available_time": "",
               "not_available_time": ""
             },
