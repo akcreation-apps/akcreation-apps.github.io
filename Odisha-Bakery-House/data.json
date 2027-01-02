@@ -365,6 +365,238 @@
       ]
     },
     {
+      "category": "Cookies",
+      "subcategories": [
+        {
+          "name": "Cookies",
+          "type": "Veg",
+          "dishes": [
+            {
+              "id": 901,
+              "name": "Methi Khari",
+              "price": 59,
+              "vendor_price": 46.5,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 902,
+              "name": "Butter Khari",
+              "price": 69,
+              "vendor_price": 55.8,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 903,
+              "name": "Corn Flakes Cookies",
+              "price": 69,
+              "vendor_price": 55.8,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 904,
+              "name": "Ragi (Millet) Cookies",
+              "price": 89,
+              "vendor_price": 65.1,
+              "offer_price": 99,
+              "is_offer": true,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 905,
+              "name": "Coconut Cookies",
+              "price": 69,
+              "vendor_price": 55.8,
+              "offer_price": 79,
+              "is_offer": true,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 906,
+              "name": "Googly Cookies",
+              "price": 69,
+              "vendor_price": 55.8,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 907,
+              "name": "Jeera Salted Cookies",
+              "price": 69,
+              "vendor_price": 55.8,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 908,
+              "name": "Black Forest Cookies",
+              "price": 69,
+              "vendor_price": 55.8,
+              "offer_price": 79,
+              "is_offer": true,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 909,
+              "name": "Assorted Cookies",
+              "price": 69,
+              "vendor_price": 55.8,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 910,
+              "name": "Cashewnut Cookies",
+              "price": 69,
+              "vendor_price": 55.8,
+              "offer_price": 79,
+              "is_offer": true,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 911,
+              "name": "Palmier",
+              "price": 59,
+              "vendor_price": 46.5,
+              "available_time": "",
+              "not_available_time": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Breads",
+      "subcategories": [
+        {
+          "name": "Breads",
+          "type": "Veg",
+          "dishes": [
+            {
+              "id": 801,
+              "name": "Slice Bread (300g)",
+              "price": 39,
+              "vendor_price": 27.9,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 802,
+              "name": "Atta Bread (300g)",
+              "price": 49,
+              "vendor_price": 37.2,
+              "offer_price": 59,
+              "is_offer": true,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 803,
+              "name": "Milky Bread (300g)",
+              "price": 39,
+              "vendor_price": 32.55,
+              "offer_price": 49,
+              "is_offer": true,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 804,
+              "name": "Ragi (Millet) Bread (300g)",
+              "price": 59,
+              "vendor_price": 41.85,
+              "offer_price": 69,
+              "is_offer": true,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 805,
+              "name": "Paw Bun (4pc)",
+              "price": 29,
+              "vendor_price": 18.6,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 806,
+              "name": "Fruit Cake (190g)",
+              "price": 69,
+              "vendor_price": 55.8,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 807,
+              "name": "Custard Cake (100g)",
+              "price": 59,
+              "vendor_price": 41.85,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 808,
+              "name": "Banana Cake (250g)",
+              "price": 99,
+              "vendor_price": 74.4,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 809,
+              "name": "Milk Cake (240g)",
+              "price": 89,
+              "vendor_price": 65.1,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 810,
+              "name": "Cup Cake (6pc)",
+              "price": 89,
+              "vendor_price": 65.1,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 811,
+              "name": "Banana Cake Small (200g)",
+              "price": 59,
+              "vendor_price": 46.5,
+              "offer_price": 69,
+              "is_offer": true,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 812,
+              "name": "Banana Cake Big (400g)",
+              "price": 119,
+              "vendor_price": 93,
+              "available_time": "",
+              "not_available_time": ""
+            },
+            {
+              "id": 813,
+              "name": "Coconut Cake (250g)",
+              "price": 59,
+              "vendor_price": 46.5,
+              "offer_price": 69,
+              "is_offer": true,
+              "available_time": "",
+              "not_available_time": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
       "category": "Cake",
       "subcategories": [
         {
@@ -830,238 +1062,6 @@
               "name": "Premium Happy Birthday Banner",
               "price": 99,
               "vendor_price": 69.6,
-              "available_time": "",
-              "not_available_time": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "category": "Breads",
-      "subcategories": [
-        {
-          "name": "Breads",
-          "type": "Veg",
-          "dishes": [
-            {
-              "id": 801,
-              "name": "Slice Bread (300g)",
-              "price": 39,
-              "vendor_price": 27.9,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 802,
-              "name": "Atta Bread (300g)",
-              "price": 49,
-              "vendor_price": 37.2,
-              "offer_price": 59,
-              "is_offer": true,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 803,
-              "name": "Milky Bread (300g)",
-              "price": 39,
-              "vendor_price": 32.55,
-              "offer_price": 49,
-              "is_offer": true,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 804,
-              "name": "Ragi (Millet) Bread (300g)",
-              "price": 59,
-              "vendor_price": 41.85,
-              "offer_price": 69,
-              "is_offer": true,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 805,
-              "name": "Paw Bun (4pc)",
-              "price": 29,
-              "vendor_price": 18.6,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 806,
-              "name": "Fruit Cake (190g)",
-              "price": 69,
-              "vendor_price": 55.8,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 807,
-              "name": "Custard Cake (100g)",
-              "price": 59,
-              "vendor_price": 41.85,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 808,
-              "name": "Banana Cake (250g)",
-              "price": 99,
-              "vendor_price": 74.4,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 809,
-              "name": "Milk Cake (240g)",
-              "price": 89,
-              "vendor_price": 65.1,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 810,
-              "name": "Cup Cake (6pc)",
-              "price": 89,
-              "vendor_price": 65.1,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 811,
-              "name": "Banana Cake Small (200g)",
-              "price": 59,
-              "vendor_price": 46.5,
-              "offer_price": 69,
-              "is_offer": true,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 812,
-              "name": "Banana Cake Big (400g)",
-              "price": 119,
-              "vendor_price": 93,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 813,
-              "name": "Coconut Cake (250g)",
-              "price": 59,
-              "vendor_price": 46.5,
-              "offer_price": 69,
-              "is_offer": true,
-              "available_time": "",
-              "not_available_time": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "category": "Cookies",
-      "subcategories": [
-        {
-          "name": "Cookies",
-          "type": "Veg",
-          "dishes": [
-            {
-              "id": 901,
-              "name": "Methi Khari",
-              "price": 59,
-              "vendor_price": 46.5,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 902,
-              "name": "Butter Khari",
-              "price": 69,
-              "vendor_price": 55.8,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 903,
-              "name": "Corn Flakes Cookies",
-              "price": 69,
-              "vendor_price": 55.8,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 904,
-              "name": "Ragi (Millet) Cookies",
-              "price": 89,
-              "vendor_price": 65.1,
-              "offer_price": 99,
-              "is_offer": true,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 905,
-              "name": "Coconut Cookies",
-              "price": 69,
-              "vendor_price": 55.8,
-              "offer_price": 79,
-              "is_offer": true,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 906,
-              "name": "Googly Cookies",
-              "price": 69,
-              "vendor_price": 55.8,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 907,
-              "name": "Jeera Salted Cookies",
-              "price": 69,
-              "vendor_price": 55.8,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 908,
-              "name": "Black Forest Cookies",
-              "price": 69,
-              "vendor_price": 55.8,
-              "offer_price": 79,
-              "is_offer": true,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 909,
-              "name": "Assorted Cookies",
-              "price": 69,
-              "vendor_price": 55.8,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 910,
-              "name": "Cashewnut Cookies",
-              "price": 69,
-              "vendor_price": 55.8,
-              "offer_price": 79,
-              "is_offer": true,
-              "available_time": "",
-              "not_available_time": ""
-            },
-            {
-              "id": 911,
-              "name": "Palmier",
-              "price": 59,
-              "vendor_price": 46.5,
               "available_time": "",
               "not_available_time": ""
             }
