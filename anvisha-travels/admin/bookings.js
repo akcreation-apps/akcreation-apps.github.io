@@ -20,6 +20,20 @@ const STATUS_FILTERS = [
   { key: 'unpaid',      label: 'Payment Pending',    match: b => b.status === 'completed' && getPayment(b).status === 'unpaid' },
   { key: 'all',         label: 'All',                match: () => true },
 ];
+const FUEL_TYPES = ['CNG', 'Petrol', 'Diesel'];
+
+function hasFuelDetails(fuel) {
+  return !!(fuel && (fuel.type || fuel.qty != null || fuel.cost != null));
+}
+
+function formatFuel(fuel) {
+  if (!hasFuelDetails(fuel)) return '';
+  const parts = [];
+  if (fuel.type) parts.push(escapeHtml(fuel.type));
+  if (fuel.qty != null) parts.push(`${escapeHtml(String(fuel.qty))} L / kg`);
+  if (fuel.cost != null) parts.push(`₹${escapeHtml(String(fuel.cost))}`);
+  return parts.join(' · ') || 'Details recorded';
+}
 
 // Normalises paid/partial/unpaid across legacy + new docs. Legacy docs only
 // have a `paid: boolean`; new docs also carry `paymentStatus` + `collectedAmount`.
@@ -134,11 +148,10 @@ function renderRow(b, tripsById = {}) {
   const vehicleLine = b.allocatedVehicle && b.allocatedVehicle.number
     ? `<div><b>Vehicle</b> ${escapeHtml(b.allocatedVehicle.number)}${b.allocatedVehicle.model ? ' · ' + escapeHtml(b.allocatedVehicle.model) : ''}</div>` : '';
   const trip = b.tripId ? tripsById[b.tripId] : null;
-  const fuelLine = b.tripId
-    ? `<div><b>Fuel</b> ${trip && trip.fuel
-      ? `${escapeHtml(trip.fuel.type || 'Type not recorded')} · ${trip.fuel.cost != null ? `₹${escapeHtml(String(trip.fuel.cost))}` : 'Cost not recorded'}`
-      : 'Not recorded'}</div>`
-    : '';
+  const fuel = hasFuelDetails(b.fuel) ? b.fuel : (trip && trip.fuel);
+  const fuelLine = hasFuelDetails(fuel)
+    ? `<div><b>Fuel</b> ${formatFuel(fuel)}</div>`
+    : (b.tripId ? '<div><b>Fuel</b> Not recorded</div>' : '');
 
   // Customer-gated actions: Confirm + Allocate only appear once a phone is on file.
   const hasCustomer = !!(customer.phone);
@@ -660,18 +673,18 @@ export async function openBookingModal(db, existing) {
 
       <div class="f-row cols-2">
         <div class="f-group">
-          <label class="f-label" for="bm-date">Date</label>
-          <input id="bm-date" type="date" class="f-input" value="${b.date || ''}" autocomplete="off">
+          <label class="f-label" for="bm-date">Date <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input id="bm-date" type="date" class="f-input" value="${b.date || ''}" autocomplete="off" required>
         </div>
         <div class="f-group">
-          <label class="f-label" for="bm-time">Time (HH:MM)</label>
-          <input id="bm-time" type="time" class="f-input" value="${b.time || ''}" autocomplete="off">
+          <label class="f-label" for="bm-time">Time (HH:MM) <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input id="bm-time" type="time" class="f-input" value="${b.time || ''}" autocomplete="off" required>
         </div>
       </div>
       <div class="f-row cols-2">
         <div class="f-group">
-          <label class="f-label" for="bm-pax">Passengers</label>
-          <input id="bm-pax" type="text" class="f-input" value="${escapeAttr(b.passengers || '')}" placeholder="e.g. 4" autocomplete="off">
+          <label class="f-label" for="bm-pax">Passengers <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input id="bm-pax" type="text" class="f-input" value="${escapeAttr(b.passengers || '')}" placeholder="e.g. 4" autocomplete="off" required>
         </div>
         <div class="f-group">
           <label class="f-label" for="bm-status">Status</label>
@@ -722,6 +735,23 @@ export async function openBookingModal(db, existing) {
             <option value="partial" ${_initPay(b) === 'partial' ? 'selected' : ''}>Partial</option>
             <option value="paid"    ${_initPay(b) === 'paid'    ? 'selected' : ''}>Yes</option>
           </select>
+        </div>
+      </div>
+      <div class="f-row cols-3">
+        <div class="f-group">
+          <label class="f-label" for="bm-fuel-type">Fuel type <span class="text-muted-an" style="font-weight:400; letter-spacing:0;">— optional</span></label>
+          <select id="bm-fuel-type" class="f-select">
+            <option value="">—</option>
+            ${FUEL_TYPES.map(type => `<option value="${type}"${(b.fuel && b.fuel.type) === type ? ' selected' : ''}>${type}</option>`).join('')}
+          </select>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="bm-fuel-cost">Fuel cost (₹)</label>
+          <input id="bm-fuel-cost" type="number" class="f-input" min="0" step="1" inputmode="numeric" value="${b.fuel && b.fuel.cost != null ? escapeAttr(String(b.fuel.cost)) : ''}" placeholder="e.g. 480">
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="bm-fuel-qty">Fuel qty (L / kg)</label>
+          <input id="bm-fuel-qty" type="number" class="f-input" min="0" step="0.1" inputmode="decimal" value="${b.fuel && b.fuel.qty != null ? escapeAttr(String(b.fuel.qty)) : ''}" placeholder="e.g. 4.5">
         </div>
       </div>
       <div id="bm-partial-row" class="f-row cols-2" ${_initPay(b) === 'partial' ? '' : 'hidden'}>
@@ -882,6 +912,18 @@ export async function openBookingModal(db, existing) {
       const phoneRaw = document.getElementById('bm-phone').value.trim();
       const phone    = phoneRaw ? normalisePhone(phoneRaw) : '';
       const referral = document.getElementById('bm-referral').value.trim() || null;
+      const fuelCostRaw = document.getElementById('bm-fuel-cost').value;
+      const fuelQtyRaw = document.getElementById('bm-fuel-qty').value;
+      const fuelCost = fuelCostRaw === '' ? null : Number(fuelCostRaw);
+      const fuelQty = fuelQtyRaw === '' ? null : Number(fuelQtyRaw);
+      if ((fuelCost != null && (!Number.isFinite(fuelCost) || fuelCost < 0)) || (fuelQty != null && (!Number.isFinite(fuelQty) || fuelQty < 0))) {
+        Swal.showValidationMessage('Fuel cost and quantity must be valid non-negative numbers.');
+        return false;
+      }
+      const fuelType = document.getElementById('bm-fuel-type').value;
+      const fuel = (fuelType || fuelCost != null || fuelQty != null)
+        ? { type: fuelType || null, qty: fuelQty, cost: fuelCost }
+        : null;
       const vehicleId = document.getElementById('bm-vehicle').value;
       let allocatedVehicle = null;
       if (vehicleId) {
@@ -913,6 +955,7 @@ export async function openBookingModal(db, existing) {
         paymentStatus,
         collectedAmount,
         referral,
+        fuel,
         allocatedVehicle,
       };
     },

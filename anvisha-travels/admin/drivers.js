@@ -131,15 +131,16 @@ async function refreshTripAgg(db) {
   // Booking-first, trip-fallback for fuel: if a trip is tied to a booking
   // whose fuel is already set, the booking value wins (and the trip value
   // is skipped to avoid double-counting).
-  const bookingFuelById = new Map(); // bookingId -> true if booking has fuel
+  const bookingFuelById = new Map(); // bookingId -> true if booking has fuel details
   try {
     const snap = await getDocs(collection(db, COL.BOOKINGS));
     snap.forEach(d => {
       const b = d.data();
-      if (b.fuel && b.fuel.cost != null) bookingFuelById.set(d.id, true);
+      const hasBookingFuel = !!(b.fuel && (b.fuel.type || b.fuel.qty != null || b.fuel.cost != null));
+      if (hasBookingFuel) bookingFuelById.set(d.id, true);
       const uid = b.allocatedDriver && b.allocatedDriver.uid;
-      if (!uid || !b.fuel) return;
-      bucket(uid).fuelCost += Number((b.fuel && b.fuel.cost) || 0);
+      if (!uid || !hasBookingFuel) return;
+      bucket(uid).fuelCost += Number(b.fuel.cost || 0);
     });
   } catch (_) { /* swallow */ }
   try {

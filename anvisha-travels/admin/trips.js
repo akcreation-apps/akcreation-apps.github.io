@@ -271,8 +271,17 @@ function collectDriverForm(host) {
   const fcost    = fcostRaw === '' ? null : parseFloat(fcostRaw);
   const fqty     = fqtyRaw === ''  ? null : parseFloat(fqtyRaw);
 
-  if (!date || isNaN(km) || km <= 0 || !src || !dst) {
-    Swal.fire('Missing fields', 'Please fill date, km and route.', 'warning');
+  if (!date) {
+    Swal.fire('Date required', 'Choose the date for this trip.', 'warning');
+    return null;
+  }
+  if (!Number.isFinite(km) || km <= 0) {
+    Swal.fire('Invalid distance', 'Enter a distance greater than 0 km.', 'warning');
+    return null;
+  }
+  if (!src || !dst) {
+    const missingRoute = [!src && 'source', !dst && 'destination'].filter(Boolean);
+    Swal.fire('Route incomplete', `Enter the trip ${missingRoute.join(' and ')}.`, 'warning');
     return null;
   }
   if (fcost != null && isNaN(fcost)) {
@@ -459,12 +468,12 @@ async function openTripLogModal(db, ctx, isAdmin) {
     html: `
       <div style="text-align:left;">
         <div class="f-row cols-2">
-          <div class="f-group"><label class="f-label" for="tlm-date">Date</label><input id="tlm-date" type="date" class="f-input" value="${today}"></div>
-          <div class="f-group"><label class="f-label" for="tlm-km">Distance (km)</label><input id="tlm-km" type="number" class="f-input" min="0" step="0.5" inputmode="decimal"></div>
+          <div class="f-group"><label class="f-label" for="tlm-date">Date <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label><input id="tlm-date" type="date" class="f-input" value="${today}" required></div>
+          <div class="f-group"><label class="f-label" for="tlm-km">Distance (km) <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label><input id="tlm-km" type="number" class="f-input" min="0" step="0.5" inputmode="decimal" required></div>
         </div>
         <div class="f-row cols-2">
-          <div class="f-group" style="position:relative;"><label class="f-label" for="tlm-src">Source</label><input id="tlm-src" type="text" class="f-input" autocomplete="off"></div>
-          <div class="f-group" style="position:relative;"><label class="f-label" for="tlm-dst">Destination</label><input id="tlm-dst" type="text" class="f-input" autocomplete="off"></div>
+          <div class="f-group" style="position:relative;"><label class="f-label" for="tlm-src">Source <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label><input id="tlm-src" type="text" class="f-input" autocomplete="off" required></div>
+          <div class="f-group" style="position:relative;"><label class="f-label" for="tlm-dst">Destination <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label><input id="tlm-dst" type="text" class="f-input" autocomplete="off" required></div>
         </div>
         <div class="f-row cols-2">
           <div class="f-group"><label class="f-label" for="tlm-cust-name">Customer name <span class="text-muted-an" style="font-weight:400;">— optional</span></label><input id="tlm-cust-name" type="text" class="f-input" placeholder="Reference only" autocomplete="off"></div>
@@ -486,8 +495,17 @@ async function openTripLogModal(db, ctx, isAdmin) {
       const km   = parseFloat(document.getElementById('tlm-km').value);
       const src  = document.getElementById('tlm-src').value.trim();
       const dst  = document.getElementById('tlm-dst').value.trim();
-      if (!date || isNaN(km) || !src || !dst) {
-        Swal.showValidationMessage('Fill date, km and route');
+      if (!date) {
+        Swal.showValidationMessage('Choose the date for this trip.');
+        return false;
+      }
+      if (!Number.isFinite(km) || km <= 0) {
+        Swal.showValidationMessage('Enter a distance greater than 0 km.');
+        return false;
+      }
+      if (!src || !dst) {
+        const missingRoute = [!src && 'source', !dst && 'destination'].filter(Boolean);
+        Swal.showValidationMessage(`Enter the trip ${missingRoute.join(' and ')}.`);
         return false;
       }
       const custName  = document.getElementById('tlm-cust-name').value.trim();
@@ -546,12 +564,12 @@ export async function openTripEditModal(db, trip) {
     html: `
       <div style="text-align:left;">
         <div class="f-row cols-2">
-          <div class="f-group"><label class="f-label" for="tem-date">Date</label><input id="tem-date" type="date" class="f-input" value="${escapeAttr(trip.date || '')}"></div>
-          <div class="f-group"><label class="f-label" for="tem-km">Distance (km)</label><input id="tem-km" type="number" class="f-input" min="0" step="0.5" inputmode="decimal" value="${escapeAttr(trip.km != null ? String(trip.km) : '')}"></div>
+          <div class="f-group"><label class="f-label" for="tem-date">Date <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label><input id="tem-date" type="date" class="f-input" value="${escapeAttr(trip.date || '')}" required></div>
+          <div class="f-group"><label class="f-label" for="tem-km">Distance (km) <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label><input id="tem-km" type="number" class="f-input" min="0" step="0.5" inputmode="decimal" value="${escapeAttr(trip.km != null ? String(trip.km) : '')}" required></div>
         </div>
         <div class="f-row cols-2">
-          <div class="f-group" style="position:relative;"><label class="f-label" for="tem-src">Source</label><input id="tem-src" type="text" class="f-input" autocomplete="off" value="${escapeAttr(route.source || '')}"></div>
-          <div class="f-group" style="position:relative;"><label class="f-label" for="tem-dst">Destination</label><input id="tem-dst" type="text" class="f-input" autocomplete="off" value="${escapeAttr(route.destination || '')}"></div>
+          <div class="f-group" style="position:relative;"><label class="f-label" for="tem-src">Source <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label><input id="tem-src" type="text" class="f-input" autocomplete="off" value="${escapeAttr(route.source || '')}" required></div>
+          <div class="f-group" style="position:relative;"><label class="f-label" for="tem-dst">Destination <span aria-hidden="true">*</span><span class="sr-only"> (required)</span></label><input id="tem-dst" type="text" class="f-input" autocomplete="off" value="${escapeAttr(route.destination || '')}" required></div>
         </div>
         <div class="f-row cols-2">
           <div class="f-group"><label class="f-label" for="tem-cust-name">Customer name <span class="text-muted-an" style="font-weight:400;">— optional</span></label><input id="tem-cust-name" type="text" class="f-input" autocomplete="off" value="${escapeAttr((trip.customerRef && trip.customerRef.name) || '')}"></div>
@@ -573,8 +591,17 @@ export async function openTripEditModal(db, trip) {
       const km   = parseFloat(document.getElementById('tem-km').value);
       const src  = document.getElementById('tem-src').value.trim();
       const dst  = document.getElementById('tem-dst').value.trim();
-      if (!date || isNaN(km) || !src || !dst) {
-        Swal.showValidationMessage('Fill date, km and route');
+      if (!date) {
+        Swal.showValidationMessage('Choose the date for this trip.');
+        return false;
+      }
+      if (!Number.isFinite(km) || km <= 0) {
+        Swal.showValidationMessage('Enter a distance greater than 0 km.');
+        return false;
+      }
+      if (!src || !dst) {
+        const missingRoute = [!src && 'source', !dst && 'destination'].filter(Boolean);
+        Swal.showValidationMessage(`Enter the trip ${missingRoute.join(' and ')}.`);
         return false;
       }
       const custName  = document.getElementById('tem-cust-name').value.trim();
