@@ -550,7 +550,13 @@ async function openTripLogModal(db, ctx, isAdmin) {
 }
 
 export async function openTripEditModal(db, trip) {
-  const places = await loadKnownPlaces(db).catch(() => []);
+  window.avBusy('Loading trip…');
+  let places;
+  try {
+    places = await loadKnownPlaces(db).catch(() => []);
+  } finally {
+    window.avDone();
+  }
   const route = trip.route || {};
   const r = await Swal.fire({
     title: 'Edit trip',

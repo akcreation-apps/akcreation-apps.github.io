@@ -642,8 +642,17 @@ export async function openBookingModal(db, existing) {
   const isEdit = !!existing;
   const b = existing || {};
   const cust = b.customer || {};
-  const customers = await loadAllCustomers(db);
-  const vehicleReg = await loadVehiclesRegistry(db);
+  let customers;
+  let vehicleReg;
+  window.avBusy(isEdit ? 'Loading booking…' : 'Preparing booking form…');
+  try {
+    [customers, vehicleReg] = await Promise.all([
+      loadAllCustomers(db),
+      loadVehiclesRegistry(db),
+    ]);
+  } finally {
+    window.avDone();
+  }
   const currentVehicleId = (b.allocatedVehicle && b.allocatedVehicle.id) || '';
   // Show active vehicles + the currently assigned one (even if inactive) so
   // edits don't silently drop a historical assignment.
